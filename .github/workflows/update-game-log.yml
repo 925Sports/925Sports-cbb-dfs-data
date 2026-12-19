@@ -1,0 +1,48 @@
+name: CBB Game Logs and DVP
+
+on:
+  schedule:
+    - cron: "30 12 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: cbb-game-log
+  cancel-in-progress: false
+
+jobs:
+  logs:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install requests
+
+      - name: Fetch recent CBB game logs
+        env:
+          CBBD_API_KEY: ${{ secrets.CBBD_API_KEY }}
+          CBB_LOG_DAYS: "2"
+        run: python3 fetch_game_log.py
+
+      - name: Rebuild CBB DVP table
+        run: python3 build_dvp.py
+
+      - name: Commit and push
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add cbb_game_log.csv cbb_dvp.csv || true
+          if git diff --cached --quiet; then
+            echo "No game log changes"
+            exit 0
+          fi
+          git commit -m "cbb game logs + dvp $(date -u +%F)" || true
+          git pull --rebase origin main || true
+          git push origin HEAD:main

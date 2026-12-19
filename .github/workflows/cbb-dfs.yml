@@ -1,0 +1,91 @@
+name: CBB DFS Refresh
+
+on:
+  schedule:
+    - cron: "12,42 * * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: cbb-dfs-refresh
+  cancel-in-progress: false
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install requests
+
+      - name: Fetch DraftKings CBB slates
+        id: dk
+        continue-on-error: true
+        run: python3 fetch_draftkings.py
+
+      - name: Restore committed DraftKings files if fetch failed
+        if: steps.dk.outcome == 'failure'
+        run: |
+          echo "::warning::DraftKings CBB fetch failed. Restoring committed drafttable.csv and players.csv."
+          git checkout HEAD -- drafttable.csv players.csv || true
+
+      - name: Fetch FanDuel CBB projections (graceful fallback)
+        id: fd
+        continue-on-error: true
+        run: python3 fetch_fanduel_cbb.py
+
+      - name: Fetch CBB game odds (spreads, totals, implied team totals)
+        id: odds
+        continue-on-error: true
+        run: python3 fetch_odds.py
+
+      - name: Pull STAT-API + Player Props + Sheet Projections + Ownership
+        id: statapi
+        continue-on-error: true
+        env:
+          STAT_API_KEY: ${{ secrets.STAT_API_KEY }}
+        run: python3 fetch_projections_feed.py
+
+      - name: Restore committed projection files if pull failed
+        if: steps.statapi.outcome == 'failure'
+        run: |
+          echo "::warning::Projection pull failed. Restoring committed projections_feed.json and stat_api_cbb.json."
+          git checkout HEAD -- projections_feed.json stat_api_cbb.json || true
+
+      - name: Fetch CBB schedule (back-to-back flags)
+        id: schedule
+        continue-on-error: true
+        run: python3 fetch_schedule.py
+
+      - name: Enrich cbb_stats.csv
+        id: enrich
+        continue-on-error: true
+        run: python3 enrich_slate.py
+
+      - name: Commit and push updated data
+        if: always()
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add drafttable.csv players.csv cbb_stats.csv cbb_odds.csv fanduel_cbb_projections.json stat_api_cbb.json projections_feed.json cbb_schedule.json || true
+          if git diff --cached --quiet; then
+            echo "No data changes"
+            exit 0
+          fi
+          git commit -m "cbb slate refresh $(date -u +%F)" || true
+          for i in 1 2 3 4 5; do
+            git pull --rebase origin main || true
+            if git push origin HEAD:main; then
+              exit 0
+            fi
+            echo "Push rejected, retry $i"
+            sleep 5
+          done
+          exit 1

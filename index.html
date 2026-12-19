@@ -1446,8 +1446,8 @@ img.avatar.shot-fallback { object-fit:contain; object-position:50% 100%; }
           <li>Pick the slate. Classic is 8 spots under $50,000. Showdown is captain plus 5. The captain row is already priced at 1.5×, and the projection is scaled the same way.</li>
           <li>Start from a preset. Normal is the best projection with no salary shape. Fair & Balanced is one $9k player and one cheap player. Stars & Scrubs is two studs and two punts. GPP Leverage is the 20-max default.</li>
           <li>Set exposure on the players you care about. Lock is every lineup. Core is 30–40%, High 20–30%, Mid 15–20%, Low 5–10%. Limit is for a play the data likes that you do not: still legal when a build needs the salary or the spot, but capped near 12% and scored behind comparable plays. Fade removes them. Min % and Max % fill in from that choice. The global max still caps everyone except locks.</li>
-          <li>Use one point-guard stack, two or three players from that team. A five-man stack is not the edge. Bring-back adds a score bonus. It does not throw a lineup out.</li>
-          <li>Run it, then read the review. Salary left over $800 on a classic slate, or over $1,800 on showdown, a chalky ownership lean, or a point guard with no teammate is a set to rebuild before you download. This is a pre-lock build. Late-swap if the starting lineup changes.</li>
+          <li>Use one guard stack, two or three players from that team. A five-man stack is not the edge. Bring-back adds a score bonus. It does not throw a lineup out.</li>
+          <li>Run it, then read the review. Salary left over $800 on a classic slate, or over $1,800 on showdown, a chalky ownership lean, or a guard with no teammate is a set to rebuild before you download. This is a pre-lock build. Late-swap if the starting lineup changes.</li>
         </ol>
         <p class="note" style="margin:0.5rem 0 0;"><button type="button" class="hu-inline-link" data-hu-jump="howto">Open full How to Use guide →</button><span class="hu-link-sep" aria-hidden="true"> · </span><button type="button" class="hu-inline-link" data-tour-start>Start interactive tour</button></p>
       </div>
@@ -1473,13 +1473,13 @@ img.avatar.shot-fallback { object-fit:contain; object-position:50% 100%; }
         <div class="presets">
           <button class="preset" type="button" data-preset="open" data-tip="Best lineups only. Highest projection under the cap, your locks, and your exposure. No ownership lean and no salary shape. A studs-and-value lineup is allowed when it scores more.">Normal<small>Best score</small></button>
           <button class="preset" type="button" data-preset="balanced" data-tip="Flat-slate shape. At most one player at $9,000 or more and one at $4,500 or less. The other six stay in the middle. It still takes the highest projection inside that shape.">Fair & Balanced<small>Even salaries</small></button>
-          <button class="preset" type="button" data-preset="cash" data-tip="One cash lineup. Spend to $400 left, play the chalk, and keep a light point-guard teammate.">Cash Floor<small>SE · 50/50</small></button>
+          <button class="preset" type="button" data-preset="cash" data-tip="One cash lineup. Spend to $400 left, play the chalk, and keep a light guard teammate.">Cash Floor<small>SE · 50/50</small></button>
           <button class="preset" type="button" data-preset="chalk" data-tip="Eat the chalk. One lineup for a 50/50 or head-to-head. Ownership lean stays on the popular values.">Eat the Chalk<small>SE · H2H</small></button>
-          <button class="preset active" type="button" data-preset="gpp" data-tip="20-max default. One point guard plus a teammate, two to three from a team, and a nudge toward the higher total.">GPP Leverage<small>20-max</small></button>
+          <button class="preset active" type="button" data-preset="gpp" data-tip="20-max default. One guard plus a teammate, two to three from a team, and a nudge toward the higher total.">GPP Leverage<small>20-max</small></button>
           <button class="preset" type="button" data-preset="milly" data-tip="150-max. Lower exposure, more leverage, a bring-back bonus, and lineups that differ by at least 3 players.">Milly Winner<small>150-max</small></button>
           <button class="preset" type="button" data-preset="stars" data-tip="Two players at $9,000 or more and two at $4,500 or less. The rest is the value that makes the salary work.">Stars & Scrubs<small>20-max</small></button>
           <button class="preset" type="button" data-preset="unique" data-tip="Four different players from the last lineup. Leaves more salary if that is what makes the low-owned piece fit.">Four Uniques<small>20 / 150</small></button>
-          <button class="preset" type="button" data-preset="mini" data-tip="Point guard plus one teammate only. Leaves room for a second game instead of a four-man stack.">Mini Stack<small>G + 1</small></button>
+          <button class="preset" type="button" data-preset="mini" data-tip="Guard plus one teammate only. Leaves room for a second game instead of a four-man stack.">Mini Stack<small>G + 1</small></button>
         </div>
         </div>
         <div class="preset-group">
@@ -1490,7 +1490,7 @@ img.avatar.shot-fallback { object-fit:contain; object-position:50% 100%; }
           <button class="preset" type="button" data-preset="sd_smash" data-tip="Showdown smash. 5–1 toward the favorite, captain with a teammate. It stops instead of using a zero-projection player.">Showdown Smash<small>5–1 favorite</small></button>
         </div>
         </div>
-        <div class="note" id="presetNote">GPP Leverage is the default. About a 12–24% ownership lean, one point guard plus a teammate, and two to three players from one team.</div>
+        <div class="note" id="presetNote">GPP Leverage is the default. About a 12–24% ownership lean, one guard plus a teammate, and two to three players from one team.</div>
         <div class="row" style="margin-top:0.65rem;">
           <button id="runJump" class="primary" type="button">Run optimizer</button>
           <span class="note">Builds the set and jumps to the lineups. Download stays with the lineups, so it does not sit on top of the other tabs.</span>
@@ -1617,7 +1617,7 @@ img.avatar.shot-fallback { object-fit:contain; object-position:50% 100%; }
         <div class="ov-banner" data-ovbanner></div>
         <div class="corebar" id="coreBar"></div>
         <div class="pool-wrap"><table id="poolTable"><thead><tr>
-          <th data-psort="name">Player</th><th data-psort="pos">Pos</th><th data-psort="salary" id="poolSalaryHead">DK salary</th><th data-psort="proj">Proj</th><th data-psort="min">Proj min</th><th data-psort="value">Value</th><th data-psort="ou">O/U</th><th data-psort="spread">Spr</th><th data-psort="own">Own est</th><th>Min %</th><th>Max %</th>
+          <th data-psort="name">Player</th><th data-psort="pos">Pos</th><th data-psort="salary" id="poolSalaryHead">DK salary</th><th data-psort="proj">Proj</th><th data-psort="floor">Floor</th><th data-psort="ceil">Ceil</th><th data-psort="min">Proj min</th><th data-psort="value">Value</th><th data-psort="ou">O/U</th><th data-psort="spread">Spr</th><th data-psort="own">Own est</th><th>Min %</th><th>Max %</th>
         </tr></thead><tbody></tbody></table></div>
         <div class="row" style="margin-top:0.55rem;">
           <button class="secondary" type="button" id="hideZero">Show 0 proj</button>
@@ -1653,7 +1653,6 @@ img.avatar.shot-fallback { object-fit:contain; object-position:50% 100%; }
           <label>Filter
             <select id="expPosFilter">
               <option value="">All</option>
-              <option>PG</option><option>SG</option><option>SF</option><option>PF</option><option>C</option>
               <option>G</option><option>F</option><option>CPT</option><option>UTIL</option>
             </select>
           </label>
@@ -2060,7 +2059,7 @@ img.avatar.shot-fallback { object-fit:contain; object-position:50% 100%; }
           <article class="hu-card" style="--hu-accent:#7ee7e4">
             <h4><span class="hu-ico">👤</span>Player Popup &amp; Ownership Tab</h4>
             <ul>
-              <li>Click any player name to open the popup: <b>NBA headshot</b>, team color stripe, and a header like <b>$5,800 (32.2%)</b> with projected ownership.</li>
+              <li>Click any player name to open the popup: <b>player photo</b>, team color stripe, and a header like <b>$5,800 (32.2%)</b> with projected ownership.</li>
               <li>The <b>Ownership</b> tab splits <b>GPP</b>, <b>Cash</b>, and the <b>other site</b> (FanDuel when you are on DraftKings, and vice versa), plus CPT/MVP vs UTIL on Showdown.</li>
               <li><b>Overview</b> shows the play grade, <b>Why to Play / Risks</b> cards, and a shrunk, ±8%-capped <b>DVP Adj</b>.</li>
             </ul>
@@ -2097,7 +2096,7 @@ img.avatar.shot-fallback { object-fit:contain; object-position:50% 100%; }
           <article class="hu-card" style="--hu-accent:#fb923c">
             <h4><span class="hu-ico">🎯</span>Contest Presets &amp; CSV Upload Tips</h4>
             <ul>
-              <li><b>Classic:</b> Normal (best score), Fair &amp; Balanced (even salaries), Cash Floor and Eat the Chalk (single entry / H2H), GPP Leverage (20-max default), Milly Winner (150-max, more leverage and uniqueness), Stars &amp; Scrubs, Four Uniques, and Mini Stack (PG + 1).</li>
+              <li><b>Classic:</b> Normal (best score), Fair &amp; Balanced (even salaries), Cash Floor and Eat the Chalk (single entry / H2H), GPP Leverage (20-max default), Milly Winner (150-max, more leverage and uniqueness), Stars &amp; Scrubs, Four Uniques, and Mini Stack (G + 1).</li>
               <li><b>Showdown:</b> Showdown Cash (3–3), Showdown GPP (4–2 with a captain teammate), and Showdown Smash (5–1 toward the favorite).</li>
               <li><b>FanDuel</b> Single Game uses <b>1 MVP (1.5×) + 5 UTIL</b> and uploads as <b>ID:Name</b>; <b>DraftKings</b> uploads as <b>Name (ID)</b>.</li>
             </ul>
@@ -3271,7 +3270,7 @@ function chooseStars(cands, used, settings, slack) {
   if (picked.length < 4) return [];
   if (picked.reduce((s, p) => s + p.salary, 0) > Math.round(salaryCap() * 0.86)) return [];
   if (settings.pgStack > 0) {
-    const pg = picked.find((p) => isEligible(p.pos, "PG"));
+    const pg = picked.find((p) => isEligible(p.pos, "G"));
     const hasMate = pg && picked.some((p) => p !== pg && p.team === pg.team);
     if (pg && !hasMate) {
       const mate = cands
@@ -3377,6 +3376,7 @@ function generateLineups(pool, settings, stacks = [], groups = []) {
 
   for (let i = 0; i < buildCount; i++) {
     let built = null;
+    let lastRequired = [];
     let lastReason = "Could not build a legal lineup.";
     for (let attempt = 0; attempt < (settings.isShowdown ? 70 : 42); attempt++) {
       const slack = attempt >= 34 ? 1 : 0;
@@ -3422,7 +3422,7 @@ function generateLineups(pool, settings, stacks = [], groups = []) {
         });
       }
       if (settings.pgStack > 0 && !settings.isShowdown) {
-        const pg = extra.find((p) => isEligible(p.pos, "PG"));
+        const pg = extra.find((p) => isEligible(p.pos, "G"));
         const paired = pg && extra.some((p) => p.name !== pg.name && p.team === pg.team);
         if (!paired) {
           const auto = chooseAutoStack(active, used, { ...settings, num: expNum }, slack) || [];
@@ -3430,13 +3430,14 @@ function generateLineups(pool, settings, stacks = [], groups = []) {
           const sum = [...extra, ...add].reduce((s, p) => s + p.salary, 0);
           if (add.length && sum <= 46000 && extra.length + add.length <= 6) extra.push(...add);
           else if (!extra.length && attempt < 12) {
-            lastReason = "No point-guard stack fits the remaining exposure.";
+            lastReason = "No guard stack fits the remaining exposure.";
             continue;
           }
         }
       }
       const stackTeams = new Set(extra.map((p) => p.team));
       const required = resolveRequired(locks, extra, settings.isShowdown, active);
+      lastRequired = required;
       if (required.reduce((s, p) => s + p.salary, 0) > salaryCap()) {
         lastReason = "Locks and stacks already cost more than $50,000.";
         break;
@@ -3567,6 +3568,7 @@ function generateLineups(pool, settings, stacks = [], groups = []) {
       salary: salaryOf(built),
       proj: players.reduce((s, p) => s + p.proj, 0),
       own: players.reduce((s, p) => s + (p.own || 0), 0),
+      pinned: lastRequired.map((p) => p.name),
     });
     prevSets.push({ key: players.map((p) => p.name).sort().join("|"), names: new Set(players.map((p) => p.name)) });
     players.forEach((p) => used.set(p.name, (used.get(p.name) || 0) + 1));
@@ -3609,8 +3611,8 @@ const STATS_URL = "https://raw.githubusercontent.com/925Sports/925Sports-cbb-dfs
 const SHEET_MIN_URL = "https://docs.google.com/spreadsheets/d/e/2PACX-1vSlih5zVh4Cc8lD9adZlavkQ3cGIRubL0likj4LYyhuTtdpnnZ-BodsJVBCiQa2HC8kkSNYfGaywd6P/pub?gid=286321000&single=true&output=csv";
 const LOG_URL = "https://raw.githubusercontent.com/925Sports/925Sports-cbb-dfs-data/main/cbb_game_log.csv";
 const DVP_URL = "https://raw.githubusercontent.com/925Sports/925Sports-cbb-dfs-data/main/cbb_dvp.csv";
-const STARTERS_URL = "https://raw.githubusercontent.com/925Sports/925Sports-cbb-dfs-data/main/projected_starters.csv";
-const ONOFF_URL = "https://raw.githubusercontent.com/925Sports/925Sports-cbb-dfs-data/main/cbb_onoff.csv";
+const STARTERS_URL = "";
+const ONOFF_URL = "";
 const ODDS_FALLBACK_URLS = [
   "https://raw.githubusercontent.com/925Sports/925Sports-cbb-dfs-data/main/cbb_odds.csv",
 ];
@@ -3863,8 +3865,12 @@ function selectLineupSet(list, settings, num) {
 function cacheBust(url) {
   return url + (url.includes("?") ? "&" : "?") + "t=" + Date.now();
 }
-const STARTERS_FALLBACK = [{"Team":"ATL","Position":"PG","Player Name":"CJ McCollum"},{"Team":"ATL","Position":"SG","Player Name":"Nickeil Alexander-Walker"},{"Team":"ATL","Position":"SF","Player Name":"Dyson Daniels"},{"Team":"ATL","Position":"PF","Player Name":"Jalen Johnson"},{"Team":"ATL","Position":"C","Player Name":"Onyeka Okongwu"},{"Team":"BOS","Position":"PG","Player Name":"Derrick White"},{"Team":"BOS","Position":"SG","Player Name":"Paul George"},{"Team":"BOS","Position":"SF","Player Name":"Jayson Tatum"},{"Team":"BOS","Position":"PF","Player Name":"Jordan Walsh"},{"Team":"BOS","Position":"C","Player Name":"Mitchell Robinson"},{"Team":"CHA","Position":"PG","Player Name":"Dennis Schroder"},{"Team":"CHA","Position":"SG","Player Name":"Sion James"},{"Team":"CHA","Position":"SF","Player Name":"Brandon Miller"},{"Team":"CHA","Position":"PF","Player Name":"Naz Reid"},{"Team":"CHA","Position":"C","Player Name":"Moussa Diabate"},{"Team":"CHI","Position":"PG","Player Name":"Josh Giddey"},{"Team":"CHI","Position":"SG","Player Name":"Norman Powell"},{"Team":"CHI","Position":"SF","Player Name":"Matas Buzelis"},{"Team":"CHI","Position":"PF","Player Name":"Caleb Wilson"},{"Team":"CHI","Position":"C","Player Name":"Jalen Smith"},{"Team":"CLE","Position":"PG","Player Name":"James Harden"},{"Team":"CLE","Position":"SG","Player Name":"Donovan Mitchell"},{"Team":"CLE","Position":"SF","Player Name":"Peyton Watson"},{"Team":"CLE","Position":"PF","Player Name":"Evan Mobley"},{"Team":"CLE","Position":"C","Player Name":"Jarrett Allen"},{"Team":"DAL","Position":"PG","Player Name":"Kyrie Irving"},{"Team":"DAL","Position":"SG","Player Name":"Max Christie"},{"Team":"DAL","Position":"SF","Player Name":"Cooper Flagg"},{"Team":"DAL","Position":"PF","Player Name":"P.J. Washington"},{"Team":"DAL","Position":"C","Player Name":"Daniel Gafford"},{"Team":"DEN","Position":"PG","Player Name":"Jamal Murray"},{"Team":"DEN","Position":"SG","Player Name":"Christian Braun"},{"Team":"DEN","Position":"SF","Player Name":"Bryce Hopkins"},{"Team":"DEN","Position":"PF","Player Name":"Aaron Gordon"},{"Team":"DEN","Position":"C","Player Name":"Nikola Jokic"},{"Team":"DET","Position":"PG","Player Name":"Cade Cunningham"},{"Team":"DET","Position":"SG","Player Name":"Duncan Robinson"},{"Team":"DET","Position":"SF","Player Name":"Ausar Thompson"},{"Team":"DET","Position":"PF","Player Name":"John Collins"},{"Team":"DET","Position":"C","Player Name":"Jalen Duren"},{"Team":"GSW","Position":"PG","Player Name":"Stephen Curry"},{"Team":"GSW","Position":"SG","Player Name":"Brandin Podziemski"},{"Team":"GSW","Position":"SF","Player Name":"Yaxel Lendeborg"},{"Team":"GSW","Position":"PF","Player Name":"Gui Santos"},{"Team":"GSW","Position":"C","Player Name":"Draymond Green"},{"Team":"HOU","Position":"PG","Player Name":"Fred VanVleet"},{"Team":"HOU","Position":"SG","Player Name":"Amen Thompson"},{"Team":"HOU","Position":"SF","Player Name":"Kevin Durant"},{"Team":"HOU","Position":"PF","Player Name":"Jabari Smith"},{"Team":"HOU","Position":"C","Player Name":"Alperen Sengun"},{"Team":"IND","Position":"PG","Player Name":"Tyrese Haliburton"},{"Team":"IND","Position":"SG","Player Name":"Andrew Nembhard"},{"Team":"IND","Position":"SF","Player Name":"Aaron Nesmith"},{"Team":"IND","Position":"PF","Player Name":"Pascal Siakam"},{"Team":"IND","Position":"C","Player Name":"Jay Huff"},{"Team":"LAC","Position":"PG","Player Name":"Darius Garland"},{"Team":"LAC","Position":"SG","Player Name":"Kris Dunn"},{"Team":"LAC","Position":"SF","Player Name":"Rui Hachimura"},{"Team":"LAC","Position":"PF","Player Name":"Derrick Jones"},{"Team":"LAC","Position":"C","Player Name":"Isaiah Jackson"},{"Team":"LAL","Position":"PG","Player Name":"Luka Doncic"},{"Team":"LAL","Position":"SG","Player Name":"Austin Reaves"},{"Team":"LAL","Position":"SF","Player Name":"Ziaire Williams"},{"Team":"LAL","Position":"PF","Player Name":"Matisse Thybulle"},{"Team":"LAL","Position":"C","Player Name":"Walker Kessler"},{"Team":"MEM","Position":"PG","Player Name":"Ty Jerome"},{"Team":"MEM","Position":"SG","Player Name":"Cedric Coward"},{"Team":"MEM","Position":"SF","Player Name":"Jaylen Wells"},{"Team":"MEM","Position":"PF","Player Name":"Cameron Boozer"},{"Team":"MEM","Position":"C","Player Name":"Zach Edey"},{"Team":"MIA","Position":"PG","Player Name":"Davion Mitchell"},{"Team":"MIA","Position":"SG","Player Name":"Klay Thompson"},{"Team":"MIA","Position":"SF","Player Name":"Andrew Wiggins"},{"Team":"MIA","Position":"PF","Player Name":"Giannis Antetokounmpo"},{"Team":"MIA","Position":"C","Player Name":"Bam Adebayo"},{"Team":"MIL","Position":"PG","Player Name":"Ryan Rollins"},{"Team":"MIL","Position":"SG","Player Name":"Tyler Herro"},{"Team":"MIL","Position":"SF","Player Name":"Jaime Jaquez"},{"Team":"MIL","Position":"PF","Player Name":"Kyle Kuzma"},{"Team":"MIL","Position":"C","Player Name":"Myles Turner"},{"Team":"MIN","Position":"PG","Player Name":"LaMelo Ball"},{"Team":"MIN","Position":"SG","Player Name":"Anthony Edwards"},{"Team":"MIN","Position":"SF","Player Name":"Jonathan Kuminga"},{"Team":"MIN","Position":"PF","Player Name":"Jaden McDaniels"},{"Team":"MIN","Position":"C","Player Name":"Rudy Gobert"},{"Team":"NOP","Position":"PG","Player Name":"Dejounte Murray"},{"Team":"NOP","Position":"SG","Player Name":"Jeremiah Fears"},{"Team":"NOP","Position":"SF","Player Name":"Trey Murphy"},{"Team":"NOP","Position":"PF","Player Name":"Zion Williamson"},{"Team":"NOP","Position":"C","Player Name":"Yves Missi"},{"Team":"NYK","Position":"PG","Player Name":"Jalen Brunson"},{"Team":"NYK","Position":"SG","Player Name":"Mikal Bridges"},{"Team":"NYK","Position":"SF","Player Name":"Josh Hart"},{"Team":"NYK","Position":"PF","Player Name":"OG Anunoby"},{"Team":"NYK","Position":"C","Player Name":"Karl-Anthony Towns"},{"Team":"OKC","Position":"PG","Player Name":"Shai Gilgeous-Alexander"},{"Team":"OKC","Position":"SG","Player Name":"Jared McCain"},{"Team":"OKC","Position":"SF","Player Name":"Alex Caruso"},{"Team":"OKC","Position":"PF","Player Name":"Kenrich Williams"},{"Team":"OKC","Position":"C","Player Name":"Isaiah Hartenstein"},{"Team":"ORL","Position":"PG","Player Name":"Jalen Suggs"},{"Team":"ORL","Position":"SG","Player Name":"Desmond Bane"},{"Team":"ORL","Position":"SF","Player Name":"Franz Wagner"},{"Team":"ORL","Position":"PF","Player Name":"Paolo Banchero"},{"Team":"ORL","Position":"C","Player Name":"Wendell Carter"},{"Team":"PHX","Position":"PG","Player Name":"Devin Booker"},{"Team":"PHX","Position":"SG","Player Name":"Jalen Green"},{"Team":"PHX","Position":"SF","Player Name":"Dillon Brooks"},{"Team":"PHX","Position":"PF","Player Name":"Miles Bridges"},{"Team":"PHX","Position":"C","Player Name":"Khaman Maluach"},{"Team":"POR","Position":"PG","Player Name":"Damian Lillard"},{"Team":"POR","Position":"SG","Player Name":"Ja Morant"},{"Team":"POR","Position":"SF","Player Name":"Toumani Camara"},{"Team":"POR","Position":"PF","Player Name":"Deni Avdija"},{"Team":"POR","Position":"C","Player Name":"Donovan Clingan"},{"Team":"SAC","Position":"PG","Player Name":"Darius Acuff"},{"Team":"SAC","Position":"SG","Player Name":"Zach LaVine"},{"Team":"SAC","Position":"SF","Player Name":"De'Andre Hunter"},{"Team":"SAC","Position":"PF","Player Name":"Keegan Murray"},{"Team":"SAC","Position":"C","Player Name":"Domantas Sabonis"},{"Team":"SAS","Position":"PG","Player Name":"De'Aaron Fox"},{"Team":"SAS","Position":"SG","Player Name":"Stephon Castle"},{"Team":"SAS","Position":"SF","Player Name":"Dylan Harper"},{"Team":"SAS","Position":"PF","Player Name":"Devin Vassell"},{"Team":"SAS","Position":"C","Player Name":"Victor Wembanyama"},{"Team":"TOR","Position":"PG","Player Name":"Immanuel Quickley"},{"Team":"TOR","Position":"SG","Player Name":"RJ Barrett"},{"Team":"TOR","Position":"SF","Player Name":"Kawhi Leonard"},{"Team":"TOR","Position":"PF","Player Name":"Scottie Barnes"},{"Team":"TOR","Position":"C","Player Name":"Jakob Poeltl"},{"Team":"UTA","Position":"PG","Player Name":"Keyonte George"},{"Team":"UTA","Position":"SG","Player Name":"Darryn Peterson"},{"Team":"UTA","Position":"SF","Player Name":"Ace Bailey"},{"Team":"UTA","Position":"PF","Player Name":"Lauri Markkanen"},{"Team":"UTA","Position":"C","Player Name":"Jaren Jackson"},{"Team":"WAS","Position":"PG","Player Name":"Trae Young"},{"Team":"WAS","Position":"SG","Player Name":"Kyshawn George"},{"Team":"WAS","Position":"SF","Player Name":"Bilal Coulibaly"},{"Team":"WAS","Position":"PF","Player Name":"Anthony Davis"},{"Team":"WAS","Position":"C","Player Name":"Alex Sarr"}];
+const STARTERS_FALLBACK = [];  // CBB: no bundled starter list
 const TEAM_ALIAS = {
+  // DraftKings CBB codes that differ from the codes in game logs / DVP / schedule.
+  STJN: "SJU", STJ: "SJU", DPU: "DEP", CINCY: "CIN", CRE: "CREI", VU: "VILL",
+  NCST: "NCSU", MST: "MRST", SD: "USD", IL: "ILL", MIZZ: "MIZ", UCONN: "CONN",
+  UH: "HOU", UW: "WASH",
   NY: "NYK", NYK: "NYK",
   SA: "SAS", SAS: "SAS", SAN: "SAS",
   GS: "GSW", GSW: "GSW", GOS: "GSW",
@@ -3908,7 +3914,7 @@ let projectedStarters = new Map();
 let startersSource = "";
 let posByName = new Map();
 let posBook = [];
-let dvpPos = "PG";
+let dvpPos = "G";
 let dvpSort = { key: "fpts", dir: -1 };
 let dvpCache = null;
 let dvpIndexCache = null;
@@ -3916,6 +3922,13 @@ let dvpSheet = null;
 let onOffRows = [];
 let onOffByStar = new Map();
 
+const TEAM_MAP_URL = "https://raw.githubusercontent.com/925Sports/925Sports-cbb-dfs-data/main/cbb_team_map.json";
+fetch(cacheBust(TEAM_MAP_URL)).then((r) => (r.ok ? r.json() : null)).then((m) => {
+  const mapKey = Object.keys(m || {}).find((k) => /^dk_to_/.test(k));
+  if (!mapKey || !m[mapKey]) return;
+  Object.entries(m[mapKey]).forEach(([dk, lg]) => { if (dk && lg && dk !== lg) TEAM_ALIAS[String(dk).toUpperCase()] = String(lg).toUpperCase(); });
+  dvpCache = null; dvpIndexCache = null;
+}).catch(() => {});
 function canonTeam(t) {
   const u = String(t || "").toUpperCase();
   return TEAM_ALIAS[u] || u;
@@ -4009,7 +4022,7 @@ function applyProjectedStarters() {
   });
 }
 async function loadStarters() {
-  const urls = [STARTERS_URL, "/projected_starters.csv"];
+  const urls = [STARTERS_URL].filter(Boolean);
   for (const url of urls) {
     try {
       const r = await fetch(cacheBust(url));
@@ -4296,7 +4309,7 @@ function rowsForStar(name, team) {
   return [];
 }
 async function loadOnOff() {
-  const urls = [ONOFF_URL, "/nba_onoff.csv"];
+  const urls = [ONOFF_URL].filter(Boolean);
   for (const url of urls) {
     try {
       const res = await fetch(cacheBust(url));
@@ -4324,7 +4337,7 @@ async function loadOnOff() {
   }
   indexOnOff([]);
 }
-const WW_URL = "https://raw.githubusercontent.com/925Sports/925Sports-cbb-dfs-data/main/cbb_with_without.csv";
+const WW_URL = "";
 let wwRows = [];
 let wwByAbsent = new Map();
 let wwByMate = new Map();
@@ -4344,7 +4357,7 @@ function indexWithWithout(rows) {
   });
 }
 async function loadWithWithout() {
-  const urls = [WW_URL, "/nba_with_without.csv"];
+  const urls = [WW_URL].filter(Boolean);
   for (const url of urls) {
     try {
       const res = await fetch(cacheBust(url));
@@ -4996,7 +5009,7 @@ function playSnapshot(p) {
   if (ceilX >= 1.35) why.push("Ceiling " + ceil.toFixed(1) + " is " + ceilX.toFixed(2) + "x his projection" + (cash ? "." : ": real tournament upside."));
   const gone = mode === "out" || out || proj <= 0;
   if (gone) why.length = 0;
-  if (!gone && (dvpEdge >= 1.5 || (rank > 0 && rank <= 8))) why.push("Good matchup: DVP Adj " + (dvpAdj ? dvpAdj.toFixed(1) : "—") + (dvpEdge ? " (" + signedNum(dvpEdge) + " vs base)" : "") + (rank ? ", rank #" + rank : "") + ".");
+  if (!gone && (dvpEdge >= 1.5 || (rank > 0 && rank <= dvpSoftCut(out.of)))) why.push("Good matchup: DVP Adj " + (dvpAdj ? dvpAdj.toFixed(1) : "—") + (dvpEdge ? " (" + signedNum(dvpEdge) + " vs base)" : "") + (rank ? ", rank #" + rank : "") + ".");
   if (!gone && !cash && own > 0 && own <= 10 && r >= 0.95 && proj > 0) why.push("Leverage: " + Math.round(own) + "% owned (" + ownTag + ") at a fair price.");
   if (cash && own >= 25 && r >= 1) why.push("Cash chalk: " + Math.round(own) + "% owned (" + ownTag + "). Fading him in cash is the risk.");
   if (!gone && streak && streak.label === "Hot") why.push("Hot: last 3 games " + streak.l3.toFixed(1) + " DK vs " + streak.avg.toFixed(1) + " season.");
@@ -5009,7 +5022,7 @@ function playSnapshot(p) {
   if (proj > 0 && r < 0.95) risk.push("Value " + val.toFixed(2) + "x is below the slate median " + med.val.toFixed(2) + "x.");
   if (mins > 0 && mins < 20) risk.push("Thin minutes: " + Math.round(mins) + " projected.");
   if (confCls === "min-red" || confCls === "min-yellow") risk.push("Minutes " + conf.toLowerCase() + (p10 > 0 || p90 > 0 ? ": " + Math.round(p10) + "–" + Math.round(p90) + " range" : "") + ".");
-  if (dvpEdge <= -1.5 || rank >= 23) risk.push("Tough matchup: DVP Adj " + (dvpAdj ? dvpAdj.toFixed(1) : "—") + (dvpEdge ? " (" + signedNum(dvpEdge) + " vs base)" : "") + (rank ? ", rank #" + rank : "") + ".");
+  if (dvpEdge <= -1.5 || rank >= dvpToughCut(out.of)) risk.push("Tough matchup: DVP Adj " + (dvpAdj ? dvpAdj.toFixed(1) : "—") + (dvpEdge ? " (" + signedNum(dvpEdge) + " vs base)" : "") + (rank ? ", rank #" + rank : "") + ".");
   if (!cash && own >= 25) risk.push("Chalky for tournaments: " + Math.round(own) + "% owned (" + ownTag + "). You have to beat the field elsewhere.");
   if (cash && floor > 0 && proj > 0 && floor < proj * 0.5) risk.push("Low floor for cash: " + floor.toFixed(1) + ".");
   if (streak && streak.label === "Cold") risk.push("Cold: last 3 games " + streak.l3.toFixed(1) + " DK vs " + streak.avg.toFixed(1) + " season.");
@@ -6225,7 +6238,7 @@ function withFdPrice(src, salary, exportId, pos, price) {
   if (pos) row.pos = pos;
   return row;
 }
-// FanDuel single-game: 1 MVP (1.5x points, 1.5x salary) + 5 UTIL (1x), $60,000 cap.
+// FanDuel single-game: 1 MVP (1.5x points, 1.5x salary) + 5 UTIL (1x), $50,000 cap.
 // Salaries in fanduel_nba_projections.json and the FD player-list CSV are base (UTIL)
 // prices. If a salary ever arrives already MVP-priced (about 1.5x the DraftKings UTIL
 // salary), bring it back to the base price first so the MVP is not scaled twice.
@@ -6372,8 +6385,8 @@ function paintCtxPill() {
   const sd = ((sel && sel.value) || "").startsWith("Showdown");
   const set = (id, v) => { const el = document.getElementById(id); if (el) el.textContent = v; };
   set("ctxSite", fd ? "FanDuel" : "DraftKings");
-  set("ctxCap", fd ? "$60K" : "$50K");
-  set("ctxSpots", sd ? (fd ? "MVP + 5" : "CPT + 5") : (fd ? "9 Spots" : "8 Spots"));
+  set("ctxCap", "$50K");
+  set("ctxSpots", sd ? (fd ? "MVP + 5" : "CPT + 5") : "8 Spots");
   const pill = document.getElementById("ctxPill");
   if (pill) pill.classList.toggle("ctx-fd", fd);
 }
@@ -6390,12 +6403,12 @@ function paintSiteChrome() {
   const cptTitle = document.getElementById("cptMateTitle");
   const minTitle = document.getElementById("minSalTitle");
   if (siteIsFd()) {
-    set("siteRoster", "9 spots");
-    set("siteCap", "$60,000");
+    set("siteRoster", "8 spots");
+    set("siteCap", "$50,000");
     set("siteShow", "MVP + 5 UTIL");
     set("siteFile", "ID:Name");
     if (cptTitle) cptTitle.textContent = "MVP teammate";
-    if (minTitle) minTitle.textContent = "Min salary ($60k)";
+    if (minTitle) minTitle.textContent = "Min salary ($50k)";
     set("poolSalaryHead", "FD salary");
   } else {
     set("siteRoster", "8 spots");
@@ -6409,8 +6422,8 @@ function paintSiteChrome() {
   paintShapeCopy();
   if (siteIsFd()) {
     if (btn) btn.textContent = "FD upload CSV";
-    if (head) head.textContent = "FanDuel · 9 spots · $60,000";
-    if (runNote) runNote.textContent = "FanDuel file is ID:Name. Classic columns are PG, SG, SF, PF, C, G/F, F/C, UTIL, UTIL. Showdown is MVP (1.5x points and salary), then five UTIL.";
+    if (head) head.textContent = "FanDuel · 8 spots · $50,000";
+    if (runNote) runNote.textContent = "FanDuel file is ID:Name. Classic columns are G, G, G, G, F, F, F, UTIL ($50,000 cap). Single game is MVP (1.5x points and salary), then five UTIL.";
     if (upload) upload.textContent = "FanDuel upload ids look like 136655-188414 and load with the slate. The download uses ID:Name. Upload the FanDuel player-list CSV to override them.";
     if (note) note.textContent = fdStatusText();
   } else {
@@ -6722,6 +6735,8 @@ function visiblePool() {
     else if (key === "pos") { va = a.pos; vb = b.pos; }
     else if (key === "salary") { va = a.salary; vb = b.salary; }
     else if (key === "value") { va = valueOf(a); vb = valueOf(b); }
+    else if (key === "floor") { va = playerRange(a).floor; vb = playerRange(b).floor; }
+    else if (key === "ceil") { va = playerRange(a).ceil; vb = playerRange(b).ceil; }
     else if (key === "own") { va = a.own; vb = b.own; }
     else if (key === "min") { va = a.minutes || 0; vb = b.minutes || 0; }
     else if (key === "ou") { va = a.ou || 0; vb = b.ou || 0; }
@@ -6774,6 +6789,8 @@ function renderPool() {
       <td>${money(p.salary)}</td>
       <td><input type="number" class="proj" data-id="${p.id}" value="${p.proj.toFixed(1)}" step="0.1"></td>
       <td class="mincol">${shown.proj > 0 ? minDotHtml(p) : ""}${mins}${Math.abs(p.minBump || 0) >= 1 ? ` <span class="min-bump" style="color:${p.minBump > 0 ? "var(--good)" : "var(--bad)"}" data-tip="${esc(p.onOffWhy || "")}">${p.minBump > 0 ? "+" : "−"}${Math.round(Math.abs(p.minBump))}</span>` : ""}${Math.abs(p.onOffDelta || 0) >= 0.5 ? ` <span class="min-bump" style="color:${p.onOffDelta > 0 ? "var(--good)" : "var(--bad)"}" data-tip="${esc(p.onOffWhy || "")}">${p.onOffDelta > 0 ? "+" : "−"}${Math.abs(p.onOffDelta).toFixed(1)} FP</span>` : ""}</td>
+      <td>${(() => { const r = playerRange(p); return r.floor > 0 ? r.floor.toFixed(1) : "—"; })()}</td>
+      <td>${(() => { const r = playerRange(p); return r.ceil > 0 ? r.ceil.toFixed(1) : "—"; })()}</td>
       <td class="val-cell ${valueClass(val)}">${val.toFixed(2)}x${valueBarHtml(val)}</td>
       <td>${p.ou ? Number(p.ou).toFixed(1) : "—"}</td>
       <td>${sprTxt}</td>
@@ -6860,8 +6877,8 @@ function renderPoolFilters() {
     : showdown
       ? ["ALL", "CPT", "UTIL"]
       : siteIsFd()
-        ? ["ALL", "PG", "SG", "SF", "PF", "C", "G/F", "F/C"]
-        : ["ALL", "PG", "SG", "SF", "PF", "C", "G", "F"];
+        ? ["ALL", "G", "F"]
+        : ["ALL", "G", "F"];
   posHost.innerHTML = positions.map((pos) => `<button type="button" class="pchip ${posFilter === pos ? "on" : ""}" data-pos="${pos}">${pos === "ALL" ? "All pos" : pos}</button>`).join("");
   const teams = [...new Set(pool.map((p) => p.team).filter(Boolean))].sort();
   teamHost.innerHTML = [`ALL`, ...teams].map((t) => `<button type="button" class="pchip ${teamFilter === t ? "on" : ""}" data-team="${esc(t)}">${t === "ALL" ? "All teams" : esc(t)}</button>`).join("");
@@ -6920,7 +6937,7 @@ function pgs() {
     });
     return [...best.values()].sort((a, b) => b.proj - a.proj);
   }
-  return all.filter((p) => isEligible(p.pos, "PG"));
+  return all.filter((p) => isEligible(p.pos, "G"));
 }
 function matesOf(pgName) {
   const pg = pool.find((p) => p.name === pgName && p.pos !== "CPT");
@@ -6932,10 +6949,10 @@ function renderRules() {
   const stackHost = document.getElementById("stackRows");
   const groupHost = document.getElementById("groupRows");
   const sug = document.getElementById("stackSug");
-  if (!stacks.length) stackHost.innerHTML = `<div class="note">No custom stacks. The PG Stack setting still adds a light stack when it is not set to None.</div>`;
+  if (!stacks.length) stackHost.innerHTML = `<div class="note">No custom stacks. The Guard Stack setting still adds a light stack when it is not set to None.</div>`;
   else stackHost.innerHTML = stacks.map((s) => `
     <div class="rule" data-id="${s.id}">
-      <label>${(document.getElementById("slateSelect").value || "").startsWith("Showdown") ? "Anchor" : "PG"}<select class="st-pg" data-id="${s.id}">${nameOptions(pgs(), s.pg, "Select")}</select></label>
+      <label>${(document.getElementById("slateSelect").value || "").startsWith("Showdown") ? "Anchor" : "Guard"}<select class="st-pg" data-id="${s.id}">${nameOptions(pgs(), s.pg, "Select")}</select></label>
       <label>With<select class="st-m1" data-id="${s.id}">${nameOptions(matesOf(s.pg), s.m1, "Teammate")}</select></label>
       <label>And<select class="st-m2" data-id="${s.id}">${nameOptions(matesOf(s.pg), s.m2, "Optional")}</select></label>
       <label>On %<input class="st-pct" data-id="${s.id}" type="number" min="0" max="100" value="${s.pct}"></label>
@@ -6974,7 +6991,7 @@ function renderRules() {
   });
   sug.innerHTML = ideas.slice(0, 6).map((idea, i) =>
     `<button type="button" class="sug" data-i="${i}">${esc(idea.label)}</button>`
-  ).join("") || `<span class="note">No PG pairs on this slate.</span>`;
+  ).join("") || `<span class="note">No guard pairs on this slate.</span>`;
   sug.querySelectorAll(".sug").forEach((btn) => btn.onclick = () => {
     const idea = ideas[+btn.dataset.i];
     if (!idea) return;
@@ -7167,7 +7184,7 @@ function renderCheatBoard(rows) {
       ? live.filter((p) => role(p) === "Mid Exposure").sort(byProj)
       : live.filter((p) => p.own > 0 && p.own <= 12 && (p.minutes || 0) >= 22 && valueOf(p) >= 4.6 && !["Fade", "Limit"].includes(role(p))).sort((a, b) => b.proj - a.proj) },
     { key: "floor", title: "Cash / floor", sub: "Highest floor with 26+ minutes", list: live.filter((p) => (p.minutes || 0) >= 26 && !["Fade"].includes(role(p))).sort((a, b) => playerRange(b).floor - playerRange(a).floor) },
-    { key: "dvp", title: "Matchup / DVP targets", sub: "Opponent DVP #1–10 at the position", list: live.filter((p) => { const n = rankOf(p); return n > 0 && n <= 10 && (p.minutes || 0) >= 20; }).sort(byProj) },
+    { key: "dvp", title: "Matchup / DVP targets", sub: "Opponent DVP in the softest third at the position", list: live.filter((p) => { const n = rankOf(p); return n > 0 && n <= dvpSoftCut(dvpOfCount) && (p.minutes || 0) >= 20; }).sort(byProj) },
     { key: "punt", title: "Punts & salary savers", sub: (siteIsFd() ? "$5,200" : "$4,500") + " or less, still projected", list: live.filter((p) => p.salary <= puntLine() && !["Fade"].includes(role(p))).sort(byProj) },
   ];
   csBoardCache = defs;
@@ -7357,7 +7374,7 @@ function sheetPlayer(p) {
 }
 function posToken(p) {
   const raw = primaryPos(p);
-  const order = ["PG", "SG", "SF", "PF", "C", "G", "F"];
+  const order = ["G", "F"];
   const hit = order.find((slot) => isEligible(raw, slot) || raw === slot);
   return hit || raw || "—";
 }
@@ -7494,10 +7511,10 @@ function renderSlatePreview() {
   const isShowdown = (document.getElementById("slateSelect").value || "").startsWith("Showdown");
   if (lab) lab.textContent = isShowdown
     ? (siteIsFd()
-      ? "FanDuel single-game is 1 MVP and 5 UTIL under $60,000. MVP is 1.5× points and 1.5× salary. A name opens the player card."
+      ? "FanDuel single-game is 1 MVP and 5 UTIL under $50,000. MVP is 1.5× points and 1.5× salary. A name opens the player card."
       : "DraftKings showdown is captain plus 5 under $50,000. The captain row is 1.5×. A name opens the player card.")
     : (siteIsFd()
-      ? "FanDuel classic is 9 spots under $60,000. High total and a short spread is the environment."
+      ? "FanDuel classic is 8 spots under $50,000. High total and a short spread is the environment."
       : "DraftKings classic is 8 spots under $50,000. High total and a short spread is the environment.");
   if (!games.length) {
     host.innerHTML = `<div class="note">No games on this slate.</div>`;
@@ -7530,11 +7547,11 @@ function renderSlatePreview() {
   const stackRows = ideas.map((s, i) => `<div class="sp-row"><span>${i + 1}. ${nameBtn(s.pg.name)} + ${s.mates.map((m) => nameBtn(m.name)).join(" + ")} <span class="cs-sub">${esc(s.pg.team)}</span></span><span>${s.fp.toFixed(1)} · ${s.val.toFixed(2)}x</span></div>`).join("") || `<div class="sp-row">No point-guard stack on this slate.</div>`;
   const rules = isShowdown
     ? (siteIsFd()
-      ? `<p class="note">1 MVP (1.5× points and salary) and five UTIL, under $60,000. Those multipliers are already on the salary and the projection. Pair the MVP with a teammate. Bring-back is a bonus, not a rule.</p>`
+      ? `<p class="note">1 MVP (1.5× points and salary) and five UTIL, under $50,000. Those multipliers are already on the salary and the projection. Pair the MVP with a teammate. Bring-back is a bonus, not a rule.</p>`
       : `<p class="note">Captain plus five utility spots, under $50,000. The captain salary in the pool is already 1.5×, and the projection is scaled to match. Pair the captain with a teammate. Bring-back is a bonus, not a rule.</p>`)
     : (siteIsFd()
-      ? `<p class="note">Nine spots: PG, SG, SF, PF, C, G/F, F/C, UTIL, UTIL, under $60,000. One point-guard stack, two or three from that team.</p>`
-      : `<p class="note">Eight spots: PG, SG, SF, PF, C, G, F, UTIL, under $50,000. One point-guard stack, two or three from that team. A five-man stack is not the edge.</p>`);
+      ? `<p class="note">Eight spots: G, G, G, G, F, F, F, UTIL, under $50,000. One guard stack, two or three from that team.</p>`
+      : `<p class="note">Eight spots: G, G, G, F, F, F, UTIL, UTIL, under $50,000. One guard stack, two or three from that team. A five-man stack is not the edge.</p>`);
   const seenTop = new Set();
   const tagged = [];
   pool.forEach((p) => {
@@ -7567,10 +7584,9 @@ function renderSlatePreview() {
     sec(isShowdown ? "Showdown rules" : "Classic rules", rules, false),
     sec("Games by total", `<p class="note">Highest total is the first place the points are. Lineups opens that game.</p>${gameRows}`, true),
     sec("Wide spreads", `<p class="note">A number of 7.5 or more. The favorite can sit, and the bench minutes matter more.</p>${riskRows}`, false),
-    sec("Top point guards", topPos("PG"), false),
-    sec("Top wings", topPos("SG") + topPos("SF"), false),
-    sec("Top bigs", topPos("PF") + topPos("C"), false),
-    sec(isShowdown ? "Best game stacks" : "Best point-guard stacks", stackRows, false),
+    sec("Top guards", topPos("G"), false),
+    sec("Top forwards", topPos("F"), false),
+    sec(isShowdown ? "Best game stacks" : "Best guard stacks", stackRows, false),
   ].join("");
   bindNames(host);
   host.querySelectorAll(".open-game").forEach((btn) => {
@@ -7616,6 +7632,11 @@ function loadScheduleDays(days) {
     schedulePromise = fetch(cacheBust(SCHEDULE_URL)).then((r) => (r.ok ? r.json() : {})).catch(() => ({})).then((data) => {
       const map = (data && data.days) || {};
       Object.keys(map).forEach((d) => scheduleByDay.set(d, new Set((map[d] || []).map((t) => canonTeam(t)))));
+      if (data && Array.isArray(data.d1_teams) && data.d1_teams.length) {
+        d1Teams = new Set(data.d1_teams.map((t) => canonTeam(t)));
+        dvpIndexCache = null;
+        if (typeof renderDvp === "function" && document.getElementById("tab-dvp") && document.getElementById("tab-dvp").style.display !== "none") renderDvp();
+      }
       return map;
     });
   }
@@ -7697,30 +7718,28 @@ function renderGamePreview() {
   };
   const pill = (rank) => {
     if (!rank) return `<span class="cs-sub">—</span>`;
-    const cls = rank <= 10 ? "soft" : rank >= 21 ? "tough" : "mid";
+    const cls = dvpTone(rank, dvpOfCount);
     return `<span class="dvp-pill ${cls}">#${rank}</span>`;
   };
   const minutesOk = (p) => (p.minutes || 0) >= 18 || p.starter === "Yes";
   const matchupRank = (p) => {
-    const first = String(primaryPos(p) || "").split(/[/,]/)[0].trim().toUpperCase();
-    const pos = ["PG", "SG", "SF", "PF", "C"].includes(first) ? first : posToken(p);
+    const pos = dvpSlotOf(p);
     const cell = dvpFor(p.opp, pos);
     return cell && cell.rank <= 30 ? cell.rank : 0;
   };
   const named = (list) => list.length
     ? list.map((p) => `${nameBtn(p.name)} ${esc(rosterPos(p))} #${matchupRank(p)}`).join(" · ")
     : `<span class="cs-sub">None with 18+ minutes.</span>`;
-  const good = dvpPlayers.filter((p) => minutesOk(p) && matchupRank(p) && matchupRank(p) <= 10).sort((a, b) => matchupRank(a) - matchupRank(b));
-  const tough = dvpPlayers.filter((p) => minutesOk(p) && matchupRank(p) >= 21).sort((a, b) => matchupRank(b) - matchupRank(a));
-  const posOrder = ["PG", "SG", "SF", "PF", "C"];
+  const good = dvpPlayers.filter((p) => minutesOk(p) && matchupRank(p) && matchupRank(p) <= dvpSoftCut(dvpOfCount)).sort((a, b) => matchupRank(a) - matchupRank(b));
+  const tough = dvpPlayers.filter((p) => minutesOk(p) && matchupRank(p) >= dvpToughCut(dvpOfCount)).sort((a, b) => matchupRank(b) - matchupRank(a));
+  const posOrder = ["G", "F"];
   const dvpCards = teams.map((tm) => {
     const opp = teams.find((t) => t !== tm) || "";
     const side = dvpPlayers.filter((p) => p.team === tm);
     const slotOf = (p) => {
       const hit = (projectedStarters.get(canonTeam(tm)) || []).find((s) => samePlayer(s.name, p.name));
       if (hit) return hit.pos;
-      const first = String(primaryPos(p) || "").split(/[/,]/)[0].trim().toUpperCase();
-      return ["PG", "SG", "SF", "PF", "C"].includes(first) ? first : posToken(p);
+      return dvpSlotOf(p);
     };
     const rows = posOrder.map((pos) => {
       const atPos = side.filter((p) => slotOf(p) === pos);
@@ -7740,7 +7759,7 @@ function renderGamePreview() {
       <table class="gp-dvp-table"><thead><tr><th>Pos</th><th>Rank</th><th>FP allowed</th><th title="Fantasy points per minute this defense allows to the position: FP allowed divided by minutes played at the spot.">FPPM</th><th>18+ min</th></tr></thead><tbody>${rows}</tbody></table>
     </div>`;
   }).join("");
-  const hasDvp = dvpReady() && teams.some((tm) => ["PG", "SG", "SF", "PF", "C"].some((pos) => dvpFor(teams.find((t) => t !== tm), pos)));
+  const hasDvp = dvpReady() && teams.some((tm) => ["G", "F"].some((pos) => dvpFor(teams.find((t) => t !== tm), pos)));
   const dvpBody = !dvpReady()
     ? `<div class="lu-empty">DVP data is still loading.</div>`
     : hasDvp
@@ -7902,6 +7921,7 @@ function ensureLogs() {
         blk: numLog(row.BLK),
         tov: numLog(row.TOV),
         pf: numLog(row.PF),
+        logPos: String(row.POS || "").toUpperCase(),
         fgm: numLog(row.FGM),
         fga: numLog(row.FGA),
         fg: row["FG%"] && row["FG%"] !== "-" ? row["FG%"] : "",
@@ -8192,7 +8212,7 @@ function dvpWindowId() {
   return el && el.value ? el.value : "season";
 }
 function dvpPosList() {
-  return ["PG", "SG", "SF", "PF", "C", "G", "F", "GF", "CF"];
+  return ["G", "F"];
 }
 function dvpPosLabel(pos) {
   return {
@@ -8201,7 +8221,7 @@ function dvpPosLabel(pos) {
     SF: "Small forward",
     PF: "Power forward",
     C: "Center",
-    G: "Guard. Point guards and shooting guards added together.",
+    G: "Guards.",
     F: "Forward. Small forwards and power forwards added together.",
     GF: "Guard forward. Shooting guards and small forwards added together.",
     CF: "Center forward. Power forwards and centers added together.",
@@ -8260,6 +8280,21 @@ function loadDvpSheet() {
 }
 // Rank and per-game / per-minute fantasy points a defense allows to one spot.
 // Averages divide by GP (team games). FPPM is FP allowed / minutes played at the spot.
+// DVP ranks count Division I defenses only. Game logs also hold lower-division
+// opponents, which would otherwise push every D-I rank into the hundreds.
+let d1Teams = null;
+// Load the Division I list up front (the schedule loader is lazy).
+fetch(cacheBust(SCHEDULE_URL)).then((r) => (r.ok ? r.json() : null)).then((data) => {
+  if (data && Array.isArray(data.d1_teams) && data.d1_teams.length) {
+    d1Teams = new Set(data.d1_teams.map((t) => canonTeam(t)));
+    dvpIndexCache = null;
+  }
+}).catch(() => {});
+function dvpInRankPool(team) { return !d1Teams || !d1Teams.size || d1Teams.has(canonTeam(team)); }
+function dvpSoftCut(of) { return Math.max(1, Math.round((of || 30) / 3)); }
+function dvpToughCut(of) { const n = of || 30; return n - Math.max(1, Math.round(n / 3)) + 1; }
+function dvpTone(rank, of) { return !rank ? "mid" : rank <= dvpSoftCut(of) ? "soft" : rank >= dvpToughCut(of) ? "tough" : "mid"; }
+let dvpOfCount = 0;
 function dvpFor(team, pos, win) {
   if (!dvpReady() || !team || !pos) return null;
   const windowId = win || dvpWindowId();
@@ -8272,7 +8307,9 @@ function dvpFor(team, pos, win) {
     });
     const map = new Map();
     const perGame = (r) => (r.gp > 0 ? r.fpts / r.gp : 0);
-    byPos.forEach((list, slot) => {
+    byPos.forEach((all, slot) => {
+      const di = all.filter((r) => dvpInRankPool(r.team));
+      const list = di.length >= 50 ? di : all;
       const order = list.slice().sort((a, b) => perGame(b) - perGame(a));
       const totF = list.reduce((n, r) => n + (r.fpts || 0), 0);
       const totM = list.reduce((n, r) => n + (r.min || 0), 0);
@@ -8292,14 +8329,45 @@ function dvpFor(team, pos, win) {
           lgFpts,
         });
       });
+      all.forEach((r) => {
+        const key = canonTeam(r.team) + "|" + slot;
+        if (map.has(key)) return;
+        const v = perGame(r);
+        const worse = order.filter((o) => perGame(o) > v).length;
+        map.set(key, {
+          rank: Math.min(order.length, worse + 1),
+          fpts: v,
+          fppm: r.min > 0 ? r.fpts / r.min : 0,
+          min: r.gp > 0 ? r.min / r.gp : 0,
+          gp: r.gp,
+          app: r.app || 0,
+          of: order.length,
+          lgFppm,
+          lgFpts,
+        });
+      });
+      if (order.length) dvpOfCount = order.length;
     });
     dvpIndexCache[windowId] = map;
   }
   return dvpIndexCache[windowId].get(canonTeam(team) + "|" + pos) || null;
 }
 function dvpSlotOf(p) {
-  const first = String(primaryPos(p) || "").split(/[/,]/)[0].trim().toUpperCase();
-  return ["PG", "SG", "SF", "PF", "C"].includes(first) ? first : posToken(p);
+  let raw = String(primaryPos(p) || "").toUpperCase();
+  if (!raw || specialPos(raw) || raw === "UTIL") {
+    const src = allRows.find((x) => x.name === p.name && x.pos && !specialPos(x.pos));
+    raw = src ? String(src.pos).toUpperCase() : raw;
+  }
+  const t = posTokens(raw);
+  if (t.includes("G") || t.includes("PG") || t.includes("SG")) return "G";
+  if (t.includes("F") || t.includes("C") || t.includes("SF") || t.includes("PF")) return "F";
+  const lp = (typeof logPosFor === "function") ? logPosFor(p.name) : "";
+  return lp === "F" ? "F" : "G";
+}
+function logPosFor(name) {
+  if (!logByName) return "";
+  const games = logByName.get(foldName(name)) || [];
+  return games.length && games[0].logPos ? games[0].logPos : "";
 }
 // Player matchup: rank and a shrunk, capped DVP Adj.
 // Edge = half the per-minute edge (opp FPPM allowed / league FPPM at the spot - 1) plus half the
@@ -8349,12 +8417,12 @@ function dvpKpis(p) {
     '<div class="dk-kpi" data-tip="' + esc(tip) + '"><div class="v">' + (dv.adj ? dv.adj.toFixed(1) : "—") + '</div><div class="k">DVP Adj</div></div>';
 }
 function dvpStrip(opp) {
-  const slots = ["PG", "SG", "SF", "PF", "C"];
+  const slots = ["G", "F"];
   if (!dvpReady()) return `<div class="dvp-strip"><span class="cs-sub">DVP data is still loading.</span></div>`;
   return `<div class="dvp-strip">${slots.map((pos) => {
     const cell = dvpFor(opp, pos);
     if (!cell) return `<span class="dvp-chip"><b>${pos}</b><span>—</span></span>`;
-    const cls = cell.rank <= 10 ? "soft" : cell.rank >= 21 ? "tough" : "mid";
+    const cls = dvpTone(cell.rank, cell.of);
     return `<span class="dvp-chip" data-tip="What ${esc(opp)} allow to ${pos}. Rank ${cell.rank} of ${cell.of}. ${cell.fpts.toFixed(1)} fantasy points per game. Rank 1 allows the most."><b>${pos}</b><span class="dvp-pill ${cls}">#${cell.rank}</span><span>${cell.fpts.toFixed(1)}</span></span>`;
   }).join("")}</div>`;
 }
@@ -8386,8 +8454,14 @@ function renderDvp() {
   const slateOnly = document.getElementById("dvpSlate").checked;
   const pack = dvpRows();
   const rows = pack.rows.filter((r) => r.pos === dvpPos);
-  const order = rows.slice().sort((a, b) => dvpValue(b, "fpts", mode) - dvpValue(a, "fpts", mode));
+  const diRows = rows.filter((r) => dvpInRankPool(r.team));
+  const order = (diRows.length >= 50 ? diRows : rows).slice().sort((a, b) => dvpValue(b, "fpts", mode) - dvpValue(a, "fpts", mode));
   const rankOfTeam = new Map(order.map((r, i) => [r.team, i + 1]));
+  rows.forEach((r) => {
+    if (rankOfTeam.has(r.team)) return;
+    const v = dvpValue(r, "fpts", mode);
+    rankOfTeam.set(r.team, Math.min(order.length, order.filter((o) => dvpValue(o, "fpts", mode) > v).length + 1));
+  });
   const onSlate = new Set(pool.map((p) => canonTeam(p.team)).filter(Boolean));
   let shown = rows.filter((r) => !slateOnly || onSlate.has(r.team));
   shown.sort((a, b) => {
@@ -8403,9 +8477,7 @@ function renderDvp() {
   const heat = (document.getElementById("dvpStyle") || {}).value === "heat";
   const viewName = mode === "min" ? "per minute" : "per game";
   const sample = dvpWindowId() === "l10" ? "last 10 games" : "this season";
-  const splitNote = ["G", "F", "GF", "CF"].includes(dvpPos)
-    ? dvpPosLabel(dvpPos) + " The total is bigger because it is two spots."
-    : "Each row is one primary position.";
+  const splitNote = "Each row is one position (guards or forwards/centers).";
   note.textContent = shown.length
     ? `${dvpPos} allowed, ${viewName}, ${sample}${heat ? ", heat view" : ""}. ${splitNote} Rank 1 allows the most fantasy points${heat ? ". Green allows the most of that stat. Red allows the least. Turnovers and fouls are flipped." : ""}${slateOnly ? ". This table is only the teams on the slate" : ""}. ${pack.source === "sheet" ? "Updated with every game this season." : "Added up from this season's game logs."}`
     : (dvpWindowId() === "l10" && pack.source !== "sheet" ? "Last 10 is not available yet. Switch to Season." : "No games at this spot yet.");
@@ -8431,7 +8503,7 @@ function renderDvp() {
     const cells = DVP_COLS.map((c) => {
       if (c.key === "team") return `<td class="team"><b>${esc(r.team)}</b>${onSlate.has(r.team) ? ' <span class="tag s">Slate</span>' : ""}</td>`;
       if (c.key === "rank") {
-        const cls = rank <= 10 ? "soft" : rank >= 21 ? "tough" : "mid";
+        const cls = dvpTone(rank, dvpOfCount);
         return `<td><span class="dvp-pill ${cls}">#${rank}</span></td>`;
       }
       const n = dvpValue(r, c.key, mode);
@@ -8484,7 +8556,7 @@ function splitRow(label, list) {
   return `<tr><td>${esc(label)}</td><td>${list.length}</td><td>${cell("min", 1)}</td><td>${cell("pts", 1)}</td><td>${cell("reb", 1)}</td><td>${cell("ast", 1)}</td><td>${cell("stl", 1)}</td><td>${cell("blk", 1)}</td><td>${cell("tov", 1)}</td><td><b>${cell("fpts", 1)}</b></td></tr>`;
 }
 
-// Player headshots: official NBA headshot by player, with the suit-and-tie silhouette as fallback.
+// Player photos, with the suit-and-tie silhouette as fallback.
 const SUIT_FALLBACK_SRC = "data:image/svg+xml,%3Csvg%20xmlns='http:%2F%2Fwww.w3.org%2F2000%2Fsvg'%20viewBox='0%200%20120%20120'%3E%3Cdefs%3E%3ClinearGradient%20id='b'%20x1='0'%20y1='0'%20x2='0'%20y2='1'%3E%3Cstop%20offset='0'%20stop-color='%232a3a5e'%2F%3E%3Cstop%20offset='1'%20stop-color='%2317203a'%2F%3E%3C%2FlinearGradient%3E%3ClinearGradient%20id='s'%20x1='0'%20y1='0'%20x2='0'%20y2='1'%3E%3Cstop%20offset='0'%20stop-color='%233b4663'%2F%3E%3Cstop%20offset='1'%20stop-color='%23232c45'%2F%3E%3C%2FlinearGradient%3E%3C%2Fdefs%3E%3Crect%20width='120'%20height='120'%20fill='url%28%23b%29'%2F%3E%3Ccircle%20cx='60'%20cy='45'%20r='21'%20fill='%23c9d1e3'%2F%3E%3Cpath%20d='M50%2060h20v12l-10%209-10-9z'%20fill='%23b9c2d8'%2F%3E%3Cpath%20d='M18%20120c1-24%2015-38%2036-43l6%208%206-8c21%205%2035%2019%2036%2043z'%20fill='url%28%23s%29'%2F%3E%3Cpath%20d='M54%2077l6%208%206-8%205%204-11%2039-11-39z'%20fill='%23f1f4fa'%2F%3E%3Cpath%20d='M57.5%2084h5l1.6%205-4.1%204-4.1-4z'%20fill='%2347C6C8'%2F%3E%3Cpath%20d='M58.2%2092h3.6l2.4%2022-4.2%206-4.2-6z'%20fill='%233aa9ad'%2F%3E%3Cpath%20d='M54%2077l-9%205%208%2015%207-12z'%20fill='%232c3654'%2F%3E%3Cpath%20d='M66%2077l9%205-8%2015-7-12z'%20fill='%232c3654'%2F%3E%3C%2Fsvg%3E";
 const NBA_HEADSHOT_IDS = (() => {
   const m = new Map();
@@ -8500,14 +8572,12 @@ function usableSheetHeadshot(url) {
   if (/businessman|placeholder|default/i.test(u)) return "";
   return u;
 }
-// Ordered sources: sheet Headshot URL (when it holds a real photo), official NBA headshot, suit-and-tie fallback.
+// Ordered sources: sheet Headshot URL (when it holds a real photo), player photo, suit-and-tie fallback.
 function headshotSources(p) {
   const out = [];
   const sheet = usableSheetHeadshot(p && p.headshot);
   if (sheet) out.push(sheet);
-  const id = nbaHeadshotId(p && p.name);
-  // Official NBA headshot, then the suit-and-tie fallback.
-  if (id) out.push("https://cdn.nba.com/headshots/nba/latest/260x190/" + id + ".png");
+  // CBB has no player headshot feed; fall back to the suit-and-tie silhouette.
   out.push(SUIT_FALLBACK_SRC);
   return out;
 }
@@ -9078,7 +9148,7 @@ function gameLogPane(p, games, loading) {
   return `
     <div class="log-tools">
       <div class="log-search">
-        <input type="search" data-logsearch autocomplete="off" placeholder="Filter by opponent (e.g. BOS, LAL)..." aria-label="Filter game log by opponent" value="${esc(gameLogState.q)}">
+        <input type="search" data-logsearch autocomplete="off" placeholder="Filter by opponent (e.g. DUKE, KU)..." aria-label="Filter game log by opponent" value="${esc(gameLogState.q)}">
         <button type="button" class="log-clear" data-logclear aria-label="Clear opponent filter" title="Clear"${gameLogState.q ? "" : " hidden"}>✕</button>
       </div>
       ${p && p.opp && vsN ? `<button type="button" class="log-opp-pill${pillOn ? " on" : ""}" data-logpill="${esc(canonTeam(p.opp))}" aria-pressed="${pillOn ? "true" : "false"}" title="Show only games against ${esc(p.opp)}">vs ${esc(p.opp)} (${vsN})</button>` : ""}
@@ -9289,10 +9359,10 @@ function renderStacks() {
         ${s.opp ? `<button type="button" class="secondary mini use-back" data-names="${esc(names.join("|"))}">Bring-back</button>` : ""}
       </td>
     </tr>`;
-  }).join("") || `<tr><td colspan="11" class="note">No point-guard stacks on this slate. The projected pool may be too thin.</td></tr>`;
+  }).join("") || `<tr><td colspan="11" class="note">No guard stacks on this slate. The projected pool may be too thin.</td></tr>`;
   host.innerHTML = `${kpis}
     <div class="subhead">Games to stack</div>
-    <p class="note">${isShowdown ? "Best group on that game, priced at the utility salary. " : "Best point-guard group on that game. "}A stack is listed when every player has a real minute role and the group leaves at least ${siteIsFd() ? "$4,000" : "$3,400"} for each open spot. 3 + 2 is three from one team and two from the other side. Use puts that group on the percent of lineups you pick.</p>
+    <p class="note">${isShowdown ? "Best group on that game, priced at the utility salary. " : "Best guard group on that game. "}A stack is listed when every player has a real minute role and the group leaves at least ${siteIsFd() ? "$4,000" : "$3,400"} for each open spot. 3 + 2 is three from one team and two from the other side. Use puts that group on the percent of lineups you pick.</p>
     <div class="lab-wrap"><table class="sl-table"><thead><tr><th>Game</th><th>O/U</th><th>FP</th><th>Best group</th><th>Bring-back</th><th></th></tr></thead><tbody>${gameRows}</tbody></table></div>
     <div class="subhead">Ranked stacks</div>
     <div class="lab-wrap"><table class="sl-table"><thead><tr><th>#</th><th>Guard</th><th>With</th><th>Team</th><th>FP</th><th>Value</th><th>Salary</th><th>Left</th><th>Own</th><th>Bring-back</th><th></th></tr></thead><tbody>${stackRows}</tbody></table></div>`;
@@ -9715,6 +9785,8 @@ function polishSet(list, pool, settings, groups) {
     const restore = () => lu.players.forEach((p) => used.set(p.name, (used.get(p.name) || 0) + 1));
     const inLu = new Set(lu.players.map((p) => p.name));
     const pinned = new Set(lu.players.filter((p) => p.use === "lock").map((p) => p.name));
+    // Keep locks, custom stacks, and the auto guard stack that this lineup was seeded with.
+    (lu.pinned || []).forEach((n) => pinned.add(n));
     const prevSets = out.filter((_, j) => j !== i).map((x) => ({ key: keyOf(x), names: new Set(x.players.map((p) => p.name)) }));
     const run = { ...settings, used, num };
     const roster = deepPolish({ ...lu.slots }, pool, run, groups, pinned, {
@@ -10058,7 +10130,7 @@ function correlated(lu, isShowdown) {
     const cpt = captainPlayer(lu.slots);
     return !!(cpt && lu.players.some((p) => p !== cpt && p.team === cpt.team));
   }
-  return lu.players.some((p) => isEligible(p.pos, "PG") && lu.players.some((m) => m.name !== p.name && m.team === p.team));
+  return lu.players.some((p) => isEligible(p.pos, "G") && lu.players.some((m) => m.name !== p.name && m.team === p.team));
 }
 
 function renderReview() {
@@ -10108,7 +10180,7 @@ function renderReview() {
     metric(avgProj.toFixed(1), "Avg projection", false),
     metric(money(Math.round(avgLeft)), "Avg salary left", leftWarn),
     metric(Math.round(avgOwn) + "%", ownFromFeed ? "Avg total own" : "Avg total own est", ownWarn),
-    metric(Math.round(corr * 100) + "%", isShowdown ? "CPT + teammate" : "PG + teammate", corrWarn),
+    metric(Math.round(corr * 100) + "%", isShowdown ? "CPT + teammate" : "G + teammate", corrWarn),
     metric(String(maxTeam), "Most from one team", maxTeam > 4),
     metric(String(dupes), "Duplicate lineups", dupes > 0),
   ];
@@ -10836,7 +10908,7 @@ function renderVariations() {
     : "No legal variation exists for these spots: every swap would break the salary cap or repeat a player." + lockNote + swapNote);
 }
 
-// Lineup Variations display order. DraftKings Classic reads PG, SG, SF, PF, C, G, F, UTIL (the upload order);
+// Lineup Variations display order. DraftKings CBB Classic reads G, G, G, F, F, F, UTIL, UTIL;
 // FanDuel Classic and both showdowns keep their natural slot order (CPT / MVP first, then UTIL).
 function handKeys() {
   const isShowdown = (document.getElementById("slateSelect").value || "").startsWith("Showdown");
@@ -10951,7 +11023,7 @@ function renderHand() {
   const chips = document.getElementById("varPos");
   const chipKeys = isShowdown
     ? (siteIsFd() ? ["ALL", "MVP", "UTIL"] : ["ALL", "CPT", "UTIL"])
-    : (siteIsFd() ? ["ALL", "PG", "SG", "SF", "PF", "C", "G/F", "F/C"] : ["ALL", "PG", "SG", "SF", "PF", "C", "G", "F", "UTIL"]);
+    : ["ALL", "G", "F", "UTIL"];
   if (!chipKeys.includes(varPosFilter)) varPosFilter = "ALL";
   chips.innerHTML = chipKeys.map((k) => `<button type="button" class="pchip ${varPosFilter === k ? "on" : ""}" data-pos="${k}">${k === "ALL" ? "ALL" : k}</button>`).join("");
   const q = (document.getElementById("varSearch").value || "").toLowerCase();
@@ -11624,7 +11696,7 @@ const SETTING_TIPS = {
   leverage: "How hard the builder prefers lower ownership. 0 plays the chalk. 55 hunts the thin spots.",
   minUnique: "Each lineup must differ from the one before it by at least this many players.",
   maxTeam: "Most players from one team. Classic GPP is usually 3.",
-  pgStack: "Require a point guard plus this many teammates. None turns the auto stack off.",
+  pgStack: "Require a guard plus this many teammates. None turns the auto stack off.",
   bringBack: "A bonus for one player from the other side of that stack. It does not ban a lineup.",
   ceiling: "Extra weight on the higher end of a projection. Milly uses more of this than cash.",
   ownBand: "Which ownership range the builder prefers. This is the estimate in the pool, not a live contest.",
@@ -12101,13 +12173,13 @@ async function loadLiveFeed() {
 const PRESETS = {
   open: { num: 20, rand: 6, maxE: 100, lev: 0, uniq: 1, stack: 0, bb: 0, ceil: 0, minSal: 49000, maxLeft: 1000, team: 4, own: "off", split: "any", cpt: 0, tot: "off", note: "Best lineups. Highest total projection that still fits the cap, your locks, your fades, and each player's exposure. No stack, no ownership lean, and no salary shape. Studs and value are allowed when they score more. It spends close to the cap. Global max starts at 100%." },
   balanced: { num: 20, rand: 10, maxE: 70, lev: 0, uniq: 1, stack: 0, bb: 0, ceil: 0, minSal: 49000, maxLeft: 1000, team: 4, own: "off", split: "any", cpt: 0, tot: "off", note: "Fair and balanced. At most one player at $9,000 or more and one at $4,500 or less. The other six stay between those prices. It still spends close to the cap and takes the highest projection inside that shape. A lock can force a second stud or a second punt." },
-  cash: { num: 1, rand: 3, maxE: 100, lev: 0, uniq: 0, stack: 1, bb: 0, ceil: 0, minSal: 49600, maxLeft: 400, team: 3, own: "cash", split: "33", cpt: 1, tot: "off", note: "One cash lineup. Spend to $400 left, play the chalk, and keep a light point-guard teammate. Game total lean is off." },
+  cash: { num: 1, rand: 3, maxE: 100, lev: 0, uniq: 0, stack: 1, bb: 0, ceil: 0, minSal: 49600, maxLeft: 400, team: 3, own: "cash", split: "33", cpt: 1, tot: "off", note: "One cash lineup. Spend to $400 left, play the chalk, and keep a light guard teammate. Game total lean is off." },
   chalk: { num: 1, rand: 2, maxE: 100, lev: 0, uniq: 0, stack: 1, bb: 0, ceil: 0, minSal: 49700, maxLeft: 300, team: 3, own: "chalk", split: "33", cpt: 1, tot: "off", note: "Eat the chalk. Ownership lean stays on the popular values. Use this for a single 50/50 or head-to-head." },
-  gpp: { num: 20, rand: 15, maxE: 35, lev: 35, uniq: 2, stack: 1, bb: 0, ceil: 18, minSal: 49600, maxLeft: 400, team: 3, own: "gpp", split: "42", cpt: 1, tot: "high", note: "20-max default. One point guard plus a teammate, two to three from a team, a 12–24% ownership lean, and a nudge toward the higher total. It spends to within $400 of the cap." },
+  gpp: { num: 20, rand: 15, maxE: 35, lev: 35, uniq: 2, stack: 1, bb: 0, ceil: 18, minSal: 49600, maxLeft: 400, team: 3, own: "gpp", split: "42", cpt: 1, tot: "high", note: "20-max default. One guard plus a teammate, two to three from a team, a 12–24% ownership lean, and a nudge toward the higher total. It spends to within $400 of the cap." },
   milly: { num: 150, rand: 24, maxE: 18, lev: 55, uniq: 3, stack: 1, bb: 1, ceil: 28, minSal: 48000, maxLeft: 1800, team: 3, own: "lev", split: "42", cpt: 1, tot: "high", note: "150-max. Lower exposure, more leverage, a bring-back bonus, higher totals, and lineups that differ by at least 3 players." },
   stars: { num: 20, rand: 12, maxE: 40, lev: 22, uniq: 1, stack: 1, bb: 0, ceil: 12, minSal: 49200, maxLeft: 700, team: 3, own: "gpp", split: "42", cpt: 1, tot: "high", note: "Two players at $9,000 or more and two at $4,500 or less. The rest is the value that makes the salary work." },
   unique: { num: 50, rand: 22, maxE: 22, lev: 48, uniq: 4, stack: 1, bb: 0, ceil: 22, minSal: 47000, maxLeft: 2200, team: 3, own: "lev", split: "42", cpt: 1, tot: "high", note: "Four different players from the last lineup. Leave more salary if that is what makes the low-owned piece fit." },
-  mini: { num: 20, rand: 14, maxE: 40, lev: 30, uniq: 2, stack: 1, bb: 0, ceil: 16, minSal: 49000, maxLeft: 1000, team: 3, own: "gpp", split: "42", cpt: 1, tot: "high", note: "Point guard plus one teammate only. Leaves room for a second game instead of a four-man stack." },
+  mini: { num: 20, rand: 14, maxE: 40, lev: 30, uniq: 2, stack: 1, bb: 0, ceil: 16, minSal: 49000, maxLeft: 1000, team: 3, own: "gpp", split: "42", cpt: 1, tot: "high", note: "Guard plus one teammate only. Leaves room for a second game instead of a four-man stack." },
   sd_cash: { num: 1, rand: 3, maxE: 100, lev: 0, uniq: 0, stack: 0, bb: 0, ceil: 0, minSal: 49600, maxLeft: 400, team: 4, own: "cash", split: "33", cpt: 1, tot: "off", note: "Showdown cash. 3–3 split, captain prefers a teammate, spend within $400." },
   sd_gpp: { num: 20, rand: 18, maxE: 55, lev: 40, uniq: 1, stack: 0, bb: 1, ceil: 22, minSal: 47600, maxLeft: 2400, team: 4, own: "gpp", split: "42", cpt: 2, tot: "high", note: "Showdown 20-max. 4–2 split and the captain must bring one teammate. Exposure is higher than classic because the pool is one game. One new player from the lineup before it." },
   sd_smash: { num: 20, rand: 16, maxE: 50, lev: 28, uniq: 1, stack: 0, bb: 0, ceil: 20, minSal: 47600, maxLeft: 2400, team: 5, own: "gpp", split: "51", cpt: 2, tot: "high", note: "Showdown smash. 5–1 toward the favorite, captain with a teammate. It stops early instead of using a zero-projection player if the salary cannot get there." },
@@ -12306,7 +12378,7 @@ function poolDvpPill(p) {
   let rank = 0, of = 30;
   try { const d = playerDvp(p); rank = d.rank || 0; of = d.of || 30; } catch (e) { rank = 0; }
   if (!rank) return "";
-  const cls = rank <= 10 ? "soft" : rank >= 21 ? "tough" : "mid";
+  const cls = dvpTone(rank, dvpOfCount);
   const word = cls === "soft" ? "soft matchup" : cls === "tough" ? "tough matchup" : "neutral matchup";
   return '<span class="pool-dvp ' + cls + '" data-tip="' + esc(p.opp) + ' DVP #' + rank + ' of ' + of + ' vs ' + esc(dvpSlotOf(p)) + ' · ' + word + '. #1 allows the most.">#' + rank + "</span>";
 }

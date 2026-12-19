@@ -46,15 +46,13 @@ jobs:
         continue-on-error: true
         run: python3 fetch_odds.py
 
-      - name: Pull STAT-API + Player Props + Sheet Projections + Ownership
-        id: statapi
+      - name: Build projections, minutes + ownership (Cheat Sheet, Final Projections, props, game logs)
+        id: projections
         continue-on-error: true
-        env:
-          STAT_API_KEY: ${{ secrets.STAT_API_KEY }}
         run: python3 fetch_projections_feed.py
 
       - name: Restore committed projection files if pull failed
-        if: steps.statapi.outcome == 'failure'
+        if: steps.projections.outcome == 'failure'
         run: |
           echo "::warning::Projection pull failed. Restoring committed projections_feed.json and stat_api_cbb.json."
           git checkout HEAD -- projections_feed.json stat_api_cbb.json || true
@@ -74,7 +72,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add drafttable.csv players.csv cbb_stats.csv cbb_odds.csv fanduel_cbb_projections.json stat_api_cbb.json projections_feed.json cbb_schedule.json || true
+          git add cbb_team_map.json drafttable.csv players.csv cbb_stats.csv cbb_odds.csv fanduel_cbb_projections.json stat_api_cbb.json projections_feed.json cbb_schedule.json || true
           if git diff --cached --quiet; then
             echo "No data changes"
             exit 0

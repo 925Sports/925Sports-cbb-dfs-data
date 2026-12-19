@@ -162,17 +162,20 @@ def fetch_event_boxscore(ev_meta):
     return rows
 
 
-def fetch_espn_days(days_back=2, max_games_per_day=80):
+def fetch_espn_days(days_back=2, max_games_per_day=400, skip_dates=None):
     today = datetime.now(timezone.utc).astimezone(EAST).date()
     events_to_fetch = []
+    skip_dates = skip_dates or set()
     for offset in range(1, days_back + 1):
         d = today - timedelta(days=offset)
         ds = d.strftime("%Y%m%d")
         gdate = d.strftime("%m/%d/%Y")
+        if offset > 3 and gdate in skip_dates:
+            continue  # already stored from an earlier run
         try:
             r = requests.get(
                 SCOREBOARD_URL,
-                params={"dates": ds, "groups": "50", "limit": "200"},
+                params={"dates": ds, "groups": "50", "limit": "400"},
                 headers=HTTP_H,
                 timeout=25,
             )
@@ -215,7 +218,6 @@ def fetch_espn_days(days_back=2, max_games_per_day=80):
 
 
 def main():
-    days_back = int(os.environ.get("CBB_LOG_DAYS", "2"))
     existing = {}
     if os.path.exists(OUT_FILE):
         with open(OUT_FILE, encoding="utf-8") as f:
@@ -223,7 +225,29 @@ def main():
                 k = (r.get("PLAYER", ""), r.get("TEAM", ""), r.get("GAME DATE", ""))
                 existing[k] = r
 
-    new_rows = fetch_espn_days(days_back=days_back)
+    # Season backfill: until the log reaches back to the season opener, pull the whole
+    # season once; afterwards only refresh the last few days (older dates already stored).
+    today = datetime.now(timezone.utc).astimezone(EAST).date()
+    season_start = datetime(today.year if today.month >= 10 else today.year - 1, 11, 1).date()
+    season_days = max(2, (today - season_start).days)
+    stored_dates = {r.get("GAME DATE", "") for r in existing.values()}
+    have_dates = set()
+    for ds in stored_dates:
+        try:
+            have_dates.add(datetime.strptime(ds, "%m/%d/%Y").date())
+        except Exception:
+            pass
+    backfilled = bool(have_dates) and min(have_dates) <= season_start + timedelta(days=3)
+    env_days = os.environ.get("CBB_LOG_DAYS", "").strip()
+    if env_days:
+        days_back = int(env_days)
+    elif backfilled:
+        days_back = 3
+    else:
+        days_back = season_days
+        print("Season backfill: pulling %d days of boxscores." % days_back)
+
+    new_rows = fetch_espn_days(days_back=days_back, skip_dates=stored_dates if backfilled else None)
     added = 0
     for r in new_rows:
         k = (r["PLAYER"], r["TEAM"], r["GAME DATE"])

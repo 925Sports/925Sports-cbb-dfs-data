@@ -1,204 +1,375 @@
 #!/usr/bin/env python3
 """
-Build cbb_stats.csv combining drafttable.csv + projections_feed.json + cbb_odds.csv +
-Google Sheet props & projections + cbb_dvp.csv.
-Matches the STATS_URL column contract expected by index.html.
+Build cbb_stats.csv: one row per drafttable.csv row (Draftable ID), combining
+projections_feed.json (by_id), the CHEAT SHEET, game odds (team-mapped), rolling game
+logs and DVP.
+
+All projections are written at 1x. Showdown CPT rows keep the base projection, the same
+way nba-dfs-data does, because index.html applies the 1.5x captain multiplier itself
+(scoringProj). Opponent, game and start time always come from drafttable.csv.
 """
 
 import csv
 import io
 import json
 import os
-import re
-import unicodedata
 import urllib.request
 from collections import defaultdict
+from datetime import datetime, timedelta, timezone
+
+try:
+    from zoneinfo import ZoneInfo
+    EAST = ZoneInfo("America/New_York")
+except Exception:
+    EAST = timezone(timedelta(hours=-5))
+
+from cbb_common import TeamResolver, base_key, num, dk_date_iso, opp_from_game
 
 OUT_FILE = "cbb_stats.csv"
-SUFFIX = re.compile(r"\b(jr|sr|ii|iii|iv|v)\b")
+SHEET_CHEAT_URL = (
+    "https://docs.google.com/spreadsheets/d/e/"
+    "2PACX-1vSlih5zVh4Cc8lD9adZlavkQ3cGIRubL0likj4LYyhuTtdpnnZ-BodsJVBCiQa2HC8kkSNYfGaywd6P/"
+    "pub?gid=585863704&single=true&output=csv"
+)
+
+HEADERS = [
+    "Player Name", "Position", "Team", "Opp", "Slate Type", "Date", "Role",
+    "Salary", "Draftable ID", "Projected FP", "Combined FP", "Value", "Implied FP",
+    "Points", "Rebounds", "Assists", "Threes", "Blocks", "Steals", "Turnovers",
+    "PointsReboundsAssists", "PointsRebounds", "PointsAssists", "ReboundsAssists", "BlocksSteals",
+    "Projected Minutes", "MIN Avg", "Minutes L5", "Minutes L10", "Minutes Season", "Games Played",
+    "Floor", "Ceiling", "DraftKings", "FanDuel", "Spread", "O/U", "Fav", "Team Total",
+    "Ownership", "Cash Ownership", "Headshot URL", "Game Start Time", "Tournament",
+    "Injury Status", "DVP Rank", "DvP Projection", "Source", "Minutes Source",
+]
 
 
-def norm_key(name):
-    text = str(name or "").lower()
-    text = re.sub(r"[.'\u2019]", "", text).replace("-", " ")
-    return re.sub(r"\s+", " ", text).strip()
-
-
-def base_key(name):
-    text = unicodedata.normalize("NFD", norm_key(name))
-    text = "".join(ch for ch in text if unicodedata.category(ch) != "Mn")
-    text = SUFFIX.sub(" ", text)
-    text = re.sub(r"[^a-z ]", "", text)
-    return re.sub(r"\s+", " ", text).strip()
-
-
-def num(val, default=0.0):
-    if val is None or val == "":
-        return default
+def load_cheat():
     try:
-        v = float(val)
-        return v if v == v else default
-    except (TypeError, ValueError):
-        return default
-
-
-def load_feed():
-    if not os.path.exists("projections_feed.json"):
+        req = urllib.request.Request(SHEET_CHEAT_URL, headers={"User-Agent": "Mozilla/5.0"})
+        with urllib.request.urlopen(req, timeout=30) as r:
+            text = r.read().decode("utf-8", errors="replace")
+        return {str(x.get("Draftable ID") or "").strip(): x for x in csv.DictReader(io.StringIO(text))}
+    except Exception as e:
+        print("CHEAT SHEET fetch failed (continuing without it):", e)
         return {}
-    data = json.load(open("projections_feed.json", encoding="utf-8"))
-    by_bk = {}
-    for rec in (data.get("players") or {}).values():
-        bk = rec.get("base") or base_key(rec.get("name"))
-        if bk:
-            by_bk[bk] = rec
-    return by_bk
+
+
+def utc_to_eastern_date(s):
+    try:
+        utc = datetime.fromisoformat(str(s).replace("Z", "+00:00"))
+        return utc.astimezone(EAST).date().isoformat()
+    except Exception:
+        return ""
 
 
 def load_odds():
+    """(espn team, eastern date) -> odds. Keyed by date so a team's next game
+    (often without lines yet) never overwrites the slate game's odds."""
+    out = {}
     if not os.path.exists("cbb_odds.csv"):
-        return {}
-    by_abbr = {}
+        return out
     with open("cbb_odds.csv", encoding="utf-8") as f:
         for r in csv.DictReader(f):
-            ha = (r.get("home_abbr") or "").upper()
-            aa = (r.get("away_abbr") or "").upper()
-            sh = num(r.get("spread_home"), None)
-            sa = num(r.get("spread_away"), None)
-            tot = num(r.get("total"), None)
-            if ha:
-                by_abbr[ha] = {
-                    "spread": "" if sh is None else sh,
-                    "ou": "" if tot is None else tot,
-                    "fav": "Yes" if (sh is not None and sh < 0) else ("No" if sh is not None else ""),
-                    "implied": num(r.get("implied_home"), 0.0),
+            ds = utc_to_eastern_date(r.get("commence_time"))
+            for side in ("home", "away"):
+                ab = (r.get(side + "_abbr") or "").upper()
+                if not ab:
+                    continue
+                rec = {
+                    "spread": r.get("spread_" + side) or "",
+                    "total": r.get("total") or "",
+                    "implied": r.get("implied_" + side) or "",
                 }
-            if aa:
-                by_abbr[aa] = {
-                    "spread": "" if sa is None else sa,
-                    "ou": "" if tot is None else tot,
-                    "fav": "Yes" if (sa is not None and sa < 0) else ("No" if sa is not None else ""),
-                    "implied": num(r.get("implied_away"), 0.0),
-                }
-    return by_abbr
+                key = (ab, ds)
+                prev = out.get(key)
+                if prev is None or (prev["total"] == "" and rec["total"] != ""):
+                    out[key] = rec
+    return out
 
 
-def get_opp(team, game):
-    parts = [p.strip().upper() for p in (game or "").split("@")]
-    if len(parts) != 2:
+def odds_for(odds, team, ds):
+    if (team, ds) in odds:
+        return odds[(team, ds)]
+    # Late West Coast tips can land on the next UTC day; try neighbours only if exact missing.
+    try:
+        d = datetime.fromisoformat(ds).date()
+        for off in (1, -1):
+            k = (team, (d + timedelta(days=off)).isoformat())
+            if k in odds and odds[k]["total"] != "":
+                return odds[k]
+    except Exception:
+        pass
+    return {}
+
+
+def load_log_positions():
+    """base name -> most common G/F position in cbb_game_log.csv (for showdown rows)."""
+    votes = defaultdict(lambda: defaultdict(int))
+    if os.path.exists("cbb_game_log.csv"):
+        with open("cbb_game_log.csv", encoding="utf-8") as f:
+            for r in csv.DictReader(f):
+                pos = (r.get("POS") or "").upper()
+                if pos in ("G", "F"):
+                    votes[base_key(r.get("PLAYER"))][pos] += 1
+    return {k: max(v.items(), key=lambda x: x[1])[0] for k, v in votes.items()}
+
+
+def load_dvp():
+    """(espn team, pos) -> season FP allowed per game, plus rank."""
+    table = {}
+    if not os.path.exists("cbb_dvp.csv"):
+        return table, {}
+    rows = []
+    with open("cbb_dvp.csv", encoding="utf-8") as f:
+        for r in csv.DictReader(f):
+            if r.get("WINDOW") != "season":
+                continue
+            gp = num(r.get("GP"))
+            if gp <= 0:
+                continue
+            rows.append((r["TEAM"].upper(), r["POS"].upper(), num(r.get("FPTS")) / gp))
+    d1 = set()
+    try:
+        d1 = {str(t).upper() for t in (json.load(open("cbb_schedule.json", encoding="utf-8")).get("d1_teams") or [])}
+    except Exception:
+        d1 = set()
+    ranks = {}
+    for pos in ("G", "F"):
+        pool = [x for x in rows if x[1] == pos]
+        di = [x for x in pool if x[0] in d1]
+        base = di if len(di) >= 50 else pool
+        sub = sorted(base, key=lambda x: -x[2])
+        for i, (team, _p, fpg) in enumerate(sub, 1):
+            ranks[(team, pos)] = (i, len(sub))
+        for team, _p, fpg in pool:
+            if (team, pos) not in ranks:
+                ranks[(team, pos)] = (min(len(sub), sum(1 for x in sub if x[2] > fpg) + 1), len(sub))
+    for team, pos, fpg in rows:
+        table[(team, pos)] = fpg
+    return table, ranks
+
+
+def dvp_pos(pos):
+    toks = [t for t in (pos or "").upper().replace("/", " ").split() if t]
+    if "G" in toks:
+        return "G"
+    if "F" in toks or "C" in toks:
+        return "F"
+    return ""
+
+
+def fmt(v, nd=2):
+    if v is None or v == "":
         return ""
-    return parts[1] if team.upper() == parts[0] else (parts[0] if team.upper() == parts[1] else "")
+    try:
+        return round(float(v), nd)
+    except (TypeError, ValueError):
+        return ""
 
 
 def main():
     if not os.path.exists("drafttable.csv"):
-        print("drafttable.csv missing — skipping cbb_stats.csv enrichment.")
-        return
+        print("drafttable.csv missing - skipping enrichment.")
+        return 0
+    dt = list(csv.DictReader(open("drafttable.csv", encoding="utf-8")))
+    feed = {}
+    if os.path.exists("projections_feed.json"):
+        feed = json.load(open("projections_feed.json", encoding="utf-8"))
+    by_id = feed.get("by_id") or {}
+    by_name = {}
+    for rec in (feed.get("players") or {}).values():
+        by_name.setdefault(rec.get("base") or base_key(rec.get("name")), rec)
 
-    feed = load_feed()
+    tr = TeamResolver()
+    tr.learn_from_drafttable(dt)
+    cheat = load_cheat()
     odds = load_odds()
+    dvp, dvp_ranks = load_dvp()
 
-    headers = [
-        "Player Name", "Position", "Team", "Opp", "Slate Type", "Date", "Role",
-        "Salary", "Draftable ID", "Projected FP", "Combined FP", "Value", "Implied FP",
-        "Points", "Rebounds", "Assists", "Threes", "Blocks", "Steals", "Turnovers",
-        "PointsReboundsAssists", "PointsRebounds", "PointsAssists", "ReboundsAssists", "BlocksSteals",
-        "Projected Minutes", "MIN Avg", "Floor", "Ceiling",
-        "DraftKings", "FanDuel", "Spread", "O/U", "Fav",
-        "Ownership", "Cash Ownership", "Headshot URL", "Game Start Time", "Tournament",
-        "Injury Status", "Source",
-    ]
+    # Position lookup for showdown rows (CPT/UTIL) from classic rows or logs.
+    classic_pos = {}
+    for r in dt:
+        if r.get("Slate Type") == "Classic":
+            classic_pos.setdefault(base_key(r.get("Player Name")), (r.get("Position") or "").upper())
+    log_pos = load_log_positions()
+    pos_by_name = {}
+    for r in dt:
+        p0 = (r.get("Position") or "").upper()
+        if p0 not in ("CPT", "UTIL"):
+            pos_by_name.setdefault(base_key(r.get("Player Name")), p0)
 
-    rows_out = []
-    with open("drafttable.csv", encoding="utf-8") as f:
-        for r in csv.DictReader(f):
-            name = (r.get("Player Name") or "").strip()
-            if not name:
-                continue
-            pos = (r.get("Position") or "").upper()
-            team = (r.get("Team") or "").upper()
-            game = r.get("Game") or ""
-            opp = get_opp(team, game)
-            slate_type = r.get("Slate Type") or "Classic"
-            sal = int(num(r.get("Salary"), 0))
-            bk = base_key(name)
-            rec = feed.get(bk) or {}
-            od = odds.get(team) or {}
+    out = []
+    dt_rows = []
+    stats = defaultdict(int)
+    for r in dt:
+        did = str(r.get("Draftable ID") or "").strip()
+        name = (r.get("Player Name") or "").strip()
+        if not did or not name:
+            continue
+        pos = (r.get("Position") or "").upper()
+        team_dk = (r.get("Team") or "").upper()
+        game = r.get("Game") or ""
+        opp_dk = opp_from_game(team_dk, game)
+        ds = dk_date_iso(r.get("Game Start Time"))
+        team = tr.dk_to_espn(team_dk, ds)
+        opp = tr.dk_to_espn(opp_dk, ds)
+        sal = int(num(r.get("Salary")))
+        slate_type = r.get("Slate Type") or "Classic"
+        is_cpt = pos == "CPT"
+        bk = base_key(name)
 
-            base_fp = num(rec.get("fantasy_pts"), 0.0)
-            is_cpt = pos == "CPT"
-            proj_fp = round(base_fp * 1.5, 2) if is_cpt else round(base_fp, 2)
-            val = round(proj_fp / (sal / 1000.0), 2) if sal > 0 and proj_fp > 0 else 0.0
+        b = by_id.get(did) or {}
+        n = by_name.get(bk) or {}
+        fp = num(b.get("fp")) or num(n.get("fantasy_pts"))
+        fd_fp = num(b.get("fd_fp")) or num(n.get("fd_fantasy_pts"))
+        minutes = num(b.get("minutes")) or num(n.get("minutes"))
+        floor = num(b.get("floor")) or num(n.get("floor"))
+        ceiling = num(b.get("ceiling")) or num(n.get("ceiling"))
+        c = cheat.get(did) or {}
 
-            pts = num(rec.get("pts"), 0.0)
-            reb = num(rec.get("reb"), 0.0)
-            ast = num(rec.get("ast"), 0.0)
-            fg3m = num(rec.get("fg3m"), 0.0)
-            blk = num(rec.get("blk"), 0.0)
-            stl = num(rec.get("stl"), 0.0)
-            tov = num(rec.get("tov"), 0.0)
-            mins = num(rec.get("minutes"), 0.0)
-
-            fd_fp = round(max(0.0, pts + reb * 1.2 + ast * 1.5 + stl * 3.0 + blk * 3.0 - tov), 2)
-            if fd_fp == 0 and base_fp > 0:
-                fd_fp = round(base_fp * 0.96, 2)
-
+        own = b.get("own") or {}
+        if slate_type.startswith("Showdown"):
+            g, csh = (own.get("cpt") if is_cpt else own.get("flex")) or [0, 0]
+        else:
+            g, csh = own.get("classic") or [0, 0]
+        if not g:
             if slate_type.startswith("Showdown"):
-                own_gpp = num(rec.get("ownership_cpt_gpp_dk" if is_cpt else "ownership_flex_gpp_dk"), 0.0)
-                own_cash = num(rec.get("ownership_cpt_cash_dk" if is_cpt else "ownership_flex_cash_dk"), 0.0)
+                g = num(n.get("ownership_cpt_gpp_dk" if is_cpt else "ownership_flex_gpp_dk"))
+                csh = num(n.get("ownership_cpt_cash_dk" if is_cpt else "ownership_flex_cash_dk"))
             else:
-                own_gpp = num(rec.get("ownership_gpp_dk"), 0.0)
-                own_cash = num(rec.get("ownership_cash_dk"), 0.0)
+                g = num(n.get("ownership_gpp_dk"))
+                csh = num(n.get("ownership_cash_dk"))
 
-            rows_out.append({
-                "Player Name": name,
-                "Position": pos,
-                "Team": team,
-                "Opp": opp,
-                "Slate Type": slate_type,
-                "Date": r.get("Date") or "",
-                "Role": r.get("Role") or "",
-                "Salary": sal,
-                "Draftable ID": r.get("Draftable ID") or "",
-                "Projected FP": proj_fp,
-                "Combined FP": proj_fp,
-                "Value": val,
-                "Implied FP": base_fp,
-                "Points": pts,
-                "Rebounds": reb,
-                "Assists": ast,
-                "Threes": fg3m,
-                "Blocks": blk,
-                "Steals": stl,
-                "Turnovers": tov,
-                "PointsReboundsAssists": round(pts + reb + ast, 2) if (pts or reb or ast) else "",
-                "PointsRebounds": round(pts + reb, 2) if (pts or reb) else "",
-                "PointsAssists": round(pts + ast, 2) if (pts or ast) else "",
-                "ReboundsAssists": round(reb + ast, 2) if (reb or ast) else "",
-                "BlocksSteals": round(blk + stl, 2) if (blk or stl) else "",
-                "Projected Minutes": mins,
-                "MIN Avg": mins,
-                "Floor": round(num(rec.get("floor"), 0.0) * (1.5 if is_cpt else 1.0), 2),
-                "Ceiling": round(num(rec.get("ceiling"), 0.0) * (1.5 if is_cpt else 1.0), 2),
-                "DraftKings": proj_fp,
-                "FanDuel": round(fd_fp * (1.5 if is_cpt else 1.0), 2),
-                "Spread": od.get("spread", ""),
-                "O/U": od.get("ou", ""),
-                "Fav": od.get("fav", ""),
-                "Ownership": own_gpp,
-                "Cash Ownership": own_cash,
-                "Headshot URL": r.get("Player Image") or "",
-                "Game Start Time": r.get("Game Start Time") or "",
-                "Tournament": r.get("Tournament") or "",
-                "Injury Status": r.get("Status") or rec.get("status") or "",
-                "Source": rec.get("source") or "",
-            })
+        pts, reb, ast = num(n.get("pts")), num(n.get("reb")), num(n.get("ast"))
+        fg3, stl, blk, tov = num(n.get("fg3m")), num(n.get("stl")), num(n.get("blk")), num(n.get("tov"))
+
+        od = odds_for(odds, team, ds)
+        spread = od.get("spread", "")
+        total = od.get("total", "")
+        if spread == "" and (c.get("Spread") or "").strip():
+            spread = c.get("Spread")
+            stats["odds_sheet"] += 1
+        if total == "" and (c.get("O/U") or "").strip():
+            total = c.get("O/U")
+        fav = ""
+        if spread != "":
+            fav = "Yes" if num(spread) < 0 else "No"
+        if spread != "":
+            stats["odds"] += 1
+
+        base_pos = pos if pos not in ("CPT", "UTIL") else (pos_by_name.get(bk) or log_pos.get(bk) or "")
+        dp = dvp_pos(base_pos)
+        rank = ""
+        dvp_proj = ""
+        if dp and (opp, dp) in dvp_ranks:
+            rank = dvp_ranks[(opp, dp)][0]
+            dvp_proj = round(dvp[(opp, dp)], 2)
+            stats["dvp"] += 1
+
+        eff_sal = sal / 1.5 if is_cpt else sal
+        value = round(fp / (eff_sal / 1000.0), 2) if eff_sal > 0 and fp > 0 else 0.0
+        if fp > 0:
+            stats["proj"] += 1
+        if minutes > 0:
+            stats["minutes"] += 1
+
+        combined = num(c.get("Combined FP"))
+        implied = num(c.get("Implied FP")) or fp
+
+        dt_rows.append(r)
+        out.append({
+            "Player Name": name,
+            "Position": pos,
+            "Team": team_dk,
+            "Opp": opp_dk,
+            "Slate Type": slate_type,
+            "Date": r.get("Date") or "",
+            "Role": r.get("Role") or "",
+            "Salary": sal,
+            "Draftable ID": did,
+            "Projected FP": round(fp, 2),
+            "Combined FP": round(combined, 2) if combined > 0 else round(fp, 2),
+            "Value": value,
+            "Implied FP": round(implied, 2),
+            "Points": fmt(pts), "Rebounds": fmt(reb), "Assists": fmt(ast), "Threes": fmt(fg3),
+            "Blocks": fmt(blk), "Steals": fmt(stl), "Turnovers": fmt(tov),
+            "PointsReboundsAssists": fmt(pts + reb + ast) if (pts or reb or ast) else "",
+            "PointsRebounds": fmt(pts + reb) if (pts or reb) else "",
+            "PointsAssists": fmt(pts + ast) if (pts or ast) else "",
+            "ReboundsAssists": fmt(reb + ast) if (reb or ast) else "",
+            "BlocksSteals": fmt(blk + stl) if (blk or stl) else "",
+            "Projected Minutes": fmt(minutes, 1),
+            "MIN Avg": fmt(minutes, 1),
+            "Minutes L5": fmt(n.get("minutes_l5"), 1),
+            "Minutes L10": fmt(n.get("minutes_l10"), 1),
+            "Minutes Season": fmt(n.get("minutes_season"), 1),
+            "Games Played": n.get("games_played", ""),
+            "Floor": fmt(floor),
+            "Ceiling": fmt(ceiling),
+            "DraftKings": round(fp, 2),
+            "FanDuel": round(fd_fp, 2),
+            "Spread": spread,
+            "O/U": total,
+            "Fav": fav,
+            "Team Total": od.get("implied", ""),
+            "Ownership": fmt(g),
+            "Cash Ownership": fmt(csh),
+            "Headshot URL": r.get("Player Image") or "",
+            "Game Start Time": r.get("Game Start Time") or "",
+            "Tournament": game,
+            "Injury Status": r.get("Status") or "",
+            "DVP Rank": rank,
+            "DvP Projection": dvp_proj,
+            "Source": b.get("source") or n.get("source") or "",
+            "Minutes Source": b.get("minutes_source") or n.get("minutes_source") or "",
+        })
+
+    # Game-level odds: when live odds are missing, a sheet line on any player in the game
+    # fills the rest of that game (opponent gets the opposite spread, same total).
+    games = defaultdict(list)
+    for row, src in zip(out, dt_rows):
+        games[(row["Tournament"], row["Game Start Time"])].append(row)
+    filled = 0
+    for (_g, _t), grp in games.items():
+        totals = [num(x["O/U"]) for x in grp if x["O/U"] != "" and num(x["O/U"]) > 60]
+        if not totals:
+            continue
+        total = sorted(totals)[len(totals) // 2]
+        spreads = defaultdict(list)
+        for x in grp:
+            if x["Spread"] != "":
+                spreads[x["Team"]].append(num(x["Spread"]))
+        team_spread = {t: sorted(v)[len(v) // 2] for t, v in spreads.items() if v}
+        teams = {x["Team"] for x in grp}
+        if len(team_spread) == 1 and len(teams) == 2:
+            t0, sp = next(iter(team_spread.items()))
+            other = next(t for t in teams if t != t0)
+            team_spread[other] = -sp
+        for x in grp:
+            if x["O/U"] == "":
+                x["O/U"] = round(total, 1)
+                filled += 1
+            if x["Spread"] == "" and x["Team"] in team_spread:
+                x["Spread"] = round(team_spread[x["Team"]], 1)
+            if x["Spread"] != "" and x["Fav"] == "":
+                x["Fav"] = "Yes" if num(x["Spread"]) < 0 else "No"
+            if x["Team Total"] == "" and x["Spread"] != "":
+                x["Team Total"] = round((num(x["O/U"]) - num(x["Spread"])) / 2.0, 2)
+    if filled:
+        print("Filled game odds from sheet lines for %d rows" % filled)
 
     with open(OUT_FILE, "w", newline="", encoding="utf-8") as f:
-        w = csv.DictWriter(f, fieldnames=headers)
+        w = csv.DictWriter(f, fieldnames=HEADERS)
         w.writeheader()
-        w.writerows(rows_out)
-    print(f"Wrote {len(rows_out)} enriched rows to {OUT_FILE}")
+        w.writerows(out)
+    stats["odds"] = sum(1 for x in out if x["O/U"] != "")
+    n = len(out) or 1
+    print("Wrote %d rows to %s | projection>0: %d (%.1f%%) | minutes>0: %d (%.1f%%) | odds: %d (%.1f%%) | dvp: %d (%.1f%%)" % (
+        len(out), OUT_FILE, stats["proj"], 100 * stats["proj"] / n, stats["minutes"], 100 * stats["minutes"] / n,
+        stats["odds"], 100 * stats["odds"] / n, stats["dvp"], 100 * stats["dvp"] / n))
+    return 0
 
 
 if __name__ == "__main__":
-    main()
+    raise SystemExit(main())

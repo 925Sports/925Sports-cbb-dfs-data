@@ -5,6 +5,7 @@ Writes cbb_schedule.json matching nba_schedule.json schema.
 """
 
 import json
+import os
 from datetime import datetime, timedelta, timezone
 
 import requests
@@ -48,9 +49,33 @@ def main():
             print(f"Schedule fetch error for {iso}: {e}")
         days[iso] = sorted(teams)
 
+    # Division I team codes, so DVP ranks are counted among D-I defenses only
+    # (game logs also include lower-division opponents).
+    d1 = []
+    try:
+        r = requests.get(
+            "https://site.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/teams",
+            params={"limit": "500", "groups": "50"},
+            headers={"User-Agent": "Mozilla/5.0"},
+            timeout=25,
+        )
+        r.raise_for_status()
+        for t in r.json()["sports"][0]["leagues"][0]["teams"]:
+            abbr = ((t.get("team") or {}).get("abbreviation") or "").upper()
+            if abbr:
+                d1.append(abbr)
+    except Exception as e:
+        print(f"D1 team list fetch error: {e}")
+    if not d1 and os.path.exists(OUT_FILE):
+        try:
+            d1 = json.load(open(OUT_FILE, encoding="utf-8")).get("d1_teams") or []
+        except Exception:
+            d1 = []
+
     out = {
         "updated": datetime.now(timezone.utc).isoformat(),
         "days": days,
+        "d1_teams": sorted(set(d1)),
     }
     with open(OUT_FILE, "w", encoding="utf-8") as f:
         json.dump(out, f, indent=1)

@@ -2,13 +2,25 @@
 """
 Build projections_feed.json (schema 2) and stat_api_cbb.json for CBB DFS.
 
-Priority order (per 925 Sports spec):
-  1. STAT-API first — especially projected minutes, floor/ceiling, usage, and ownership.
-  2. Published PLAYER PROPS CSV (de-vigged Over/Under props converted to DK/FD CBB FP).
-  3. Published PROJECTIONS CSV (Sportsline / Dimers / RotoWire blend) as lower-weight fallback.
-  4. Salary-implied fallback + ownership model for any remaining DK slate players.
+Projection priority (per row of drafttable.csv, joined by Draftable ID):
+  1. CHEAT SHEET (gid=585863704) - Eric's Projected FP / Combined FP + prop stat lines,
+     joined 1-for-1 by Draftable ID. Showdown CPT rows carry the base 1x projection.
+  2. FINAL PROJECTIONS (gid=807849522) - DraftKings / FanDuel points + MIN Avg.
+  3. PLAYER PROPS (gid=0) - de-vigged Over/Under lines, only games within the slate window.
+  4. PROJECTIONS (gid=286321000) - stat averages blend.
+  5. Rolling game logs (cbb_game_log.csv) - L5 / L10 / season fantasy points per game.
+  6. Salary + game-odds model.
 
-Works seamlessly both in GitHub Actions (with STAT_API_KEY) and locally (without STAT_API_KEY).
+Minutes priority:
+  FINAL PROJECTIONS MIN Avg -> PROJECTIONS MIN Avg -> rolling game-log minutes
+  (0.5*L5 + 0.3*L10 + 0.2*season) -> salary model.
+
+Team codes are matched through cbb_common.TeamResolver (DK codes -> ESPN codes), and
+player names through suffix/accent-free keys with team checks, tight keys and
+first-initial + last-name keys for spelling variants.
+
+STAT-API does not cover college basketball, so no STAT-API calls are made. The output
+schema is unchanged so index.html stays compatible.
 """
 
 import csv
@@ -18,38 +30,33 @@ import math
 import os
 import re
 import statistics
-import unicodedata
-import urllib.error
 import urllib.request
 from collections import defaultdict
 from datetime import datetime, timedelta, timezone
 
+from cbb_common import (
+    TeamResolver, base_key, tight_key, loose_key, num, norm_key, dk_date_iso, opp_from_game,
+)
+
 try:
     from zoneinfo import ZoneInfo
     EAST = ZoneInfo("America/New_York")
-except Exception:
+except Exception:  # pragma: no cover
     EAST = timezone(timedelta(hours=-5))
 
-API = "https://api.stat-api.com/api/v1/dfs"
 FEED_OUT = "projections_feed.json"
 LEGACY_OUT = "stat_api_cbb.json"
+LOG_FILE = "cbb_game_log.csv"
 
-SHEET_PROJECTIONS_URL = (
+SHEET_BASE = (
     "https://docs.google.com/spreadsheets/d/e/"
     "2PACX-1vSlih5zVh4Cc8lD9adZlavkQ3cGIRubL0likj4LYyhuTtdpnnZ-BodsJVBCiQa2HC8kkSNYfGaywd6P/"
-    "pub?gid=286321000&single=true&output=csv"
+    "pub?gid=%s&single=true&output=csv"
 )
-SHEET_PROPS_URL = (
-    "https://docs.google.com/spreadsheets/d/e/"
-    "2PACX-1vSlih5zVh4Cc8lD9adZlavkQ3cGIRubL0likj4LYyhuTtdpnnZ-BodsJVBCiQa2HC8kkSNYfGaywd6P/"
-    "pub?gid=0&single=true&output=csv"
-)
-
-SKIP_SLATE = re.compile(
-    r"in.?game|2nd half|second half|1st half|first half|tiers|women|wcbb", re.I
-)
-SUFFIX = re.compile(r"\b(jr|sr|ii|iii|iv|v)\b")
-CBB_LEAGUE_CANDIDATES = ("CBB", "NCAAB", "NCAAM", "NCAAMB", "COLLEGE_BASKETBALL")
+SHEET_CHEAT_URL = SHEET_BASE % "585863704"
+SHEET_FINAL_URL = SHEET_BASE % "807849522"
+SHEET_PROPS_URL = SHEET_BASE % "0"
+SHEET_PROJECTIONS_URL = SHEET_BASE % "286321000"
 
 OWN_FIELDS = [
     "ownership_gpp_dk", "ownership_cash_dk", "ownership_gpp_fd", "ownership_cash_fd",
@@ -58,790 +65,625 @@ OWN_FIELDS = [
 ]
 
 
-def norm_key(name):
-    text = str(name or "").lower()
-    text = re.sub(r"[.'\u2019]", "", text).replace("-", " ")
-    return re.sub(r"\s+", " ", text).strip()
-
-
-def base_key(name):
-    text = unicodedata.normalize("NFD", norm_key(name))
-    text = "".join(ch for ch in text if unicodedata.category(ch) != "Mn")
-    text = SUFFIX.sub(" ", text)
-    text = re.sub(r"[^a-z ]", "", text)
-    return re.sub(r"\s+", " ", text).strip()
-
-
-def num(val, default=0.0):
-    if val is None or val == "":
-        return default
-    try:
-        out = float(str(val).replace(",", "").strip())
-    except (TypeError, ValueError):
-        return default
-    return out if out == out else default
-
-
-def to_pct(val):
-    v = num(val, 0.0)
-    if v <= 0:
-        return 0.0
-    return round(v * 100.0 if v <= 1.0 else v, 2)
-
-
-def first(*vals):
-    for v in vals:
-        if v is not None and v != "":
-            return v
-    return None
-
-
 def dk_cbb_fp(pts, reb, ast, stl, blk, tov, fg3m):
-    """DraftKings CBB scoring: PTS 1, 3PM 0.5, REB 1.25, AST 1.5, STL 2, BLK 2, TO -0.5 + DD/TD est."""
-    base = (
-        pts * 1.0
-        + fg3m * 0.5
-        + reb * 1.25
-        + ast * 1.5
-        + stl * 2.0
-        + blk * 2.0
-        - tov * 0.5
-    )
-    # Soft double-double bonus estimate
+    """DraftKings CBB: PTS 1, 3PM 0.5, REB 1.25, AST 1.5, STL 2, BLK 2, TO -0.5, DD/TD bonus est."""
+    base = pts + fg3m * 0.5 + reb * 1.25 + ast * 1.5 + stl * 2.0 + blk * 2.0 - tov * 0.5
     cats = sum(1 for x in (pts, reb, ast, stl, blk) if x >= 9.0)
-    dd_bonus = 1.5 * 0.45 if cats >= 2 else (1.5 * 0.15 if pts >= 14 and (reb >= 7.5 or ast >= 7.5) else 0.0)
-    return round(max(0.0, base + dd_bonus), 2)
+    dd = 1.5 * 0.45 if cats >= 2 else (1.5 * 0.15 if pts >= 14 and (reb >= 7.5 or ast >= 7.5) else 0.0)
+    return round(max(0.0, base + dd), 2)
 
 
 def fd_cbb_fp(pts, reb, ast, stl, blk, tov):
-    """FanDuel CBB scoring: PTS 1, REB 1.2, AST 1.5, STL 3, BLK 3, TO -1."""
-    return round(
-        max(0.0, pts * 1.0 + reb * 1.2 + ast * 1.5 + stl * 3.0 + blk * 3.0 - tov * 1.0),
-        2,
-    )
+    """FanDuel CBB: PTS 1, REB 1.2, AST 1.5, STL 3, BLK 3, TO -1."""
+    return round(max(0.0, pts + reb * 1.2 + ast * 1.5 + stl * 3.0 + blk * 3.0 - tov), 2)
 
 
-def implied_prob_from_american(price):
+def implied_prob(price):
     p = num(price, 0.0)
     if p == 0:
         return 0.5
-    if p < 0:
-        return (-p) / (-p + 100.0)
-    return 100.0 / (p + 100.0)
+    return (-p) / (-p + 100.0) if p < 0 else 100.0 / (p + 100.0)
 
 
 def expected_from_ou(point, over_price, under_price):
-    """De-vig Over/Under odds to nudge expected stat slightly off the posted line."""
     line = num(point, 0.0)
     if line <= 0:
         return 0.0
     if over_price and under_price:
-        po = implied_prob_from_american(over_price)
-        pu = implied_prob_from_american(under_price)
-        tot = po + pu
-        fair_over = (po / tot) if tot > 0 else 0.5
+        po, pu = implied_prob(over_price), implied_prob(under_price)
+        fair = po / (po + pu) if (po + pu) > 0 else 0.5
     elif over_price:
-        fair_over = min(0.65, max(0.35, implied_prob_from_american(over_price) - 0.02))
+        fair = min(0.65, max(0.35, implied_prob(over_price) - 0.02))
     else:
-        fair_over = 0.5
-    # Small linear nudge proportional to line scale
-    scale = max(0.8, line * 0.22)
-    return round(max(0.0, line + (fair_over - 0.5) * scale), 2)
+        fair = 0.5
+    return round(max(0.0, line + (fair - 0.5) * max(0.8, line * 0.22)), 2)
 
-
-# ---------------------------------------------------------------- STAT-API client
-
-class StatApiClient:
-    def __init__(self, api_key):
-        self.api_key = api_key
-
-    def get(self, path):
-        url = API + path
-        req = urllib.request.Request(
-            url,
-            headers={
-                "X-API-Key": self.api_key,
-                "Authorization": f"Bearer {self.api_key}",
-                "Accept": "application/json",
-                "User-Agent": "925Sports-cbb-dfs-data/1.0",
-            },
-        )
-        with urllib.request.urlopen(req, timeout=25) as resp:
-            return json.loads(resp.read().decode("utf-8"))
-
-
-def rows_of(data, *keys):
-    if isinstance(data, list):
-        return data
-    if isinstance(data, dict):
-        for k in keys:
-            v = data.get(k)
-            if isinstance(v, list):
-                return v
-    return []
-
-
-def site_of(slate):
-    op = slate.get("operator_id")
-    if op in (1, "1"):
-        return "dk"
-    if op in (2, "2"):
-        return "fd"
-    text = str(slate.get("operator") or slate.get("operator_name") or "").lower()
-    if "draft" in text:
-        return "dk"
-    if "fan" in text:
-        return "fd"
-    return ""
-
-
-def type_of(slate):
-    gt = str(slate.get("game_type") or slate.get("slate_type") or "").lower()
-    if "showdown" in gt or "single" in gt or "captain" in gt or "mvp" in gt:
-        return "showdown"
-    if "classic" in gt or "main" in gt or gt == "":
-        return "classic"
-    return ""
-
-
-def seat_of(row):
-    pl = row.get("player") or {}
-    pos = str(first(pl.get("roster_position"), row.get("roster_position"), pl.get("position"), row.get("position")) or "").upper()
-    if pos in ("CPT", "MVP", "CAPTAIN"):
-        return "cpt"
-    return "flex"
-
-
-def contest_ownership(client, slate_id):
-    out = defaultdict(dict)
-    try:
-        data = client.get(f"/slates/{slate_id}/ownership?limit=1000")
-    except Exception:
-        return out
-    for row in rows_of(data, "ownership", "projections", "data"):
-        name = first((row.get("player") or {}).get("name"), row.get("player_name"), row.get("name"))
-        if not name:
-            continue
-        bk = base_key(name)
-        kind = "cash" if "cash" in str(row.get("contest_type") or "").lower() else "gpp"
-        pct = to_pct(first(row.get("ownership_pct"), row.get("projected_ownership"), row.get("ownership")))
-        seat = seat_of(row)
-        d = out[bk].setdefault(kind, {})
-        if seat == "cpt":
-            d["cpt"] = max(d.get("cpt", 0.0), pct)
-        else:
-            d["own"] = max(d.get("own", 0.0), pct)
-            d["flex"] = max(d.get("flex", 0.0), pct)
-    return out
-
-
-def pull_stat_api(api_key, dates):
-    """Try CBB league codes on STAT-API and return (slates_out, stat_players_by_key)."""
-    if not api_key:
-        print("STAT_API_KEY not set — skipping STAT-API pull (using Props + Sheet Projections fallback).")
-        return [], {}
-
-    client = StatApiClient(api_key)
-    working_league = None
-    slates_raw = []
-
-    # Probe league codes
-    for lg in CBB_LEAGUE_CANDIDATES:
-        found = []
-        for d in dates:
-            try:
-                data = client.get(f"/slates?league={lg}&date={d}&limit=100")
-                rows = rows_of(data, "slates", "data")
-                if rows:
-                    found.extend([(d, r) for r in rows])
-            except urllib.error.HTTPError as e:
-                print(f"STAT-API probe league={lg} date={d}: HTTP {e.code}")
-                if e.code in (401, 403):
-                    print("STAT-API authentication failed — check STAT_API_KEY.")
-                    return [], {}
-            except Exception as e:
-                print(f"STAT-API probe league={lg} date={d} error: {e}")
-        if found:
-            working_league = lg
-            slates_raw = found
-            print(f"STAT-API matched league={lg} with {len(found)} slates across {dates}")
-            break
-
-    # If no candidate matched, inspect unfiltered /slates to log available leagues
-    if not slates_raw:
-        try:
-            data = client.get(f"/slates?date={dates[0]}&limit=100")
-            all_sl = rows_of(data, "slates", "data")
-            leagues = sorted({str(s.get("league") or s.get("sport") or "") for s in all_sl})
-            print(f"STAT-API unfiltered /slates({dates[0]}) returned {len(all_sl)} slates; leagues seen: {leagues}")
-            for s in all_sl:
-                lg_val = str(s.get("league") or s.get("sport") or "").upper()
-                if any(tok in lg_val for tok in ("CBB", "NCAA", "COLLEGE", "MCB")):
-                    slates_raw.append((dates[0], s))
-        except Exception as e:
-            print(f"STAT-API unfiltered /slates check failed: {e}")
-
-    slates_out = []
-    players = {}
-
-    for d, slate in slates_raw:
-        site = site_of(slate)
-        gt = type_of(slate)
-        name = str(slate.get("name") or "")
-        if not site or not gt or SKIP_SLATE.search(name):
-            continue
-        part = str(slate.get("part_of_game") or "full").lower()
-        if part not in ("", "full", "none"):
-            continue
-        sid = str(slate.get("id") or "")
-        if not sid:
-            continue
-        meta = {
-            "id": sid,
-            "site": site,
-            "game_type": gt,
-            "raw_game_type": str(slate.get("game_type") or "").lower(),
-            "date": str(slate.get("date") or d),
-            "name": name,
-            "main": bool(slate.get("main")),
-            "start_time": slate.get("start_time") or "",
-            "game_count": int(num(slate.get("game_count"), 0)),
-            "operator_slate_id": str(first(slate.get("operator_slate_id"), slate.get("external_id")) or ""),
-            "status": str(slate.get("status") or ""),
-            "league": working_league or str(slate.get("league") or "CBB"),
-        }
-        print(f"STAT-API Slate {sid} | {site} {gt} | {meta['date']} | {name}")
-        try:
-            proj_data = client.get(f"/slates/{sid}/projections?limit=600")
-        except Exception as e:
-            print(f"  projections failed for slate {sid}: {e}")
-            continue
-        rows = rows_of(proj_data, "projections", "player_stats", "data")
-        if not rows:
-            continue
-        owns = contest_ownership(client, sid)
-        slates_out.append(meta)
-
-        for row in rows:
-            pl = row.get("player") or {}
-            pr = row.get("projection") or row
-            pname = str(first(pl.get("name"), row.get("player_name"), row.get("name")) or "").strip()
-            if not pname:
-                continue
-            bk = base_key(pname)
-            rec = players.setdefault(bk, {
-                "name": pname,
-                "key": norm_key(pname),
-                "base": bk,
-                "team": str(first(pl.get("team"), row.get("team")) or "").upper(),
-                "position": str(first(pl.get("position"), row.get("position")) or "").upper(),
-                "opponent": str(first(pl.get("opponent"), row.get("opponent")) or "").upper(),
-                "slate_date": meta["date"],
-                "source": "stat_api",
-                "dk": {},
-                "fd": {},
-                "slates": {},
-            })
-            # STAT-API minutes & stat projections (highest priority)
-            for f_out, f_in in [
-                ("minutes", ("minutes", "projected_minutes", "min")),
-                ("minutes_p10", ("minutes_p10",)),
-                ("minutes_p90", ("minutes_p90",)),
-                ("play_probability", ("play_probability",)),
-                ("start_probability", ("start_probability",)),
-                ("fantasy_pts", ("fantasy_pts", "fpts", "projected_fp")),
-                ("floor", ("floor", "fpts_floor")),
-                ("ceiling", ("ceiling", "fpts_ceiling")),
-                ("pts", ("pts", "points")),
-                ("reb", ("reb", "rebounds")),
-                ("ast", ("ast", "assists")),
-                ("stl", ("stl", "steals")),
-                ("blk", ("blk", "blocks")),
-                ("tov", ("tov", "turnovers")),
-                ("fg3m", ("fg3m", "threes", "tpm")),
-                ("dd_prob", ("dd_prob",)),
-                ("td_prob", ("td_prob",)),
-                ("usage_rate", ("usage_rate",)),
-            ]:
-                val = first(*(pr.get(k) for k in f_in))
-                v = num(val, None)
-                if v is not None and (f_out not in rec or rec[f_out] == 0):
-                    rec[f_out] = round(v, 3)
-
-            rec["status"] = str(first(pl.get("status"), row.get("status"), rec.get("status")) or "")
-
-            seat = seat_of(row)
-            sal = int(num(first(pl.get("salary"), row.get("salary")), 0))
-            fp = round(num(first(pr.get("fantasy_pts"), pr.get("fpts")), 0.0), 3)
-            exp_id = str(first(pl.get("operator_player_export_id"), row.get("operator_player_export_id"), pl.get("export_id")) or "")
-            blk = rec[site].setdefault(gt, {"slate_id": sid})
-            if seat == "cpt":
-                blk.update({"cpt_salary": sal, "cpt_export_id": exp_id, "cpt_fantasy_pts": fp})
-            else:
-                blk.update({"salary": sal, "export_id": exp_id, "fantasy_pts": fp, "position": rec["position"]})
-
-            own_row = row.get("ownership") or {}
-            slate_pct = to_pct(first(own_row.get("ownership_pct"), own_row.get("projected_ownership"))) if isinstance(own_row, dict) else 0.0
-            o_map = owns.get(bk) or {}
-            if gt == "classic":
-                g = (o_map.get("gpp") or {}).get("own") or slate_pct
-                c = (o_map.get("cash") or {}).get("own") or 0.0
-                blk.update({"own_gpp": round(g, 2), "own_cash": round(c, 2)})
-                rec[f"ownership_gpp_{site}"] = round(g, 2)
-                rec[f"ownership_cash_{site}"] = round(c, 2)
-            else:
-                for kind in ("gpp", "cash"):
-                    o = o_map.get(kind) or {}
-                    cpt_o = o.get("cpt") or (slate_pct if (kind == "gpp" and seat == "cpt") else 0.0)
-                    flx_o = o.get("flex") or (slate_pct if (kind == "gpp" and seat == "flex") else 0.0)
-                    blk[f"own_cpt_{kind}"] = round(cpt_o, 2)
-                    blk[f"own_flex_{kind}"] = round(flx_o, 2)
-                    rec[f"ownership_cpt_{kind}_{site}"] = round(cpt_o, 2)
-                    rec[f"ownership_flex_{kind}_{site}"] = round(flx_o, 2)
-
-            rec["slates"][sid] = dict(blk)
-
-    print(f"STAT-API returned {len(players)} unique CBB players across {len(slates_out)} slates")
-    return slates_out, players
-
-
-# ---------------------------------------------------------------- Google Sheets CSVs
 
 def download_text(url):
     req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0"})
-    with urllib.request.urlopen(req, timeout=25) as r:
+    with urllib.request.urlopen(req, timeout=30) as r:
         return r.read().decode("utf-8", errors="replace")
 
 
-def pull_sheet_props():
-    """Parse published PLAYER PROPS CSV (gid=0) into per-player expected stat projections."""
-    by_player = defaultdict(lambda: defaultdict(list))
+def read_sheet(url, label, header_probe=None):
     try:
-        text = download_text(SHEET_PROPS_URL)
+        text = download_text(url)
     except Exception as e:
-        print(f"PLAYER PROPS sheet fetch failed: {e}")
-        return {}
+        print("%s sheet fetch failed: %s" % (label, e))
+        return []
+    lines = text.splitlines()
+    if header_probe:
+        idx = next((i for i, l in enumerate(lines[:15]) if header_probe(l)), 0)
+        lines = lines[idx:]
+    return list(csv.DictReader(io.StringIO("\n".join(lines))))
 
-    lines = [l for l in text.splitlines() if l.strip()]
-    header_idx = next((i for i, l in enumerate(lines[:15]) if "market" in l.lower() and "description" in l.lower()), -1)
-    if header_idx < 0:
-        print("PLAYER PROPS CSV header not found.")
-        return {}
 
-    reader = csv.DictReader(io.StringIO("\n".join(lines[header_idx:])))
-    # Group by (player_bk, market, bookmaker) so Over & Under pair cleanly
-    paired = defaultdict(lambda: {"point": 0.0, "over": None, "under": None, "name": ""})
-    row_count = 0
-    for row in reader:
-        name = (row.get("description") or "").strip()
-        market = (row.get("market") or "").strip().lower()
-        book = (row.get("bookmaker") or "book").strip().lower()
-        label = (row.get("label") or "").strip().lower()
-        pt = num(row.get("point"), 0.0)
-        price = num(row.get("price"), 0.0)
-        if not name or not market or pt <= 0:
-            continue
-        row_count += 1
-        bk = base_key(name)
-        entry = paired[(bk, market, book)]
-        entry["name"] = name
-        entry["point"] = pt
-        if label == "over":
-            entry["over"] = price
-        elif label == "under":
-            entry["under"] = price
+# ---------------------------------------------------------------- name index
 
-    names = {}
-    for (bk, market, _book), entry in paired.items():
-        names[bk] = entry["name"]
-        exp_val = expected_from_ou(entry["point"], entry["over"], entry["under"])
-        by_player[bk][market].append(exp_val)
+class NameIndex:
+    """Index sheet rows by player name with team awareness (teams as ESPN codes)."""
 
+    def __init__(self):
+        self.by_base = defaultdict(list)
+        self.by_tight = defaultdict(list)
+        self.by_loose = defaultdict(list)
+
+    def add(self, name, team, rec):
+        item = (team or "", rec)
+        self.by_base[base_key(name)].append(item)
+        self.by_tight[tight_key(name)].append(item)
+        lk = loose_key(name)
+        if lk:
+            self.by_loose[lk].append(item)
+
+    @staticmethod
+    def _pick(items, team):
+        if not items:
+            return None, ""
+        if team:
+            same = [r for t, r in items if t == team]
+            if same:
+                return same[0], "name+team"
+            unknown = [r for t, r in items if not t]
+            teams = {t for t, _ in items if t}
+            if unknown and not teams:
+                return unknown[0], "name"
+            return None, ""
+        if len({id(r) for _, r in items}) == 1:
+            return items[0][1], "name"
+        return None, ""
+
+    def find(self, name, team):
+        rec, how = self._pick(self.by_base.get(base_key(name), []), team)
+        if rec is not None:
+            return rec, how
+        rec, how = self._pick(self.by_tight.get(tight_key(name), []), team)
+        if rec is not None:
+            return rec, "tight/" + how
+        if team:
+            items = self.by_loose.get(loose_key(name), [])
+            same = [r for t, r in items if t == team]
+            # Only accept the initial+last-name match if it is unique on that team.
+            if len({id(r) for r in same}) == 1:
+                return same[0], "initial+team"
+        return None, ""
+
+
+# ---------------------------------------------------------------- sheets
+
+def load_cheat():
+    rows = read_sheet(SHEET_CHEAT_URL, "CHEAT SHEET")
     out = {}
-    for bk, mkts in by_player.items():
-        agg = {m: round(statistics.median(vals), 2) for m, vals in mkts.items() if vals}
+    for r in rows:
+        did = str(r.get("Draftable ID") or "").strip()
+        if did:
+            out[did] = r
+    print("CHEAT SHEET: %d rows (%d with Projected FP > 0)" % (
+        len(out), sum(1 for r in out.values() if num(r.get("Projected FP")) > 0)))
+    return out
+
+
+def load_final(tr):
+    rows = read_sheet(SHEET_FINAL_URL, "FINAL PROJECTIONS")
+    idx = NameIndex()
+    n = 0
+    for r in rows:
+        name = (r.get("Player") or "").strip()
+        if not name:
+            continue
+        team = tr.school_to_espn(r.get("Team"))
+        opp = tr.school_to_espn(r.get("Opp"))
+        pts, reb, ast = num(r.get("PTS Avg")), num(r.get("REB Avg")), num(r.get("AST Avg"))
+        stl, blk, tov = num(r.get("STL Avg")), num(r.get("BLK Avg")), num(r.get("TO Avg"))
+        dk = num(r.get("DraftKings"))
+        fd = num(r.get("FanDuel"))
+        if dk <= 0 and pts > 0:
+            dk = dk_cbb_fp(pts, reb, ast, stl, blk, tov, 0.0)
+        if fd <= 0 and pts > 0:
+            fd = fd_cbb_fp(pts, reb, ast, stl, blk, tov)
+        idx.add(name, team, {
+            "name": name, "team": team, "opp": opp, "minutes": num(r.get("MIN Avg")),
+            "dk": round(dk, 2), "fd": round(fd, 2),
+            "pts": pts, "reb": reb, "ast": ast, "stl": stl, "blk": blk, "tov": tov,
+            "spread": r.get("Spread"), "ou": r.get("O/U"),
+        })
+        n += 1
+    print("FINAL PROJECTIONS: %d players" % n)
+    return idx
+
+
+def load_proj(tr):
+    rows = read_sheet(SHEET_PROJECTIONS_URL, "PROJECTIONS")
+    idx = NameIndex()
+    n = 0
+    for r in rows:
+        name = (r.get("Player") or "").strip()
+        if not name:
+            continue
+        team = tr.school_to_espn(r.get("Team"))
+        pts, reb, ast = num(r.get("PTS Avg")), num(r.get("REB Avg")), num(r.get("AST Avg"))
+        stl, blk, tov = num(r.get("STL Avg")), num(r.get("BLK Avg")), num(r.get("TO Avg"))
+        fg3 = num(r.get("3PM Avg"))
+        idx.add(name, team, {
+            "name": name, "team": team, "opp": tr.school_to_espn(r.get("Opp")),
+            "minutes": num(r.get("MIN Avg")),
+            "dk": dk_cbb_fp(pts, reb, ast, stl, blk, tov, fg3) if pts or reb or ast else 0.0,
+            "fd": fd_cbb_fp(pts, reb, ast, stl, blk, tov) if pts or reb or ast else 0.0,
+            "pts": pts, "reb": reb, "ast": ast, "stl": stl, "blk": blk, "tov": tov, "fg3m": fg3,
+        })
+        n += 1
+    print("PROJECTIONS: %d players" % n)
+    return idx
+
+
+def load_props(tr, slate_dates):
+    rows = read_sheet(SHEET_PROPS_URL, "PLAYER PROPS",
+                      header_probe=lambda l: "market" in l.lower() and "description" in l.lower())
+    if not rows:
+        return NameIndex(), 0
+    dates = set()
+    for d in slate_dates:
+        try:
+            dd = datetime.fromisoformat(d).date()
+            dates.update([(dd - timedelta(days=1)).isoformat(), dd.isoformat(), (dd + timedelta(days=1)).isoformat()])
+        except Exception:
+            pass
+    paired = {}
+    kept = 0
+    all_dates = defaultdict(int)
+    for r in rows:
+        ct = str(r.get("commence_time") or "")
+        all_dates[ct[:10]] += 1
+        try:
+            local = datetime.fromisoformat(ct.replace("Z", "+00:00")).astimezone(EAST).date().isoformat()
+        except Exception:
+            local = ct[:10]
+        if dates and local not in dates:
+            continue
+        name = (r.get("description") or "").strip()
+        market = (r.get("market") or "").strip().lower().replace("_alternate", "")
+        label = (r.get("label") or "").strip().lower()
+        pt = num(r.get("point"))
+        if not name or not market or pt <= 0 or label not in ("over", "under"):
+            continue
+        kept += 1
+        team = ""
+        k = (base_key(name), market, (r.get("bookmaker") or "").lower(), pt)
+        e = paired.setdefault(k, {"name": name, "point": pt, "over": None, "under": None,
+                                  "home": r.get("home_team"), "away": r.get("away_team")})
+        e[label] = num(r.get("price"))
+    per = defaultdict(lambda: defaultdict(list))
+    meta = {}
+    for (bk, market, _b, _p), e in paired.items():
+        per[bk][market].append(expected_from_ou(e["point"], e["over"], e["under"]))
+        meta[bk] = e
+    idx = NameIndex()
+    for bk, mk in per.items():
+        agg = {m: statistics.median(v) for m, v in mk.items() if v}
         pts = agg.get("player_points", 0.0)
         reb = agg.get("player_rebounds", 0.0)
         ast = agg.get("player_assists", 0.0)
-        fg3m = agg.get("player_threes", 0.0)
-        stl = agg.get("player_steals", 0.0)
-        blk = agg.get("player_blocks", 0.0)
-        tov = agg.get("player_turnovers", 0.0)
         pra = agg.get("player_points_rebounds_assists", 0.0)
-        pr = agg.get("player_points_rebounds", 0.0)
-        pa = agg.get("player_points_assists", 0.0)
-        ra = agg.get("player_rebounds_assists", 0.0)
-        bs = agg.get("player_blocks_steals", 0.0)
-
-        # Backfill missing single stats from combo props where possible
-        if pra > 0 and pts > 0 and reb > 0 and ast == 0:
-            ast = round(max(0.0, pra - pts - reb), 2)
-        elif pra > 0 and pts > 0 and ast > 0 and reb == 0:
-            reb = round(max(0.0, pra - pts - ast), 2)
-        elif pr > 0 and pts > 0 and reb == 0:
-            reb = round(max(0.0, pr - pts), 2)
-        elif pa > 0 and pts > 0 and ast == 0:
-            ast = round(max(0.0, pa - pts), 2)
-        if bs > 0 and stl == 0 and blk == 0:
-            stl = round(bs * 0.55, 2)
-            blk = round(bs * 0.45, 2)
-
-        # Only compute prop FP if we have at least PTS or PRA
-        prop_dk = 0.0
-        prop_fd = 0.0
-        if pts > 0 or pra > 0:
-            if pts == 0 and pra > 0:
-                pts, reb, ast = round(pra * 0.58, 2), round(pra * 0.25, 2), round(pra * 0.17, 2)
-            # Small baseline for unpropped peripheral stats
-            stl_e = stl if stl > 0 else round(0.85 * (pts / 12.0), 2)
-            blk_e = blk if blk > 0 else round(0.45 * (reb / 5.0), 2)
-            tov_e = tov if tov > 0 else round(1.5 * (pts / 12.0), 2)
-            fg3_e = fg3m if fg3m > 0 else round(1.1 * (pts / 12.0), 2)
-            prop_dk = dk_cbb_fp(pts, reb, ast, stl_e, blk_e, tov_e, fg3_e)
-            prop_fd = fd_cbb_fp(pts, reb, ast, stl_e, blk_e, tov_e)
-
-        out[bk] = {
-            "name": names.get(bk, ""),
-            "pts": pts, "reb": reb, "ast": ast, "fg3m": fg3m,
-            "stl": stl, "blk": blk, "tov": tov,
-            "pra": pra, "pr": pr, "pa": pa, "ra": ra, "bs": bs,
-            "prop_dk_fp": prop_dk,
-            "prop_fd_fp": prop_fd,
-            "markets_count": len(agg),
-        }
-
-    print(f"PLAYER PROPS sheet: parsed {row_count} prop rows -> {len(out)} unique players")
-    return out
-
-
-def pull_sheet_projections():
-    """Parse published PROJECTIONS CSV (gid=286321000, Dimers/RotoWire/Sportsline blend)."""
-    out = {}
-    try:
-        text = download_text(SHEET_PROJECTIONS_URL)
-    except Exception as e:
-        print(f"PROJECTIONS sheet fetch failed: {e}")
-        return {}
-
-    reader = csv.DictReader(io.StringIO(text))
-    for row in reader:
-        name = (row.get("Player") or "").strip()
-        if not name:
+        if pts <= 0 and pra > 0:
+            pts, reb, ast = pra * 0.58, pra * 0.25, pra * 0.17
+        if pts <= 0:
             continue
-        bk = base_key(name)
-        pts = num(row.get("PTS Avg"), 0.0)
-        reb = num(row.get("REB Avg"), 0.0)
-        ast = num(row.get("AST Avg"), 0.0)
-        fg3m = num(row.get("3PM Avg"), 0.0)
-        stl = num(row.get("STL Avg"), 0.0)
-        blk = num(row.get("BLK Avg"), 0.0)
-        tov = num(row.get("TO Avg"), 0.0)
-        mins = num(row.get("MIN Avg"), 0.0)
-        fpts_raw = num(row.get("FPTS Avg"), 0.0)
-        calc_dk = dk_cbb_fp(pts, reb, ast, stl, blk, tov, fg3m)
-        calc_fd = fd_cbb_fp(pts, reb, ast, stl, blk, tov)
-        dk_fp = fpts_raw if fpts_raw > 0 else calc_dk
-        out[bk] = {
-            "name": name,
-            "position": (row.get("Position") or "").strip().upper(),
-            "team": (row.get("Team") or "").strip().upper(),
-            "opp": (row.get("Opp") or "").strip().upper(),
-            "minutes": round(mins, 2),
-            "pts": round(pts, 2),
-            "reb": round(reb, 2),
-            "ast": round(ast, 2),
-            "fg3m": round(fg3m, 2),
-            "stl": round(stl, 2),
-            "blk": round(blk, 2),
-            "tov": round(tov, 2),
-            "dk_fp": round(dk_fp, 2),
-            "fd_fp": round(calc_fd, 2),
-        }
-
-    print(f"PROJECTIONS sheet: parsed {len(out)} players")
-    return out
+        fg3 = agg.get("player_threes", 0.0) or pts * 0.09
+        stl = agg.get("player_steals", 0.0) or pts * 0.07
+        blk = agg.get("player_blocks", 0.0) or reb * 0.09
+        tov = agg.get("player_turnovers", 0.0) or pts * 0.12
+        e = meta[bk]
+        rec = {"name": e["name"], "pts": pts, "reb": reb, "ast": ast, "fg3m": fg3, "stl": stl,
+               "blk": blk, "tov": tov, "dk": dk_cbb_fp(pts, reb, ast, stl, blk, tov, fg3),
+               "fd": fd_cbb_fp(pts, reb, ast, stl, blk, tov),
+               "teams": {tr.school_to_espn(e["home"]), tr.school_to_espn(e["away"])}}
+        idx.add(e["name"], "", rec)
+    if not kept:
+        print("PLAYER PROPS: %d rows, none for slate dates %s (sheet dates: %s) - skipped" % (
+            len(rows), sorted(slate_dates), dict(sorted(all_dates.items()))))
+    else:
+        print("PLAYER PROPS: %d rows in slate window -> %d players" % (kept, len(per)))
+    return idx, kept
 
 
-# ---------------------------------------------------------------- Ownership model + merge
+# ---------------------------------------------------------------- game logs
 
-def load_dk_slate_players():
-    """Load current DK slate rows from players.csv so we can guarantee coverage & ownership."""
-    if not os.path.exists("players.csv"):
-        return []
-    with open("players.csv", encoding="utf-8") as f:
-        return list(csv.DictReader(f))
-
-
-def load_odds_by_abbr():
-    if not os.path.exists("cbb_odds.csv"):
-        return {}
-    out = {}
-    with open("cbb_odds.csv", encoding="utf-8") as f:
-        for row in csv.DictReader(f):
-            ha = (row.get("home_abbr") or "").upper()
-            aa = (row.get("away_abbr") or "").upper()
-            if ha:
-                out[ha] = {
-                    "implied": num(row.get("implied_home"), 72.0),
-                    "total": num(row.get("total"), 144.0),
-                    "spread": num(row.get("spread_home"), 0.0),
-                }
-            if aa:
-                out[aa] = {
-                    "implied": num(row.get("implied_away"), 72.0),
-                    "total": num(row.get("total"), 144.0),
-                    "spread": num(row.get("spread_away"), 0.0),
-                }
-    return out
+def parse_log_date(s):
+    for fmt in ("%m/%d/%Y", "%Y-%m-%d"):
+        try:
+            return datetime.strptime(str(s).strip(), fmt)
+        except Exception:
+            pass
+    return datetime.min
 
 
-def model_slate_ownership(slate_rows, merged_players):
-    """Compute realistic GPP/Cash ownership per slate when STAT-API ownership is absent."""
-    by_slate = defaultdict(list)
-    for r in slate_rows:
-        by_slate[(r.get("Slate") or "", r.get("Slate Type") or "Classic")].append(r)
-
-    own_map = defaultdict(dict)  # bk -> {gpp, cash, cpt_gpp, flex_gpp}
-    for (slate_name, slate_type), rows in by_slate.items():
-        is_sd = slate_type.startswith("Showdown")
-        target_sum = 600.0 if is_sd else 800.0
-        scored = []
-        for r in rows:
-            bk = base_key(r.get("Player Name") or "")
-            sal = num(r.get("Salary"), 0.0)
-            pos = (r.get("Position") or "").upper()
-            rec = merged_players.get(bk) or {}
-            fp = num(rec.get("fantasy_pts"), 0.0)
-            if is_sd and pos == "CPT":
-                fp_eff = fp * 1.5
-            else:
-                fp_eff = fp
-            if sal <= 0 or fp_eff <= 0:
+def load_logs():
+    by_name = defaultdict(list)
+    if not os.path.exists(LOG_FILE):
+        print("No %s yet - rolling minutes/stats unavailable." % LOG_FILE)
+        return by_name
+    with open(LOG_FILE, encoding="utf-8") as f:
+        for r in csv.DictReader(f):
+            if num(r.get("MIN")) <= 0:
                 continue
-            val = (fp_eff / (sal / 1000.0))
-            # Combine value + raw projection for chalk curve
-            raw_score = math.exp(max(-4.0, min(6.0, (val - 3.2) * 0.85 + (fp_eff - 18.0) * 0.045)))
-            scored.append((bk, pos, raw_score))
+            by_name[base_key(r.get("PLAYER"))].append({
+                "team": (r.get("TEAM") or "").upper(),
+                "dt": parse_log_date(r.get("GAME DATE")),
+                "min": num(r.get("MIN")), "fp": num(r.get("FP")), "pts": num(r.get("PTS")),
+                "reb": num(r.get("REB")), "ast": num(r.get("AST")), "stl": num(r.get("STL")),
+                "blk": num(r.get("BLK")), "tov": num(r.get("TOV")), "fg3m": num(r.get("3sPM")),
+                "pos": (r.get("POS") or "").upper(),
+            })
+    for k in by_name:
+        by_name[k].sort(key=lambda g: g["dt"], reverse=True)
+    print("Game logs: %d players" % len(by_name))
+    return by_name
 
-        tot = sum(s for _, _, s in scored) or 1.0
-        for bk, pos, sc in scored:
-            gpp = round(min(65.0, max(0.5, (sc / tot) * target_sum)), 2)
-            cash = round(min(80.0, gpp * (1.28 if gpp >= 15 else 0.78)), 2)
-            if is_sd:
-                if pos == "CPT":
-                    own_map[bk]["cpt_gpp"] = max(own_map[bk].get("cpt_gpp", 0.0), round(gpp * 0.35, 2))
-                    own_map[bk]["cpt_cash"] = max(own_map[bk].get("cpt_cash", 0.0), round(cash * 0.35, 2))
-                else:
-                    own_map[bk]["flex_gpp"] = max(own_map[bk].get("flex_gpp", 0.0), gpp)
-                    own_map[bk]["flex_cash"] = max(own_map[bk].get("flex_cash", 0.0), cash)
-            else:
-                own_map[bk]["gpp"] = max(own_map[bk].get("gpp", 0.0), gpp)
-                own_map[bk]["cash"] = max(own_map[bk].get("cash", 0.0), cash)
-    return own_map
 
+def find_logs(by_name, name, team):
+    games = by_name.get(base_key(name)) or []
+    if not games:
+        tk = tight_key(name)
+        for k, v in by_name.items():
+            if k.replace(" ", "") == tk:
+                games = v
+                break
+    if not games:
+        return []
+    if team:
+        same = [g for g in games if g["team"] == team]
+        if same:
+            return same
+        teams = {g["team"] for g in games}
+        if len(teams) > 1:
+            return []
+    return games
+
+
+def rolling(games):
+    if not games:
+        return None
+    def avg(gs, k):
+        return sum(g[k] for g in gs) / len(gs) if gs else 0.0
+    l5, l10 = games[:5], games[:10]
+    mins = {"l5": avg(l5, "min"), "l10": avg(l10, "min"), "season": avg(games, "min")}
+    fps = {"l5": avg(l5, "fp"), "l10": avg(l10, "fp"), "season": avg(games, "fp")}
+    w = {"l5": 0.5, "l10": 0.3, "season": 0.2}
+    proj_min = sum(mins[k] * w[k] for k in w)
+    proj_fp = sum(fps[k] * w[k] for k in w)
+    stats = {k: 0.6 * avg(l5, k) + 0.4 * avg(games, k) for k in ("pts", "reb", "ast", "stl", "blk", "tov", "fg3m")}
+    return {
+        "gp": len(games), "min_l5": round(mins["l5"], 1), "min_l10": round(mins["l10"], 1),
+        "min_season": round(mins["season"], 1), "fp_l5": round(fps["l5"], 2),
+        "fp_season": round(fps["season"], 2), "minutes": round(proj_min, 1),
+        "fp": round(proj_fp, 2), "stats": stats, "pos": games[0]["pos"],
+    }
+
+
+# ---------------------------------------------------------------- odds
+
+def _east_date(s):
+    try:
+        utc = datetime.fromisoformat(str(s).replace("Z", "+00:00"))
+        return utc.astimezone(EAST).date().isoformat()
+    except Exception:
+        return ""
+
+
+def load_odds():
+    """(espn team, eastern date) -> odds, so later games don't overwrite slate games."""
+    out = {}
+    if not os.path.exists("cbb_odds.csv"):
+        return out
+    with open("cbb_odds.csv", encoding="utf-8") as f:
+        for r in csv.DictReader(f):
+            ds = _east_date(r.get("commence_time"))
+            for side, other in (("home", "away"), ("away", "home")):
+                ab = (r.get(side + "_abbr") or "").upper()
+                if not ab:
+                    continue
+                rec = {
+                    "spread": num(r.get("spread_" + side), None) if r.get("spread_" + side) not in ("", None) else None,
+                    "total": num(r.get("total"), None) if r.get("total") not in ("", None) else None,
+                    "implied": num(r.get("implied_" + side), None) if r.get("implied_" + side) not in ("", None) else None,
+                    "opp": (r.get(other + "_abbr") or "").upper(),
+                }
+                key = (ab, ds)
+                prev = out.get(key)
+                if prev is None or (prev["total"] is None and rec["total"] is not None):
+                    out[key] = rec
+    return out
+
+
+# ---------------------------------------------------------------- main
 
 def main():
     now = datetime.now(timezone.utc)
     today = now.astimezone(EAST).date()
-    dates = [today.isoformat(), (today + timedelta(days=1)).isoformat()]
-    api_key = os.environ.get("STAT_API_KEY", "").strip()
+    if not os.path.exists("drafttable.csv"):
+        print("drafttable.csv missing - nothing to project.")
+        return 1
+    dt = list(csv.DictReader(open("drafttable.csv", encoding="utf-8")))
 
-    slates_out, stat_players = pull_stat_api(api_key, dates)
-    props_map = pull_sheet_props()
-    sheet_proj = pull_sheet_projections()
-    dk_rows = load_dk_slate_players()
-    odds_map = load_odds_by_abbr()
+    tr = TeamResolver()
+    tr.learn_from_drafttable(dt)
+    team_map = tr.save()
+    changed = {k: v for k, v in team_map["dk_to_espn"].items() if k != v}
+    print("DK -> ESPN team map:", changed)
 
-    # Collect all known player keys
-    all_bks = set(stat_players.keys()) | set(props_map.keys()) | set(sheet_proj.keys())
-    dk_meta = {}
-    for r in dk_rows:
-        pname = (r.get("Player Name") or "").strip()
-        if not pname:
+    cheat = load_cheat()
+    final = load_final(tr)
+    proj_sheet = load_proj(tr)
+    logs = load_logs()
+    odds = load_odds()
+
+    slate_dates = sorted({dk_date_iso(r.get("Game Start Time")) for r in dt if dk_date_iso(r.get("Game Start Time"))})
+    props, prop_rows = load_props(tr, set(slate_dates or [today.isoformat()]))
+
+    # ---- per Draftable ID record
+    per_id = {}
+    counts = defaultdict(int)
+    for r in dt:
+        did = str(r.get("Draftable ID") or "").strip()
+        name = (r.get("Player Name") or "").strip()
+        if not did or not name:
             continue
-        bk = base_key(pname)
-        all_bks.add(bk)
-        sal = int(num(r.get("Salary"), 0))
         pos = (r.get("Position") or "").upper()
-        if bk not in dk_meta or (dk_meta[bk]["pos"] == "CPT" and pos != "CPT"):
-            dk_meta[bk] = {
-                "name": pname,
-                "pos": pos,
-                "team": (r.get("Team") or "").upper(),
-                "opp": (r.get("Opponent") or "").upper(),
-                "salary": sal,
-                "draftable_id": str(r.get("Draftable ID") or ""),
-                "slate_type": r.get("Slate Type") or "Classic",
-            }
+        team_dk = (r.get("Team") or "").upper()
+        ds = dk_date_iso(r.get("Game Start Time"))
+        team = tr.dk_to_espn(team_dk, ds)
+        opp_dk = opp_from_game(team_dk, r.get("Game")) or ""
+        opp = tr.dk_to_espn(opp_dk, ds)
+        salary = int(num(r.get("Salary")))
+        is_cpt = pos == "CPT"
+        slate_type = r.get("Slate Type") or "Classic"
+        gt = "showdown" if slate_type.startswith("Showdown") else "classic"
 
-    merged = {}
-    for bk in sorted(all_bks):
-        sa = stat_players.get(bk) or {}
-        pr = props_map.get(bk) or {}
-        sp = sheet_proj.get(bk) or {}
-        dk = dk_meta.get(bk) or {}
+        c = cheat.get(did) or {}
+        f, f_how = final.find(name, team)
+        s, s_how = proj_sheet.find(name, team)
+        p, p_how = props.find(name, "")
+        if p is not None and team and p.get("teams") and team not in p["teams"] and any(p["teams"]):
+            p = None
+        lg = rolling(find_logs(logs, name, team))
 
-        name = first(sa.get("name"), dk.get("name"), pr.get("name"), sp.get("name")) or bk
-        team = first(sa.get("team"), dk.get("team"), sp.get("team")) or ""
-        opp = first(sa.get("opponent"), dk.get("opp"), sp.get("opp")) or ""
-        pos = first(dk.get("pos"), sa.get("position"), sp.get("position")) or "G"
-        sal = int(num(dk.get("salary"), 0))
+        cheat_fp = num(c.get("Projected FP"))
+        cheat_comb = num(c.get("Combined FP"))
+        final_fp = num((f or {}).get("dk"))
+        props_fp = num((p or {}).get("dk"))
+        sheet_fp = num((s or {}).get("dk"))
+        log_fp = num((lg or {}).get("fp"))
 
-        # 1. Minutes priority: STAT-API first -> Sheet Projections -> salary-implied estimate
-        sa_min = num(sa.get("minutes"), 0.0)
-        sp_min = num(sp.get("minutes"), 0.0)
-        if sa_min > 0:
-            minutes = sa_min
-            min_source = "stat_api"
-        elif sp_min > 0:
-            minutes = sp_min
-            min_source = "sheet_proj"
-        elif sal > 0:
-            # Conservative CBB minutes estimate from DK salary ($3k -> 10m, $9k -> 35m)
-            eff_sal = sal / 1.5 if pos == "CPT" else sal
-            minutes = round(min(37.0, max(8.0, 8.0 + (eff_sal - 3000.0) * 0.0045)), 1)
-            min_source = "salary_model"
+        if cheat_fp > 0:
+            fp, src = cheat_fp, "cheat_sheet"
+            if final_fp > 0:
+                fp = cheat_fp * 0.8 + final_fp * 0.2
+        elif cheat_comb > 0:
+            fp, src = cheat_comb, "cheat_sheet_combined"
+        elif final_fp > 0:
+            fp, src = final_fp, "final_projections"
+        elif props_fp > 0 and sheet_fp > 0:
+            fp, src = props_fp * 0.7 + sheet_fp * 0.3, "props+projections"
+        elif props_fp > 0:
+            fp, src = props_fp, "props"
+        elif sheet_fp > 0:
+            fp, src = sheet_fp, "projections_sheet"
+        elif log_fp > 0 and lg and lg["gp"] >= 2:
+            fp, src = log_fp, "game_log"
         else:
-            minutes = 0.0
-            min_source = "none"
+            fp, src = 0.0, ""
 
-        # 2. Fantasy points priority: STAT-API first -> Props blend -> Sheet Projections -> Salary/Odds model
-        sa_fp = num(sa.get("fantasy_pts"), 0.0)
-        prop_fp = num(pr.get("prop_dk_fp"), 0.0)
-        sp_fp = num(sp.get("dk_fp"), 0.0)
-
-        if sa_fp > 0 and prop_fp > 0:
-            # STAT-API prioritized (70%) + live props (30%)
-            fp = round(sa_fp * 0.70 + prop_fp * 0.30, 2)
-            proj_source = "stat_api+props"
-        elif sa_fp > 0:
-            fp = round(sa_fp, 2)
-            proj_source = "stat_api"
-        elif prop_fp > 0 and sp_fp > 0:
-            # Props prioritized (70%) + Sheet fallback (30%)
-            fp = round(prop_fp * 0.70 + sp_fp * 0.30, 2)
-            proj_source = "props+sheet"
-        elif prop_fp > 0:
-            fp = round(prop_fp, 2)
-            proj_source = "props"
-        elif sp_fp > 0:
-            fp = round(sp_fp, 2)
-            proj_source = "sheet_proj"
-        elif sal > 0:
-            eff_sal = sal / 1.5 if pos == "CPT" else sal
-            team_imp = (odds_map.get(team) or {}).get("implied", 72.0)
-            pace_mult = max(0.88, min(1.14, team_imp / 72.0))
-            fp = round(max(4.0, (eff_sal / 1000.0) * 3.75 * pace_mult), 2)
-            proj_source = "salary_model"
+        # minutes
+        f_min = num((f or {}).get("minutes"))
+        s_min = num((s or {}).get("minutes"))
+        if f_min > 0:
+            minutes, msrc = f_min, "final_projections"
+        elif s_min > 0:
+            minutes, msrc = s_min, "projections_sheet"
+        elif lg and lg["minutes"] > 0:
+            minutes, msrc = lg["minutes"], "game_log"
         else:
-            fp = 0.0
-            proj_source = "none"
+            minutes, msrc = 0.0, ""
 
-        # Stat lines: STAT-API -> Props -> Sheet
-        pts = round(num(first(sa.get("pts"), pr.get("pts"), sp.get("pts")), 0.0), 2)
-        reb = round(num(first(sa.get("reb"), pr.get("reb"), sp.get("reb")), 0.0), 2)
-        ast = round(num(first(sa.get("ast"), pr.get("ast"), sp.get("ast")), 0.0), 2)
-        stl = round(num(first(sa.get("stl"), pr.get("stl"), sp.get("stl")), 0.0), 2)
-        blk = round(num(first(sa.get("blk"), pr.get("blk"), sp.get("blk")), 0.0), 2)
-        tov = round(num(first(sa.get("tov"), pr.get("tov"), sp.get("tov")), 0.0), 2)
-        fg3m = round(num(first(sa.get("fg3m"), pr.get("fg3m"), sp.get("fg3m")), 0.0), 2)
+        od = odds.get((team, ds)) or {}
+        if fp <= 0:
+            eff_sal = salary / 1.5 if is_cpt else salary
+            if minutes > 0 and lg and lg["minutes"] > 0 and log_fp > 0:
+                fp, src = log_fp, "game_log"
+            elif minutes > 0:
+                fp, src = minutes * 0.62, "minutes_model"
+            elif eff_sal > 0:
+                implied = od.get("implied") or 72.0
+                fp = max(2.0, (eff_sal / 1000.0) * 3.4 * max(0.88, min(1.14, implied / 72.0)))
+                src = "salary_model"
+        if minutes <= 0 and salary > 0:
+            eff_sal = salary / 1.5 if is_cpt else salary
+            minutes = min(36.0, max(4.0, 4.0 + (eff_sal - 3000.0) * 0.0046))
+            msrc = "salary_model"
 
-        # Floor & Ceiling
-        sa_floor = num(sa.get("floor"), 0.0)
-        sa_ceil = num(sa.get("ceiling"), 0.0)
-        vol = 0.34 if minutes >= 26 else (0.42 if minutes >= 18 else 0.52)
-        floor = round(sa_floor if sa_floor > 0 else max(0.0, fp * (1.0 - vol)), 2)
-        ceiling = round(sa_ceil if sa_ceil > 0 else fp * (1.0 + vol * 1.25), 2)
+        # stat line: cheat sheet props -> final -> props -> projections sheet -> logs
+        def pick(key_c, key_o):
+            v = num(c.get(key_c))
+            if v > 0:
+                return v
+            for src_rec in (f, p, s):
+                if src_rec and num(src_rec.get(key_o)) > 0:
+                    return num(src_rec.get(key_o))
+            if lg:
+                return lg["stats"].get(key_o, 0.0)
+            return 0.0
 
-        rec = {
-            "name": name,
-            "key": norm_key(name),
-            "base": bk,
-            "team": team,
-            "position": pos,
-            "opponent": opp,
-            "slate_date": sa.get("slate_date") or dates[0],
-            "minutes": round(minutes, 2),
-            "minutes_p10": round(num(sa.get("minutes_p10"), max(0.0, minutes - 6.0)), 2) if minutes > 0 else 0.0,
-            "minutes_p90": round(num(sa.get("minutes_p90"), min(40.0, minutes + 5.0)), 2) if minutes > 0 else 0.0,
-            "play_probability": round(num(sa.get("play_probability"), 1.0), 3),
-            "start_probability": round(num(sa.get("start_probability"), 0.8 if minutes >= 24 else 0.2), 3),
-            "fantasy_pts": fp,
-            "floor": floor,
-            "ceiling": ceiling,
-            "pts": pts,
-            "reb": reb,
-            "ast": ast,
-            "stl": stl,
-            "blk": blk,
-            "tov": tov,
-            "fg3m": fg3m,
-            "dd_prob": round(num(sa.get("dd_prob"), 0.0), 3),
-            "td_prob": round(num(sa.get("td_prob"), 0.0), 3),
-            "usage_rate": round(num(sa.get("usage_rate"), 0.0), 3),
-            "status": sa.get("status") or "",
-            "zero_reason": "",
-            "source": proj_source,
-            "minutes_source": min_source,
-            "dk": sa.get("dk") or {},
-            "fd": sa.get("fd") or {},
-            "slates": sa.get("slates") or {},
+        pts = pick("Points", "pts")
+        reb = pick("Rebounds", "reb")
+        ast = pick("Assists", "ast")
+        fg3 = pick("Threes", "fg3m")
+        stl = pick("Steals", "stl")
+        blk = pick("Blocks", "blk")
+        tov = pick("Turnovers", "tov")
+
+        fd_fp = num((f or {}).get("fd"))
+        if fd_fp <= 0 and (pts or reb or ast):
+            fd_fp = fd_cbb_fp(pts, reb, ast, stl, blk, tov)
+        if fd_fp <= 0:
+            fd_fp = fp * 0.97
+
+        vol = 0.32 if minutes >= 26 else (0.40 if minutes >= 18 else 0.50)
+        floor = max(0.0, fp * (1.0 - vol))
+        ceiling = fp * (1.0 + vol * 1.25)
+
+        counts[src] += 1
+        counts["min:" + (msrc or "none")] += 1
+        per_id[did] = {
+            "draftable_id": did, "name": name, "pos": pos, "team_dk": team_dk, "team": team,
+            "opp_dk": opp_dk, "opp": opp, "salary": salary, "is_cpt": is_cpt, "gt": gt,
+            "slate_type": slate_type, "slate": r.get("Role") or "", "date": ds,
+            "fp": round(fp, 2), "fd_fp": round(fd_fp, 2), "source": src,
+            "minutes": round(minutes, 1), "minutes_source": msrc,
+            "floor": round(floor, 2), "ceiling": round(ceiling, 2),
+            "pts": round(pts, 2), "reb": round(reb, 2), "ast": round(ast, 2), "fg3m": round(fg3, 2),
+            "stl": round(stl, 2), "blk": round(blk, 2), "tov": round(tov, 2),
+            "log": lg, "final_match": f_how, "sheet_match": s_how, "status": (r.get("Status") or "").strip(),
+            "cheat_implied": num(c.get("Implied FP")),
         }
-        for of in OWN_FIELDS:
-            rec[of] = round(num(sa.get(of), 0.0), 2)
-        merged[bk] = rec
 
-    # Fill ownership model for players without STAT-API ownership
-    own_model = model_slate_ownership(dk_rows, merged)
-    for bk, rec in merged.items():
-        om = own_model.get(bk) or {}
-        if rec["ownership_gpp_dk"] <= 0 and om.get("gpp"):
-            rec["ownership_gpp_dk"] = om["gpp"]
-            rec["ownership_cash_dk"] = om.get("cash", om["gpp"])
-            rec["ownership_gpp_fd"] = om["gpp"]
-            rec["ownership_cash_fd"] = om.get("cash", om["gpp"])
-        if rec["ownership_cpt_gpp_dk"] <= 0 and om.get("cpt_gpp"):
-            rec["ownership_cpt_gpp_dk"] = om["cpt_gpp"]
-            rec["ownership_cpt_cash_dk"] = om.get("cpt_cash", om["cpt_gpp"])
-        if rec["ownership_flex_gpp_dk"] <= 0 and om.get("flex_gpp"):
-            rec["ownership_flex_gpp_dk"] = om["flex_gpp"]
-            rec["ownership_flex_cash_dk"] = om.get("flex_cash", om["flex_gpp"])
+    # ---- ownership model per slate (classic sums to 800%, showdown flex to ~500%)
+    by_slate = defaultdict(list)
+    for rec in per_id.values():
+        by_slate[rec["slate"]].append(rec)
+    for slate, recs in by_slate.items():
+        for seat in ("classic", "cpt", "flex"):
+            group = [x for x in recs if (seat == "classic" and x["gt"] == "classic")
+                     or (seat == "cpt" and x["gt"] == "showdown" and x["is_cpt"])
+                     or (seat == "flex" and x["gt"] == "showdown" and not x["is_cpt"])]
+            if not group:
+                continue
+            target = {"classic": 800.0, "cpt": 100.0, "flex": 500.0}[seat]
+            scores = []
+            for x in group:
+                sal = x["salary"] / 1.5 if x["is_cpt"] else x["salary"]
+                fpv = x["fp"]
+                if sal <= 0 or fpv <= 0:
+                    scores.append((x, 0.0))
+                    continue
+                val = fpv / (sal / 1000.0)
+                scores.append((x, math.exp(max(-4.0, min(6.0, (val - 3.4) * 0.8 + (fpv - 18.0) * 0.05)))))
+            tot = sum(v for _, v in scores) or 1.0
+            for x, v in scores:
+                g = round(min(70.0, (v / tot) * target), 2) if v > 0 else 0.0
+                csh = round(min(85.0, g * (1.25 if g >= 15 else 0.8)), 2)
+                x.setdefault("own", {})[seat] = (g, csh)
 
-    # Build schema 2 projections_feed.json
-    feed_players = {}
-    feed_index = {}
-    legacy_players = {}
-    for bk, rec in merged.items():
-        dk_key = f"{rec['slate_date']}|{bk}"
-        feed_players[dk_key] = rec
-        feed_index[bk] = [dk_key]
-        legacy_players[rec["key"]] = rec
+    # ---- build feed keyed by date|base name (keep the classic row when a player is on several)
+    players = {}
+    for did, x in per_id.items():
+        bk = base_key(x["name"])
+        key = "%s|%s" % (x["date"] or today.isoformat(), bk)
+        rec = players.get(key)
+        prefer = rec is None or (rec.get("_gt") == "showdown" and x["gt"] == "classic") or (
+            rec is not None and rec.get("_cpt") and not x["is_cpt"] and rec.get("_gt") == x["gt"])
+        if prefer:
+            lg = x["log"] or {}
+            own = x.get("own") or {}
+            rec = {
+                "name": x["name"], "key": norm_key(x["name"]), "base": bk,
+                "team": x["team_dk"], "team_espn": x["team"], "position": x["pos"] if not x["is_cpt"] else (lg.get("pos") or ""),
+                "opponent": x["opp_dk"], "slate_date": x["date"] or today.isoformat(),
+                "minutes": x["minutes"],
+                "minutes_p10": round(max(0.0, x["minutes"] - 6.0), 1),
+                "minutes_p90": round(min(40.0, x["minutes"] + 5.0), 1),
+                "minutes_l5": lg.get("min_l5", 0.0), "minutes_l10": lg.get("min_l10", 0.0),
+                "minutes_season": lg.get("min_season", 0.0), "games_played": lg.get("gp", 0),
+                "play_probability": 1.0,
+                "start_probability": 0.8 if x["minutes"] >= 24 else 0.2,
+                "fantasy_pts": x["fp"], "floor": x["floor"], "ceiling": x["ceiling"],
+                "fd_fantasy_pts": x["fd_fp"],
+                "pts": x["pts"], "reb": x["reb"], "ast": x["ast"], "stl": x["stl"], "blk": x["blk"],
+                "tov": x["tov"], "fg3m": x["fg3m"], "dd_prob": 0.0, "td_prob": 0.0, "usage_rate": 0.0,
+                "status": x["status"], "zero_reason": "", "source": x["source"],
+                "minutes_source": x["minutes_source"],
+                "dk": {}, "fd": {}, "slates": {},
+                "_gt": x["gt"], "_cpt": x["is_cpt"],
+            }
+            for fld in OWN_FIELDS:
+                rec[fld] = 0.0
+            players[key] = rec
+        own = x.get("own") or {}
+        sal_export = did
+        if x["gt"] == "classic":
+            g, csh = own.get("classic", (0.0, 0.0))
+            blk = rec["dk"].setdefault("classic", {})
+            blk.update({"salary": x["salary"], "export_id": sal_export, "fantasy_pts": x["fp"],
+                        "position": x["pos"], "own_gpp": g, "own_cash": csh})
+            rec["ownership_gpp_dk"], rec["ownership_cash_dk"] = g, csh
+            fblk = rec["fd"].setdefault("classic", {})
+            fblk.update({"own_gpp": g, "own_cash": csh, "fantasy_pts": x["fd_fp"]})
+            rec["ownership_gpp_fd"], rec["ownership_cash_fd"] = g, csh
+        else:
+            blk = rec["dk"].setdefault("showdown", {})
+            if x["is_cpt"]:
+                g, csh = own.get("cpt", (0.0, 0.0))
+                blk.update({"cpt_salary": x["salary"], "cpt_export_id": sal_export,
+                            "cpt_fantasy_pts": round(x["fp"] * 1.5, 2),
+                            "own_cpt_gpp": g, "own_cpt_cash": csh})
+                rec["ownership_cpt_gpp_dk"], rec["ownership_cpt_cash_dk"] = g, csh
+            else:
+                g, csh = own.get("flex", (0.0, 0.0))
+                blk.update({"salary": x["salary"], "export_id": sal_export, "fantasy_pts": x["fp"],
+                            "position": x["pos"], "own_flex_gpp": g, "own_flex_cash": csh})
+                rec["ownership_flex_gpp_dk"], rec["ownership_flex_cash_dk"] = g, csh
+        if x["gt"] == "classic" or not rec.get("draftable_id"):
+            rec["draftable_id"] = did
+
+    index = defaultdict(list)
+    legacy = {}
+    for key, rec in players.items():
+        rec.pop("_gt", None)
+        rec.pop("_cpt", None)
+        index[rec["base"]].append(key)
+        legacy[rec["key"]] = rec
 
     feed = {
-        "updated": now.isoformat(),
-        "schema": 2,
-        "sport": "CBB",
-        "dates": dates,
-        "slates": slates_out,
-        "players": feed_players,
-        "index": feed_index,
+        "updated": now.isoformat(), "schema": 2, "sport": "CBB",
+        "dates": slate_dates or [today.isoformat()],
+        "slates": [], "players": players, "index": dict(index),
+        "by_id": {did: {"fp": x["fp"], "minutes": x["minutes"], "source": x["source"],
+                        "minutes_source": x["minutes_source"], "fd_fp": x["fd_fp"],
+                        "floor": x["floor"], "ceiling": x["ceiling"],
+                        "own": {k: list(v) for k, v in (x.get("own") or {}).items()}}
+                  for did, x in per_id.items()},
     }
-    with open(FEED_OUT, "w", encoding="utf-8") as f:
-        json.dump(feed, f, separators=(",", ":"))
+    with open(FEED_OUT, "w", encoding="utf-8") as fh:
+        json.dump(feed, fh, separators=(",", ":"))
+    with open(LEGACY_OUT, "w", encoding="utf-8") as fh:
+        json.dump({"updated": now.isoformat(), "sport": "CBB", "players": legacy}, fh, separators=(",", ":"))
 
-    legacy = {
-        "updated": now.isoformat(),
-        "sport": "CBB",
-        "players": legacy_players,
-    }
-    with open(LEGACY_OUT, "w", encoding="utf-8") as f:
-        json.dump(legacy, f, separators=(",", ":"))
-
-    by_src = defaultdict(int)
-    for rec in merged.values():
-        by_src[rec["source"]] += 1
-    print(f"Wrote {len(feed_players)} players to {FEED_OUT} and {LEGACY_OUT}. Sources: {dict(by_src)}")
+    src = {k: v for k, v in counts.items() if not k.startswith("min:")}
+    msrc = {k[4:]: v for k, v in counts.items() if k.startswith("min:")}
+    print("Wrote %d players (%d Draftable IDs) to %s and %s" % (len(players), len(per_id), FEED_OUT, LEGACY_OUT))
+    print("Projection sources (per Draftable ID):", dict(sorted(src.items())))
+    print("Minutes sources (per Draftable ID):", dict(sorted(msrc.items())))
+    return 0
 
 
 if __name__ == "__main__":
-    main()
+    raise SystemExit(main())

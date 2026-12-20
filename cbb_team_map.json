@@ -1,9 +1,8 @@
 {
- "updated": "2026-12-20T01:26:30.834179+00:00",
+ "updated": "2026-12-20T07:06:10.636262+00:00",
  "note": "dk_to_espn maps DraftKings team codes to the ESPN codes used in odds, game logs and DVP.",
  "dk_to_espn": {
   "ASU": "ASU",
-  "DPU": "DEP",
   "FDU": "FDU",
   "FSU": "FSU",
   "IL": "ILL",
@@ -11,7 +10,6 @@
   "MST": "MRST",
   "NEB": "NEB",
   "SD": "USD",
-  "STJN": "SJU",
   "TENN": "TENN",
   "UCONN": "CONN",
   "UH": "HOU",
@@ -19,17 +17,13 @@
  },
  "espn_to_dk": {
   "CONN": "UCONN",
-  "DEP": "DPU",
   "HOU": "UH",
   "ILL": "IL",
   "MIZ": "MIZZ",
   "MRST": "MST",
-  "SJU": "STJN",
   "USD": "SD"
  },
  "by_date": {
-  "2026-12-19|DPU": "DEP",
-  "2026-12-19|STJN": "SJU",
   "2026-12-20|ASU": "ASU",
   "2026-12-20|FDU": "FDU",
   "2026-12-20|FSU": "FSU",

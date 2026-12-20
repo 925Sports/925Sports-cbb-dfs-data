@@ -1,41 +1,41 @@
 event_id,commence_time,home_team,away_team,home_abbr,away_abbr,spread_home,spread_away,total,implied_home,implied_away,ml_home,ml_away,provider
 401920928,2026-12-20T17:00Z,Mount St. Mary's Mountaineers,Central Penn Knights,MSM,CPC,,,,,,,,
-401920779,2026-12-20T17:00Z,Colgate Raiders,Siena Saints,COLG,SIE,3.5,-3.5,161.5,79.0,82.5,,,DraftKings
-401912237,2026-12-20T17:00Z,Rutgers Scarlet Knights,Army Black Knights,RUTG,ARMY,-22.5,22.5,149.5,86.0,63.5,,,DraftKings
-401909560,2026-12-20T17:00Z,Boston College Eagles,New Haven Chargers,BC,NHVN,-24.5,24.5,127.5,76.0,51.5,,,DraftKings
-401909703,2026-12-20T18:00Z,Florida State Seminoles,Houston Cougars,FSU,HOU,12.5,-12.5,149.5,68.5,81.0,,,DraftKings
-401923404,2026-12-20T18:00Z,UMass Lowell River Hawks,Boston University Terriers,UML,BU,1.5,-1.5,139.5,69.0,70.5,,,DraftKings
-401923313,2026-12-20T18:00Z,New Hampshire Wildcats,Manhattan Jaspers,UNH,MAN,-1.5,1.5,143.5,72.5,71.0,,,DraftKings
-401920910,2026-12-20T18:00Z,Bryant Bulldogs,Delaware Blue Hens,BRY,DEL,2.5,-2.5,136.5,67.0,69.5,,,DraftKings
-401919045,2026-12-20T18:00Z,Oklahoma State Cowboys,Northwestern Wildcats,OKST,NU,-15.5,15.5,148.5,82.0,66.5,,,DraftKings
-401926760,2026-12-20T19:00Z,Florida International Panthers,Lehigh Mountain Hawks,FIU,LEH,-9.5,9.5,156.5,83.0,73.5,,,DraftKings
-401924848,2026-12-20T19:00Z,Duquesne Dukes,Niagara Purple Eagles,DUQ,NIA,-17.5,17.5,141.5,79.5,62.0,,,DraftKings
-401922026,2026-12-20T19:00Z,North Dakota State Bison,Idaho State Bengals,NDSU,IDST,-7.5,7.5,153.5,80.5,73.0,,,DraftKings
+401920779,2026-12-20T17:00Z,Colgate Raiders,Siena Saints,COLG,SIE,,,,,,,,
+401912237,2026-12-20T17:00Z,Rutgers Scarlet Knights,Army Black Knights,RUTG,ARMY,,,,,,,,
+401909560,2026-12-20T17:00Z,Boston College Eagles,New Haven Chargers,BC,NHVN,,,,,,,,
+401909703,2026-12-20T18:00Z,Florida State Seminoles,Houston Cougars,FSU,HOU,13.5,-13.5,147.5,67.0,80.5,,,DraftKings
+401923404,2026-12-20T18:00Z,UMass Lowell River Hawks,Boston University Terriers,UML,BU,1.5,-1.5,140.5,69.5,71.0,,,DraftKings
+401923313,2026-12-20T18:00Z,New Hampshire Wildcats,Manhattan Jaspers,UNH,MAN,-1.5,1.5,142.5,72.0,70.5,,,DraftKings
+401920910,2026-12-20T18:00Z,Bryant Bulldogs,Delaware Blue Hens,BRY,DEL,2.5,-2.5,135.5,66.5,69.0,,,DraftKings
+401919045,2026-12-20T18:00Z,Oklahoma State Cowboys,Northwestern Wildcats,OKST,NU,-16.5,16.5,149.5,83.0,66.5,,,DraftKings
+401926760,2026-12-20T19:00Z,Florida International Panthers,Lehigh Mountain Hawks,FIU,LEH,-11.5,11.5,155.5,83.5,72.0,,,DraftKings
+401924848,2026-12-20T19:00Z,Duquesne Dukes,Niagara Purple Eagles,DUQ,NIA,-16.5,16.5,141.5,79.0,62.5,,,DraftKings
+401922026,2026-12-20T19:00Z,North Dakota State Bison,Idaho State Bengals,NDSU,IDST,-7.5,7.5,154.5,81.0,73.5,,,DraftKings
 401920756,2026-12-20T19:00Z,Youngstown State Penguins,Bethany (WV) Bison,YSU,BCWV,,,,,,,,
 401920699,2026-12-20T19:00Z,Robert Morris Colonials,Vermont Catamounts,RMU,UVM,1.5,-1.5,133.5,66.0,67.5,,,DraftKings
 401920243,2026-12-20T19:00Z,Dartmouth Big Green,Sacred Heart Pioneers,DART,SHU,-3.5,3.5,154.5,79.0,75.5,,,DraftKings
-401916311,2026-12-20T19:00Z,Minnesota Golden Gophers,Alcorn State Braves,MINN,ALCN,-36.5,36.5,150.5,93.5,57.0,,,DraftKings
-401911207,2026-12-20T19:00Z,Fordham Rams,Central Connecticut Blue Devils,FOR,CCSU,-17.5,17.5,134.5,76.0,58.5,,,DraftKings
-401906789,2026-12-20T19:00Z,Georgia Bulldogs,Gardner-Webb Runnin' Bulldogs,UGA,GWEB,-30.5,30.5,152.5,91.5,61.0,,,DraftKings
-401920433,2026-12-20T20:00Z,Virginia Cavaliers,UConn Huskies,UVA,CONN,3.5,-3.5,143.5,70.0,73.5,,,DraftKings
+401916311,2026-12-20T19:00Z,Minnesota Golden Gophers,Alcorn State Braves,MINN,ALCN,-35.5,35.5,149.5,92.5,57.0,,,DraftKings
+401911207,2026-12-20T19:00Z,Fordham Rams,Central Connecticut Blue Devils,FOR,CCSU,-18.5,18.5,135.5,77.0,58.5,,,DraftKings
+401906789,2026-12-20T19:00Z,Georgia Bulldogs,Gardner-Webb Runnin' Bulldogs,UGA,GWEB,-29.5,29.5,152.5,91.0,61.5,,,DraftKings
+401920433,2026-12-20T20:00Z,Virginia Cavaliers,UConn Huskies,UVA,CONN,3.5,-3.5,142.5,69.5,73.0,,,DraftKings
 401926014,2026-12-20T20:00Z,Middle Tennessee Blue Raiders,UT Southern Firehawks,MTSU,UTSO,,,,,,,,
-401918062,2026-12-20T20:00Z,California Golden Bears,Southern Jaguars,CAL,SOU,-23.5,23.5,157.5,90.5,67.0,,,DraftKings
-401911259,2026-12-20T20:00Z,Saint Louis Billikens,Jackson State Tigers,SLU,JKST,-30.5,30.5,158.5,94.5,64.0,,,DraftKings
-401919766,2026-12-20T21:00Z,Nebraska Cornhuskers,Fairleigh Dickinson Knights,NEB,FDU,-33.5,33.5,149.5,91.5,58.0,,,DraftKings
-401906858,2026-12-20T21:00Z,Tennessee Volunteers,Marist Red Foxes,TENN,MRST,-29.5,29.5,131.5,80.5,51.0,,,DraftKings
+401918062,2026-12-20T20:00Z,California Golden Bears,Southern Jaguars,CAL,SOU,-23.5,23.5,155.5,89.5,66.0,,,DraftKings
+401911259,2026-12-20T20:00Z,Saint Louis Billikens,Jackson State Tigers,SLU,JKST,-30.5,30.5,156.5,93.5,63.0,,,DraftKings
+401919766,2026-12-20T21:00Z,Nebraska Cornhuskers,Fairleigh Dickinson Knights,NEB,FDU,-33.5,33.5,148.5,91.0,57.5,,,DraftKings
+401906858,2026-12-20T21:00Z,Tennessee Volunteers,Marist Red Foxes,TENN,MRST,-28.5,28.5,131.5,80.0,51.5,,,DraftKings
 401925891,2026-12-20T21:00Z,Northern Colorado Bears,Regis University REGIS UNIVERSITY,UNCO,REGU,,,,,,,,
-401925835,2026-12-20T21:00Z,North Texas Mean Green,Bethune-Cookman Wildcats,UNT,BCU,-11.5,11.5,142.5,77.0,65.5,,,DraftKings
-401920360,2026-12-20T21:00Z,Harvard Crimson,Northern Kentucky Norse,HARV,NKU,-6.5,6.5,138.5,72.5,66.0,,,DraftKings
-401925920,2026-12-20T21:30Z,Oregon Ducks,Portland State Vikings,ORE,PRST,-14.5,14.5,155.5,85.0,70.5,,,DraftKings
-401920163,2026-12-20T22:00Z,Cal State Fullerton Titans,Utah Tech Trailblazers,CSUF,UTU,-9.5,9.5,167.5,88.5,79.0,,,DraftKings
-401925884,2026-12-20T23:00Z,Montana State Bobcats,North Dakota Fighting Hawks,MTST,UND,-10.5,10.5,149.5,80.0,69.5,,,DraftKings
-401923266,2026-12-20T23:00Z,Florida Atlantic Owls,Colorado State Rams,FAU,CSU,5.5,-5.5,156.5,75.5,81.0,,,DraftKings
-401929397,2026-12-21T00:00Z,Kent State Golden Flashes,Omaha Mavericks,KENT,OMA,-9.5,9.5,144.5,77.0,67.5,,,DraftKings
+401925835,2026-12-20T21:00Z,North Texas Mean Green,Bethune-Cookman Wildcats,UNT,BCU,-10.5,10.5,142.5,76.5,66.0,,,DraftKings
+401920360,2026-12-20T21:00Z,Harvard Crimson,Northern Kentucky Norse,HARV,NKU,-7.5,7.5,139.5,73.5,66.0,,,DraftKings
+401925920,2026-12-20T21:30Z,Oregon Ducks,Portland State Vikings,ORE,PRST,-13.5,13.5,155.5,84.5,71.0,,,DraftKings
+401920163,2026-12-20T22:00Z,Cal State Fullerton Titans,Utah Tech Trailblazers,CSUF,UTU,-9.5,9.5,168.5,89.0,79.5,,,DraftKings
+401925884,2026-12-20T23:00Z,Montana State Bobcats,North Dakota Fighting Hawks,MTST,UND,-10.5,10.5,150.5,80.5,70.0,,,DraftKings
+401923266,2026-12-20T23:00Z,Florida Atlantic Owls,Colorado State Rams,FAU,CSU,4.5,-4.5,156.5,76.0,80.5,,,DraftKings
+401929397,2026-12-21T00:00Z,Kent State Golden Flashes,Omaha Mavericks,KENT,OMA,-10.5,10.5,144.5,77.5,67.0,,,DraftKings
 401917582,2026-12-21T00:00Z,Arizona State Sun Devils,San Diego Toreros,ASU,USD,-13.5,13.5,140.5,77.0,63.5,,,DraftKings
-401913533,2026-12-21T00:30Z,Missouri Tigers,Illinois Fighting Illini,MIZ,ILL,20.5,-20.5,170.5,75.0,95.5,,,DraftKings
-401911236,2026-12-21T01:30Z,Loyola Chicago Ramblers,Nevada Wolf Pack,LUC,NEV,8.5,-8.5,141.5,66.5,75.0,,,DraftKings
-401930158,2026-12-21T02:00Z,UTEP Miners,Howard Bison,UTEP,HOW,-7.5,7.5,140.5,74.0,66.5,,,DraftKings
-401929008,2026-12-21T03:00Z,Hawai'i Rainbow Warriors,UC Irvine Anteaters,HAW,UCI,1.5,-1.5,141.5,70.0,71.5,,,DraftKings
+401913533,2026-12-21T00:30Z,Missouri Tigers,Illinois Fighting Illini,MIZ,ILL,19.5,-19.5,170.5,75.5,95.0,,,DraftKings
+401911236,2026-12-21T01:30Z,Loyola Chicago Ramblers,Nevada Wolf Pack,LUC,NEV,6.5,-6.5,141.5,67.5,74.0,,,DraftKings
+401930158,2026-12-21T02:00Z,UTEP Miners,Howard Bison,UTEP,HOW,-6.5,6.5,140.5,73.5,67.0,,,DraftKings
+401929008,2026-12-21T03:00Z,Hawai'i Rainbow Warriors,UC Irvine Anteaters,HAW,UCI,-1.5,1.5,141.5,71.5,70.0,,,DraftKings
 401911060,2026-12-21T16:00Z,Massachusetts Minutemen,UMass Boston Beacons,MASS,MBOS,,,,,,,,
 401926185,2026-12-21T17:00Z,UNC Greensboro Spartans,Carolina University Bruins,UNCG,CU,,,,,,,,
 401925715,2026-12-21T17:00Z,Winthrop Eagles,Toccoa Falls Eagles,WIN,TOCC,,,,,,,,

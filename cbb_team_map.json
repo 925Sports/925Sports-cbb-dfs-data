@@ -1,27 +1,41 @@
 {
- "updated": "2026-12-20T13:16:22.348267+00:00",
+ "updated": "2026-12-20T17:56:51.817497+00:00",
  "note": "dk_to_espn maps DraftKings team codes to the ESPN codes used in odds, game logs and DVP.",
  "dk_to_espn": {
+  "ARIZ": "ARIZ",
   "ASU": "ASU",
+  "BAMA": "ALA",
+  "BSU": "BSU",
+  "DUKE": "DUKE",
   "FDU": "FDU",
   "FSU": "FSU",
+  "GW": "GW",
   "IL": "ILL",
+  "IOWA": "IOWA",
   "MIZZ": "MIZ",
   "MST": "MRST",
   "NEB": "NEB",
+  "NIU": "NIU",
+  "ORST": "ORST",
   "SD": "USD",
+  "STC": "STC",
   "TENN": "TENN",
+  "TTU": "TTU",
   "UCONN": "CONN",
   "UH": "HOU",
+  "UNM": "UNM",
+  "UTST": "USU",
   "UVA": "UVA"
  },
  "espn_to_dk": {
+  "ALA": "BAMA",
   "CONN": "UCONN",
   "HOU": "UH",
   "ILL": "IL",
   "MIZ": "MIZZ",
   "MRST": "MST",
-  "USD": "SD"
+  "USD": "SD",
+  "USU": "UTST"
  },
  "by_date": {
   "2026-12-20|ASU": "ASU",
@@ -35,6 +49,18 @@
   "2026-12-20|TENN": "TENN",
   "2026-12-20|UCONN": "CONN",
   "2026-12-20|UH": "HOU",
-  "2026-12-20|UVA": "UVA"
+  "2026-12-20|UVA": "UVA",
+  "2026-12-21|ARIZ": "ARIZ",
+  "2026-12-21|BAMA": "ALA",
+  "2026-12-21|BSU": "BSU",
+  "2026-12-21|DUKE": "DUKE",
+  "2026-12-21|GW": "GW",
+  "2026-12-21|IOWA": "IOWA",
+  "2026-12-21|NIU": "NIU",
+  "2026-12-21|ORST": "ORST",
+  "2026-12-21|STC": "STC",
+  "2026-12-21|TTU": "TTU",
+  "2026-12-21|UNM": "UNM",
+  "2026-12-21|UTST": "USU"
  }
 }

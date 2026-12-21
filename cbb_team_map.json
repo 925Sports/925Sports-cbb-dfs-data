@@ -1,36 +1,36 @@
 {
- "updated": "2026-12-21T17:13:18.369699+00:00",
+ "updated": "2026-12-21T23:49:32.333569+00:00",
  "note": "dk_to_espn maps DraftKings team codes to the ESPN codes used in odds, game logs and DVP.",
  "dk_to_espn": {
-  "ARIZ": "ARIZ",
-  "BAMA": "ALA",
-  "BSU": "BSU",
+  "CRE": "CREI",
   "DUKE": "DUKE",
-  "GW": "GW",
-  "IOWA": "IOWA",
-  "NIU": "NIU",
-  "ORST": "ORST",
-  "STC": "STC",
+  "FDU": "FDU",
+  "IU": "IU",
+  "OU": "OU",
+  "PROV": "PROV",
+  "SMU": "SMU",
   "TTU": "TTU",
-  "UNM": "UNM",
-  "UTST": "USU"
+  "USC": "USC",
+  "VU": "VILL",
+  "WMU": "WMU",
+  "XAV": "XAV"
  },
  "espn_to_dk": {
-  "ALA": "BAMA",
-  "USU": "UTST"
+  "CREI": "CRE",
+  "VILL": "VU"
  },
  "by_date": {
-  "2026-12-21|ARIZ": "ARIZ",
-  "2026-12-21|BAMA": "ALA",
-  "2026-12-21|BSU": "BSU",
   "2026-12-21|DUKE": "DUKE",
-  "2026-12-21|GW": "GW",
-  "2026-12-21|IOWA": "IOWA",
-  "2026-12-21|NIU": "NIU",
-  "2026-12-21|ORST": "ORST",
-  "2026-12-21|STC": "STC",
   "2026-12-21|TTU": "TTU",
-  "2026-12-21|UNM": "UNM",
-  "2026-12-21|UTST": "USU"
+  "2026-12-22|CRE": "CREI",
+  "2026-12-22|FDU": "FDU",
+  "2026-12-22|IU": "IU",
+  "2026-12-22|OU": "OU",
+  "2026-12-22|PROV": "PROV",
+  "2026-12-22|SMU": "SMU",
+  "2026-12-22|USC": "USC",
+  "2026-12-22|VU": "VILL",
+  "2026-12-22|WMU": "WMU",
+  "2026-12-22|XAV": "XAV"
  }
 }

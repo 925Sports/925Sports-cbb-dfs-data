@@ -1,15 +1,13 @@
 {
- "updated": "2026-12-21T23:49:32.333569+00:00",
+ "updated": "2026-12-22T06:40:38.532307+00:00",
  "note": "dk_to_espn maps DraftKings team codes to the ESPN codes used in odds, game logs and DVP.",
  "dk_to_espn": {
   "CRE": "CREI",
-  "DUKE": "DUKE",
   "FDU": "FDU",
   "IU": "IU",
   "OU": "OU",
   "PROV": "PROV",
   "SMU": "SMU",
-  "TTU": "TTU",
   "USC": "USC",
   "VU": "VILL",
   "WMU": "WMU",
@@ -20,8 +18,6 @@
   "VILL": "VU"
  },
  "by_date": {
-  "2026-12-21|DUKE": "DUKE",
-  "2026-12-21|TTU": "TTU",
   "2026-12-22|CRE": "CREI",
   "2026-12-22|FDU": "FDU",
   "2026-12-22|IU": "IU",

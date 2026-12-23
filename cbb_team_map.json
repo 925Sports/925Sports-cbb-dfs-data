@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-23T07:12:40.559832+00:00",
+ "updated": "2026-12-23T15:12:34.216441+00:00",
  "note": "dk_to_espn maps DraftKings team codes to the ESPN codes used in odds, game logs and DVP.",
  "dk_to_espn": {
   "BSU": "BOIS",

@@ -1,32 +1,42 @@
 {
- "updated": "2026-12-22T20:34:39.891767+00:00",
+ "updated": "2026-12-23T00:46:06.490998+00:00",
  "note": "dk_to_espn maps DraftKings team codes to the ESPN codes used in odds, game logs and DVP.",
  "dk_to_espn": {
+  "BSU": "BOIS",
+  "BUTLE": "BTLR",
   "CRE": "CREI",
-  "FDU": "FDU",
-  "IU": "IU",
-  "OU": "OU",
-  "PROV": "PROV",
-  "SMU": "SMU",
-  "USC": "USC",
-  "VU": "VILL",
-  "WMU": "WMU",
+  "GU": "GTWN",
+  "MARQ": "MARQ",
+  "ORST": "ORST",
+  "SHU": "HALL",
+  "STC": "SCU",
+  "STJN": "SJU",
+  "UCONN": "CONN",
+  "UNM": "UNM",
   "XAV": "XAV"
  },
  "espn_to_dk": {
+  "BOIS": "BSU",
+  "BTLR": "BUTLE",
+  "CONN": "UCONN",
   "CREI": "CRE",
-  "VILL": "VU"
+  "GTWN": "GU",
+  "HALL": "SHU",
+  "SCU": "STC",
+  "SJU": "STJN"
  },
  "by_date": {
   "2026-12-22|CRE": "CREI",
-  "2026-12-22|FDU": "FDU",
-  "2026-12-22|IU": "IU",
-  "2026-12-22|OU": "OU",
-  "2026-12-22|PROV": "PROV",
-  "2026-12-22|SMU": "SMU",
-  "2026-12-22|USC": "USC",
-  "2026-12-22|VU": "VILL",
-  "2026-12-22|WMU": "WMU",
-  "2026-12-22|XAV": "XAV"
+  "2026-12-22|XAV": "XAV",
+  "2026-12-23|BSU": "BOIS",
+  "2026-12-23|BUTLE": "BTLR",
+  "2026-12-23|GU": "GTWN",
+  "2026-12-23|MARQ": "MARQ",
+  "2026-12-23|ORST": "ORST",
+  "2026-12-23|SHU": "HALL",
+  "2026-12-23|STC": "SCU",
+  "2026-12-23|STJN": "SJU",
+  "2026-12-23|UCONN": "CONN",
+  "2026-12-23|UNM": "UNM"
  }
 }

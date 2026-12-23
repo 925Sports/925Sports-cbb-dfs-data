@@ -1,10 +1,9 @@
 {
- "updated": "2026-12-23T00:46:06.490998+00:00",
+ "updated": "2026-12-23T07:12:40.559832+00:00",
  "note": "dk_to_espn maps DraftKings team codes to the ESPN codes used in odds, game logs and DVP.",
  "dk_to_espn": {
   "BSU": "BOIS",
   "BUTLE": "BTLR",
-  "CRE": "CREI",
   "GU": "GTWN",
   "MARQ": "MARQ",
   "ORST": "ORST",
@@ -12,22 +11,18 @@
   "STC": "SCU",
   "STJN": "SJU",
   "UCONN": "CONN",
-  "UNM": "UNM",
-  "XAV": "XAV"
+  "UNM": "UNM"
  },
  "espn_to_dk": {
   "BOIS": "BSU",
   "BTLR": "BUTLE",
   "CONN": "UCONN",
-  "CREI": "CRE",
   "GTWN": "GU",
   "HALL": "SHU",
   "SCU": "STC",
   "SJU": "STJN"
  },
  "by_date": {
-  "2026-12-22|CRE": "CREI",
-  "2026-12-22|XAV": "XAV",
   "2026-12-23|BSU": "BOIS",
   "2026-12-23|BUTLE": "BTLR",
   "2026-12-23|GU": "GTWN",

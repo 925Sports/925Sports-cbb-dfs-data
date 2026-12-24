@@ -1,11 +1,11 @@
 event_id,commence_time,home_team,away_team,home_abbr,away_abbr,spread_home,spread_away,total,implied_home,implied_away,ml_home,ml_away,provider
+401920577,2026-12-24T01:00Z,Seton Hall Pirates,St. John's Red Storm,HALL,SJU,,,,,,,,
+401920863,2026-12-24T00:00Z,Marshall Thundering Herd,WVU Tech Golden Bears,MRSH,WVUT,,,,,,,,
+401911194,2026-12-24T00:00Z,Dayton Flyers,SE Louisiana Lions,DAY,SELA,,,,,,,,
+401921738,2026-12-24T01:00Z,Arizona State Sun Devils,Idaho Vandals,ASU,IDHO,,,,,,,,
 401920578,2026-12-23T20:00Z,UConn Huskies,Georgetown Hoyas,CONN,GTWN,,,,,,,,
+401920874,2026-12-23T18:00Z,Wagner Seahawks,NJIT Highlanders,WAG,NJIT,,,,,,,,
 401928827,2026-12-23T19:00Z,Robert Morris Colonials,Ohio Bobcats,RMU,OHIO,,,,,,,,
 401929173,2026-12-23T20:30Z,Boise State Broncos,New Mexico Lobos,BOIS,UNM,,,,,,,,
-401920874,2026-12-23T18:00Z,Wagner Seahawks,NJIT Highlanders,WAG,NJIT,,,,,,,,
-401920576,2026-12-23T23:00Z,Butler Bulldogs,Marquette Golden Eagles,BTLR,MARQ,8.5,-8.5,146.5,69.0,77.5,,,DraftKings
-401917589,2026-12-23T23:00Z,Oregon State Beavers,Santa Clara Broncos,ORST,SCU,-2.5,2.5,167.5,85.0,82.5,,,DraftKings
-401920863,2026-12-24T00:00Z,Marshall Thundering Herd,WVU Tech Golden Bears,MRSH,WVUT,,,,,,,,
-401911194,2026-12-24T00:00Z,Dayton Flyers,SE Louisiana Lions,DAY,SELA,-16.5,16.5,142.5,79.5,63.0,,,DraftKings
-401920577,2026-12-24T01:00Z,Seton Hall Pirates,St. John's Red Storm,HALL,SJU,7.5,-7.5,140.5,66.5,74.0,,,DraftKings
-401921738,2026-12-24T01:00Z,Arizona State Sun Devils,Idaho Vandals,ASU,IDHO,-21.5,21.5,145.5,83.5,62.0,,,DraftKings
+401920576,2026-12-23T23:00Z,Butler Bulldogs,Marquette Golden Eagles,BTLR,MARQ,,,,,,,,
+401917589,2026-12-23T23:00Z,Oregon State Beavers,Santa Clara Broncos,ORST,SCU,,,,,,,,

@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-23T20:54:33.510907+00:00",
+ "updated": "2026-12-24T01:25:23.839290+00:00",
  "note": "dk_to_espn maps DraftKings team codes to the ESPN codes used in odds, game logs and DVP.",
  "dk_to_espn": {
   "ARIZ": "ARIZ",
@@ -9,19 +9,12 @@
   "LSU": "LSU",
   "MISS": "MISS",
   "MSVL": "MSVL",
-  "SHU": "HALL",
-  "STJN": "SJU",
   "TTU": "TTU",
   "UK": "UK",
   "WSU": "WSU"
  },
- "espn_to_dk": {
-  "HALL": "SHU",
-  "SJU": "STJN"
- },
+ "espn_to_dk": {},
  "by_date": {
-  "2026-12-23|SHU": "HALL",
-  "2026-12-23|STJN": "SJU",
   "2026-12-28|ARIZ": "ARIZ",
   "2026-12-28|GWB": "GWB",
   "2026-12-28|INCWO": "INCWO",

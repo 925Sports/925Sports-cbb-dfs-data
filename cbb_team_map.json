@@ -1,27 +1,31 @@
 {
- "updated": "2026-12-25T01:17:53.086103+00:00",
+ "updated": "2026-12-25T08:06:33.835932+00:00",
  "note": "dk_to_espn maps DraftKings team codes to the ESPN codes used in odds, game logs and DVP.",
  "dk_to_espn": {
   "ARIZ": "ARIZ",
-  "GWB": "GWB",
-  "INCWO": "INCWO",
+  "GWB": "GWEB",
+  "INCWO": "UIW",
   "JKST": "JKST",
   "LSU": "LSU",
   "MISS": "MISS",
-  "MSVL": "MSVL",
+  "MSVL": "MVSU",
   "TTU": "TTU",
   "UK": "UK",
   "WSU": "WSU"
  },
- "espn_to_dk": {},
+ "espn_to_dk": {
+  "GWEB": "GWB",
+  "MVSU": "MSVL",
+  "UIW": "INCWO"
+ },
  "by_date": {
   "2026-12-28|ARIZ": "ARIZ",
-  "2026-12-28|GWB": "GWB",
-  "2026-12-28|INCWO": "INCWO",
+  "2026-12-28|GWB": "GWEB",
+  "2026-12-28|INCWO": "UIW",
   "2026-12-28|JKST": "JKST",
   "2026-12-28|LSU": "LSU",
   "2026-12-28|MISS": "MISS",
-  "2026-12-28|MSVL": "MSVL",
+  "2026-12-28|MSVL": "MVSU",
   "2026-12-28|TTU": "TTU",
   "2026-12-28|UK": "UK",
   "2026-12-28|WSU": "WSU"

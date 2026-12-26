@@ -27,15 +27,15 @@ event_id,commence_time,home_team,away_team,home_abbr,away_abbr,spread_home,sprea
 401921138,2026-12-29T00:30Z,Texas Tech Red Raiders,Mississippi Valley State Delta Devils,TTU,MVSU,,,,,,,,
 401928803,2026-12-29T00:30Z,Western Kentucky Hilltoppers,Bethel (TN) Wildcats,WKU,BTTN,,,,,,,,
 401917946,2026-12-29T00:30Z,Central Arkansas Bears,Stetson Hatters,CARK,STET,,,,,,,,
-401906799,2026-12-29T00:30Z,Mississippi State Bulldogs,Campbell Fighting Camels,MSST,CAM,,,,,,,,
-401921814,2026-12-29T01:00Z,LSU Tigers,Washington State Cougars,LSU,WSU,,,,,,,,
+401906799,2026-12-29T00:30Z,Mississippi State Bulldogs,Campbell Fighting Camels,MSST,CAM,-16.5,16.5,154.5,85.5,69.0,,,DraftKings
+401921814,2026-12-29T01:00Z,LSU Tigers,Washington State Cougars,LSU,WSU,-19.5,19.5,152.5,86.0,66.5,,,DraftKings
 401930569,2026-12-29T01:00Z,South Alabama Jaguars,Mobile Rams,USA,MOBL,,,,,,,,
 401927870,2026-12-29T01:00Z,Northern Arizona Lumberjacks,Benedictine Mesa Redhawks,NAU,BENU,,,,,,,,
 401923398,2026-12-29T01:00Z,Southern Indiana Screaming Eagles,Brescia Bearcats,USI,BRES,,,,,,,,
 401922258,2026-12-29T01:00Z,Tarleton State Texans,West Florida Argonauts,TAR,UWF,,,,,,,,
 401917959,2026-12-29T01:00Z,Austin Peay Governors,UT Southern Firehawks,APSU,UTSO,,,,,,,,
-401906814,2026-12-29T01:00Z,Oklahoma Sooners,UL Monroe Warhawks,OU,ULM,,,,,,,,
+401906814,2026-12-29T01:00Z,Oklahoma Sooners,UL Monroe Warhawks,OU,ULM,-24.5,24.5,144.5,84.5,60.0,,,DraftKings
 401909749,2026-12-29T02:00Z,Arizona Wildcats,Incarnate Word Cardinals,ARIZ,UIW,,,,,,,,
 401922027,2026-12-29T02:00Z,Idaho State Bengals,Northwest Indian RedHawks,IDST,NWIC,,,,,,,,
 401911530,2026-12-29T02:00Z,UC Davis Aggies,Pacific Union Pioneers,UCD,PUC,,,,,,,,
-401924726,2026-12-29T03:00Z,Washington Huskies,Cornell Big Red,WASH,COR,,,,,,,,
+401924726,2026-12-29T03:00Z,Washington Huskies,Cornell Big Red,WASH,COR,-12.5,12.5,160.5,86.5,74.0,,,DraftKings

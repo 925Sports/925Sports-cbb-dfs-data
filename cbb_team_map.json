@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-26T01:07:57.094910+00:00",
+ "updated": "2026-12-26T07:16:07.059175+00:00",
  "note": "dk_to_espn maps DraftKings team codes to the ESPN codes used in odds, game logs and DVP.",
  "dk_to_espn": {
   "ARIZ": "ARIZ",

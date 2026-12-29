@@ -1,81 +1,81 @@
 event_id,commence_time,home_team,away_team,home_abbr,away_abbr,spread_home,spread_away,total,implied_home,implied_away,ml_home,ml_away,provider
-401918095,2026-12-29T17:00Z,Clemson Tigers,Virginia Cavaliers,CLEM,UVA,10.5,-10.5,139.5,64.5,75.0,,,DraftKings
-401925102,2026-12-29T19:00Z,Houston Cougars,Texas A&M-Corpus Christi Islanders,HOU,AMCC,-34.5,34.5,138.5,86.5,52.0,,,DraftKings
+401918095,2026-12-29T17:00Z,Clemson Tigers,Virginia Cavaliers,CLEM,UVA,,,,,,,,
+401925102,2026-12-29T19:00Z,Houston Cougars,Texas A&M-Corpus Christi Islanders,HOU,AMCC,-33.5,33.5,139.5,86.5,53.0,,,Draft Kings
 401923451,2026-12-29T19:00Z,UMass Lowell River Hawks,Emerson Lions,UML,EMRS,,,,,,,,
 401922295,2026-12-29T19:00Z,UNC Asheville Bulldogs,Spartanburg Methodist Pioneers,UNCA,SPTB,,,,,,,,
 401920911,2026-12-29T19:00Z,Delaware Blue Hens,Georgian Court Lions,DEL,GCTU,,,,,,,,
 401920875,2026-12-29T19:00Z,NJIT Highlanders,Saint Elizabeth Eagles,NJIT,STE,,,,,,,,
-401920361,2026-12-29T19:00Z,Bryant Bulldogs,Harvard Crimson,BRY,HARV,1.5,-1.5,131.5,65.0,66.5,,,DraftKings
-401919855,2026-12-29T19:00Z,Dartmouth Big Green,Stonehill Skyhawks,DART,STO,-6.5,6.5,140.5,73.5,67.0,,,DraftKings
-401919046,2026-12-29T19:00Z,Oklahoma State Cowboys,Houston Christian Huskies,OKST,HCU,-23.5,23.5,156.5,90.0,66.5,,,DraftKings
+401920361,2026-12-29T19:00Z,Bryant Bulldogs,Harvard Crimson,BRY,HARV,1.5,-1.5,131.5,65.0,66.5,,,Draft Kings
+401919855,2026-12-29T19:00Z,Dartmouth Big Green,Stonehill Skyhawks,DART,STO,-6.5,6.5,138.5,72.5,66.0,,,Draft Kings
+401919046,2026-12-29T19:00Z,Oklahoma State Cowboys,Houston Christian Huskies,OKST,HCU,-23.5,23.5,155.5,89.5,66.0,,,Draft Kings
 401928847,2026-12-29T20:00Z,Ohio Bobcats,Bryant & Stratton (OH) Bobcats,OHIO,B&SO,,,,,,,,
 401911068,2026-12-29T20:30Z,Central Michigan Chippewas,Michigan Dearborn Wolves,CMU,UMDB,,,,,,,,
 401929416,2026-12-29T22:00Z,Texas Southern Tigers,Texas A&M-San Antonio Jaguars,TXSO,TASA,,,,,,,,
-401921752,2026-12-29T22:00Z,Cincinnati Bearcats,Bethune-Cookman Wildcats,CIN,BCU,-22.5,22.5,147.5,85.0,62.5,,,DraftKings
-401906778,2026-12-29T23:00Z,Florida Gators,Long Island University Sharks,FLA,LIU,-40.5,40.5,147.5,94.0,53.5,,,DraftKings
-401926137,2026-12-29T23:00Z,Rutgers Scarlet Knights,Delaware State Hornets,RUTG,DSU,-28.5,28.5,149.5,89.0,60.5,,,DraftKings
-401921824,2026-12-29T23:00Z,South Carolina Gamecocks,South Carolina State Bulldogs,SC,SCST,-25.5,25.5,141.5,83.5,58.0,,,DraftKings
-401921092,2026-12-29T23:00Z,UMBC Retrievers,Coppin State Eagles,UMBC,COPP,-5.5,5.5,135.5,70.5,65.0,,,DraftKings
-401918093,2026-12-29T23:00Z,Florida State Seminoles,Syracuse Orange,FSU,SYR,2.5,-2.5,153.5,75.5,78.0,,,DraftKings
-401911318,2026-12-29T23:00Z,Brown Bears,Maine Black Bears,BRWN,ME,-9.5,9.5,134.5,72.0,62.5,,,DraftKings
+401921752,2026-12-29T22:00Z,Cincinnati Bearcats,Bethune-Cookman Wildcats,CIN,BCU,-22.5,22.5,147.5,85.0,62.5,,,Draft Kings
+401906778,2026-12-29T23:00Z,Florida Gators,Long Island University Sharks,FLA,LIU,-40.5,40.5,147.5,94.0,53.5,,,Draft Kings
+401926137,2026-12-29T23:00Z,Rutgers Scarlet Knights,Delaware State Hornets,RUTG,DSU,-28.5,28.5,149.5,89.0,60.5,,,Draft Kings
+401921824,2026-12-29T23:00Z,South Carolina Gamecocks,South Carolina State Bulldogs,SC,SCST,-25.5,25.5,141.5,83.5,58.0,,,Draft Kings
+401921092,2026-12-29T23:00Z,UMBC Retrievers,Coppin State Eagles,UMBC,COPP,-5.5,5.5,134.5,70.0,64.5,,,Draft Kings
+401918093,2026-12-29T23:00Z,Florida State Seminoles,Syracuse Orange,FSU,SYR,2.5,-2.5,152.5,75.0,77.5,,,Draft Kings
+401911318,2026-12-29T23:00Z,Brown Bears,Maine Black Bears,BRWN,ME,-9.5,9.5,134.5,72.0,62.5,,,Draft Kings
 401911285,2026-12-29T23:00Z,Binghamton Bearcats,Marywood Pacers,BING,MWD,,,,,,,,
 401911065,2026-12-29T23:00Z,Bowling Green Falcons,Aquinas Saints,BGSU,AQUI,,,,,,,,
 401925070,2026-12-29T23:30Z,Nicholls Colonels,College of Biblical Studies Ambassadors,NICH,CBS,,,,,,,,
-401923321,2026-12-29T23:30Z,UAlbany Great Danes,Columbia Lions,UALB,COLU,7.5,-7.5,148.5,70.5,78.0,,,DraftKings
-401916302,2026-12-29T23:30Z,Maryland Terrapins,Radford Highlanders,MD,RAD,-21.5,21.5,144.5,83.0,61.5,,,DraftKings
-401913534,2026-12-30T00:00Z,Illinois Fighting Illini,Seattle U Redhawks,ILL,SEA,-28.5,28.5,168.5,98.5,70.0,,,DraftKings
-401906859,2026-12-30T00:00Z,Tennessee Volunteers,Norfolk State Spartans,TENN,NORF,-30.5,30.5,140.5,85.5,55.0,,,DraftKings
+401923321,2026-12-29T23:30Z,UAlbany Great Danes,Columbia Lions,UALB,COLU,7.5,-7.5,148.5,70.5,78.0,,,Draft Kings
+401916302,2026-12-29T23:30Z,Maryland Terrapins,Radford Highlanders,MD,RAD,-21.5,21.5,144.5,83.0,61.5,,,Draft Kings
+401913534,2026-12-30T00:00Z,Illinois Fighting Illini,Seattle U Redhawks,ILL,SEA,-28.5,28.5,168.5,98.5,70.0,,,Draft Kings
+401906859,2026-12-30T00:00Z,Tennessee Volunteers,Norfolk State Spartans,TENN,NORF,-30.5,30.5,140.5,85.5,55.0,,,Draft Kings
 401928844,2026-12-30T00:00Z,Miami (OH) RedHawks,Union Commonwealth (KY) Bulldogs,M-OH,UNKY,,,,,,,,
-401928839,2026-12-30T00:00Z,Villanova Wildcats,Fairleigh Dickinson Knights,VILL,FDU,-27.5,27.5,145.5,86.5,59.0,,,DraftKings
+401928839,2026-12-30T00:00Z,Villanova Wildcats,Fairleigh Dickinson Knights,VILL,FDU,-27.5,27.5,145.5,86.5,59.0,,,Draft Kings
 401926831,2026-12-30T00:00Z,Hofstra Pride,Molloy Lions,HOF,MLLY,,,,,,,,
 401925753,2026-12-30T00:00Z,Central Connecticut Blue Devils,Elms Blazers,CCSU,ELMS,,,,,,,,
 401924916,2026-12-30T00:00Z,UNLV Rebels,Westminster (UT) Griffins,UNLV,WUUT,,,,,,,,
-401924864,2026-12-30T00:00Z,Rider Broncs,Quinnipiac Bobcats,RID,QUIN,6.5,-6.5,140.5,67.0,73.5,,,DraftKings
-401924767,2026-12-30T00:00Z,Fairfield Stags,Siena Saints,FAIR,SIE,3.5,-3.5,167.5,82.0,85.5,,,DraftKings
-401922524,2026-12-30T00:00Z,Belmont Bruins,Northern Iowa Panthers,BEL,UNI,-6.5,6.5,144.5,75.5,69.0,,,DraftKings
-401922521,2026-12-30T00:00Z,Indiana State Sycamores,Drake Bulldogs,INST,DRKE,3.5,-3.5,140.5,68.5,72.0,,,DraftKings
-401921196,2026-12-30T00:00Z,Merrimack Warriors,Iona Gaels,MRMK,IONA,-4.5,4.5,127.5,66.0,61.5,,,DraftKings
-401920929,2026-12-30T00:00Z,Mount St. Mary's Mountaineers,Marist Red Foxes,MSM,MRST,2.5,-2.5,125.5,61.5,64.0,,,DraftKings
+401924864,2026-12-30T00:00Z,Rider Broncs,Quinnipiac Bobcats,RID,QUIN,6.5,-6.5,140.5,67.0,73.5,,,Draft Kings
+401924767,2026-12-30T00:00Z,Fairfield Stags,Siena Saints,FAIR,SIE,3.5,-3.5,167.5,82.0,85.5,,,Draft Kings
+401922524,2026-12-30T00:00Z,Belmont Bruins,Northern Iowa Panthers,BEL,UNI,-6.5,6.5,144.5,75.5,69.0,,,Draft Kings
+401922521,2026-12-30T00:00Z,Indiana State Sycamores,Drake Bulldogs,INST,DRKE,3.5,-3.5,140.5,68.5,72.0,,,Draft Kings
+401921196,2026-12-30T00:00Z,Merrimack Warriors,Iona Gaels,MRMK,IONA,-4.5,4.5,127.5,66.0,61.5,,,Draft Kings
+401920929,2026-12-30T00:00Z,Mount St. Mary's Mountaineers,Marist Red Foxes,MSM,MRST,2.5,-2.5,126.5,62.0,64.5,,,Draft Kings
 401920700,2026-12-30T00:00Z,Vermont Catamounts,Western New England Golden Bears,UVM,WNE,,,,,,,,
 401919792,2026-12-30T00:00Z,Le Moyne Dolphins,SUNY ESF Mighty Oaks,LEM,ESF,,,,,,,,
 401911066,2026-12-30T00:00Z,Ball State Cardinals,East West Phantoms,BALL,EAWE,,,,,,,,
-401909758,2026-12-30T00:00Z,Baylor Bears,Mississippi Valley State Delta Devils,BAY,MVSU,-36.5,36.5,145.5,91.0,54.5,,,DraftKings
-401906790,2026-12-30T00:00Z,Georgia Bulldogs,North Florida Ospreys,UGA,UNF,-25.5,25.5,166.5,96.0,70.5,,,DraftKings
-401925082,2026-12-30T00:30Z,Stephen F. Austin Lumberjacks,Northwestern State Demons,SFA,NWST,-7.5,7.5,138.5,73.0,65.5,,,DraftKings
+401909758,2026-12-30T00:00Z,Baylor Bears,Mississippi Valley State Delta Devils,BAY,MVSU,-36.5,36.5,145.5,91.0,54.5,,,Draft Kings
+401906790,2026-12-30T00:00Z,Georgia Bulldogs,North Florida Ospreys,UGA,UNF,-25.5,25.5,168.5,97.0,71.5,,,Draft Kings
+401925082,2026-12-30T00:30Z,Stephen F. Austin Lumberjacks,Northwestern State Demons,SFA,NWST,-8.5,8.5,138.5,73.5,65.0,,,Draft Kings
 401911479,2026-12-30T00:30Z,San José State Spartans,Lincoln (CA) Oaklanders,SJSU,LNCA,,,,,,,,
-401906875,2026-12-30T01:00Z,Texas Longhorns,East Texas A&M Lions,TEX,ETAM,-36.5,36.5,155.5,96.0,59.5,,,DraftKings
-401921190,2026-12-30T01:00Z,Michigan State Spartans,Pennsylvania Quakers,MSU,PENN,-24.5,24.5,152.5,88.5,64.0,,,DraftKings
-401921830,2026-12-30T01:00Z,Vanderbilt Commodores,Alcorn State Braves,VAN,ALCN,-48.5,48.5,166.5,107.5,59.0,,,DraftKings
-401909795,2026-12-30T01:00Z,Kansas Jayhawks,LSU New Orleans Privateers,KU,NOLA,-37.5,37.5,155.5,96.5,59.0,,,DraftKings
-401918094,2026-12-30T01:00Z,Miami Hurricanes,NC State Wolfpack,MIA,NCSU,-8.5,8.5,151.5,80.0,71.5,,,DraftKings
-401920815,2026-12-30T01:00Z,Texas A&M Aggies,Prairie View A&M Panthers,TA&M,PV,-36.5,36.5,163.5,100.0,63.5,,,DraftKings
-401925111,2026-12-30T01:00Z,Arkansas Razorbacks,UT Rio Grande Valley Vaqueros,ARK,RGV,-22.5,22.5,145.5,84.0,61.5,,,DraftKings
-401922523,2026-12-30T01:00Z,Murray State Racers,UIC Flames,MUR,UIC,-11.5,11.5,149.5,80.5,69.0,,,DraftKings
-401922522,2026-12-30T01:00Z,Evansville Purple Aces,Illinois State Redbirds,EVAN,ILST,6.5,-6.5,147.5,70.5,77.0,,,DraftKings
-401919743,2026-12-30T01:00Z,Northwestern Wildcats,Chicago State Cougars,NU,CHST,-15.5,15.5,135.5,75.5,60.0,,,DraftKings
-401919055,2026-12-30T01:00Z,TCU Horned Frogs,Oral Roberts Golden Eagles,TCU,ORU,-23.5,23.5,152.5,88.0,64.5,,,DraftKings
+401906875,2026-12-30T01:00Z,Texas Longhorns,East Texas A&M Lions,TEX,ETAM,-36.5,36.5,155.5,96.0,59.5,,,Draft Kings
+401921190,2026-12-30T01:00Z,Michigan State Spartans,Pennsylvania Quakers,MSU,PENN,-24.5,24.5,152.5,88.5,64.0,,,Draft Kings
+401921830,2026-12-30T01:00Z,Vanderbilt Commodores,Alcorn State Braves,VAN,ALCN,-48.5,48.5,166.5,107.5,59.0,,,Draft Kings
+401909795,2026-12-30T01:00Z,Kansas Jayhawks,LSU New Orleans Privateers,KU,NOLA,-37.5,37.5,155.5,96.5,59.0,,,Draft Kings
+401918094,2026-12-30T01:00Z,Miami Hurricanes,NC State Wolfpack,MIA,NCSU,-8.5,8.5,151.5,80.0,71.5,,,Draft Kings
+401920815,2026-12-30T01:00Z,Texas A&M Aggies,Prairie View A&M Panthers,TA&M,PV,-36.5,36.5,163.5,100.0,63.5,,,Draft Kings
+401925111,2026-12-30T01:00Z,Arkansas Razorbacks,UT Rio Grande Valley Vaqueros,ARK,RGV,-22.5,22.5,145.5,84.0,61.5,,,Draft Kings
+401922523,2026-12-30T01:00Z,Murray State Racers,UIC Flames,MUR,UIC,-11.5,11.5,149.5,80.5,69.0,,,Draft Kings
+401922522,2026-12-30T01:00Z,Evansville Purple Aces,Illinois State Redbirds,EVAN,ILST,6.5,-6.5,147.5,70.5,77.0,,,Draft Kings
+401919743,2026-12-30T01:00Z,Northwestern Wildcats,Chicago State Cougars,NU,CHST,-15.5,15.5,134.5,75.0,59.5,,,Draft Kings
+401919055,2026-12-30T01:00Z,TCU Horned Frogs,Oral Roberts Golden Eagles,TCU,ORU,-23.5,23.5,152.5,88.0,64.5,,,Draft Kings
 401917593,2026-12-30T01:00Z,Santa Clara Broncos,Dominican (CA) Penguins,SCU,DMCA,,,,,,,,
-401916312,2026-12-30T01:00Z,Minnesota Golden Gophers,UTSA Roadrunners,MINN,UTSA,-21.5,21.5,147.5,84.5,63.0,,,DraftKings
+401916312,2026-12-30T01:00Z,Minnesota Golden Gophers,UTSA Roadrunners,MINN,UTSA,-21.5,21.5,147.5,84.5,63.0,,,Draft Kings
 401911355,2026-12-30T01:00Z,Grand Canyon Lopes,Justice Lions,GCU,JUS,,,,,,,,
-401909806,2026-12-30T01:00Z,Kansas State Wildcats,Omaha Mavericks,KSU,OMA,-18.5,18.5,147.5,83.0,64.5,,,DraftKings
-401909782,2026-12-30T01:00Z,Iowa State Cyclones,New Hampshire Wildcats,ISU,UNH,-35.5,35.5,135.5,85.5,50.0,,,DraftKings
-401909770,2026-12-30T01:00Z,Colorado Buffaloes,Denver Pioneers,COLO,DEN,-13.5,13.5,145.5,79.5,66.0,,,DraftKings
-401920805,2026-12-30T01:30Z,Auburn Tigers,Morgan State Bears,AUB,MORG,-38.5,38.5,155.5,97.0,58.5,,,DraftKings
-401920731,2026-12-30T01:30Z,Iowa Hawkeyes,South Dakota Coyotes,IOWA,SDAK,-21.5,21.5,135.5,78.5,57.0,,,DraftKings
-401917592,2026-12-30T02:00Z,Utah State Aggies,Pacific Tigers,USU,PAC,-21.5,21.5,153.5,87.5,66.0,,,DraftKings
+401909806,2026-12-30T01:00Z,Kansas State Wildcats,Omaha Mavericks,KSU,OMA,-18.5,18.5,147.5,83.0,64.5,,,Draft Kings
+401909782,2026-12-30T01:00Z,Iowa State Cyclones,New Hampshire Wildcats,ISU,UNH,-35.5,35.5,135.5,85.5,50.0,,,Draft Kings
+401909770,2026-12-30T01:00Z,Colorado Buffaloes,Denver Pioneers,COLO,DEN,-13.5,13.5,145.5,79.5,66.0,,,Draft Kings
+401920805,2026-12-30T01:30Z,Auburn Tigers,Morgan State Bears,AUB,MORG,-39.5,39.5,155.5,97.5,58.0,,,Draft Kings
+401920731,2026-12-30T01:30Z,Iowa Hawkeyes,South Dakota Coyotes,IOWA,SDAK,-21.5,21.5,134.5,78.0,56.5,,,Draft Kings
+401917592,2026-12-30T02:00Z,Utah State Aggies,Pacific Tigers,USU,PAC,-21.5,21.5,153.5,87.5,66.0,,,Draft Kings
 401944365,2026-12-30T02:00Z,New Mexico Lobos,Northern New Mexico Eagles,UNM,NNMC,,,,,,,,
 401929618,2026-12-30T02:00Z,UTEP Miners,New Mexico Highlands Cowboys,UTEP,NMHU,,,,,,,,
-401929183,2026-12-30T02:00Z,UC Irvine Anteaters,Fresno State Bulldogs,UCI,FRES,-11.5,11.5,147.5,79.5,68.0,,,DraftKings
-401925019,2026-12-30T02:00Z,Boise State Broncos,Lamar Cardinals,BOIS,LAM,-19.5,19.5,169.5,94.5,75.0,,,DraftKings
-401922525,2026-12-30T02:00Z,Bradley Braves,Valparaiso Beacons,BRAD,VAL,6.5,-6.5,138.5,66.0,72.5,,,DraftKings
-401920958,2026-12-30T02:00Z,Arizona State Sun Devils,Southern Illinois Salukis,ASU,SIU,-18.5,18.5,147.5,83.0,64.5,,,DraftKings
-401926140,2026-12-30T03:00Z,UCLA Bruins,San Diego State Aztecs,UCLA,SDSU,-9.5,9.5,147.5,78.5,69.0,,,DraftKings
-401921070,2026-12-30T03:00Z,San Francisco Dons,Yale Bulldogs,SF,YALE,-5.5,5.5,134.5,70.0,64.5,,,DraftKings
-401917594,2026-12-30T03:00Z,Loyola Marymount Lions,Pepperdine Waves,LMU,PEPP,2.5,-2.5,147.5,72.5,75.0,,,DraftKings
-401917591,2026-12-30T03:00Z,Saint Mary's Gaels,Princeton Tigers,SMC,PRIN,-14.5,14.5,153.5,84.0,69.5,,,DraftKings
-401911464,2026-12-30T03:00Z,Nevada Wolf Pack,South Dakota State Jackrabbits,NEV,SDST,-17.5,17.5,149.5,83.5,66.0,,,DraftKings
-401911344,2026-12-30T03:00Z,Utah Utes,Air Force Falcons,UTAH,AF,-11.5,11.5,162.5,87.0,75.5,,,DraftKings
-401906768,2026-12-30T03:00Z,Alabama Crimson Tide,Samford Bulldogs,ALA,SAM,-25.5,25.5,168.5,97.0,71.5,,,DraftKings
+401929183,2026-12-30T02:00Z,UC Irvine Anteaters,Fresno State Bulldogs,UCI,FRES,-11.5,11.5,147.5,79.5,68.0,,,Draft Kings
+401925019,2026-12-30T02:00Z,Boise State Broncos,Lamar Cardinals,BOIS,LAM,-19.5,19.5,169.5,94.5,75.0,,,Draft Kings
+401922525,2026-12-30T02:00Z,Bradley Braves,Valparaiso Beacons,BRAD,VAL,6.5,-6.5,139.5,66.5,73.0,,,Draft Kings
+401920958,2026-12-30T02:00Z,Arizona State Sun Devils,Southern Illinois Salukis,ASU,SIU,-18.5,18.5,147.5,83.0,64.5,,,Draft Kings
+401926140,2026-12-30T03:00Z,UCLA Bruins,San Diego State Aztecs,UCLA,SDSU,-9.5,9.5,147.5,78.5,69.0,,,Draft Kings
+401921070,2026-12-30T03:00Z,San Francisco Dons,Yale Bulldogs,SF,YALE,-5.5,5.5,135.5,70.5,65.0,,,Draft Kings
+401917594,2026-12-30T03:00Z,Loyola Marymount Lions,Pepperdine Waves,LMU,PEPP,2.5,-2.5,147.5,72.5,75.0,,,Draft Kings
+401917591,2026-12-30T03:00Z,Saint Mary's Gaels,Princeton Tigers,SMC,PRIN,-14.5,14.5,153.5,84.0,69.5,,,Draft Kings
+401911464,2026-12-30T03:00Z,Nevada Wolf Pack,South Dakota State Jackrabbits,NEV,SDST,-17.5,17.5,149.5,83.5,66.0,,,Draft Kings
+401911344,2026-12-30T03:00Z,Utah Utes,Air Force Falcons,UTAH,AF,-11.5,11.5,162.5,87.0,75.5,,,Draft Kings
+401906768,2026-12-30T03:00Z,Alabama Crimson Tide,Samford Bulldogs,ALA,SAM,-25.5,25.5,168.5,97.0,71.5,,,Draft Kings
 401925736,2026-12-30T17:00Z,Michigan Wolverines,Toledo Rockets,MICH,TOL,,,,,,,,
 401911837,2026-12-30T18:00Z,Western Carolina Catamounts,Chattanooga Mocs,WCU,UTC,,,,,,,,
 401926066,2026-12-30T19:00Z,Nebraska Cornhuskers,New Haven Chargers,NEB,NHVN,,,,,,,,

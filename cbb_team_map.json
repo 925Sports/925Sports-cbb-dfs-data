@@ -1,8 +1,7 @@
 {
- "updated": "2026-12-29T16:29:11.377996+00:00",
+ "updated": "2026-12-29T17:57:15.460954+00:00",
  "note": "dk_to_espn maps DraftKings team codes to the ESPN codes used in odds, game logs and DVP.",
  "dk_to_espn": {
-  "CLEM": "CLEM",
   "FSU": "FSU",
   "IL": "ILL",
   "MIA": "MIA",
@@ -10,15 +9,13 @@
   "SDSU": "SDSU",
   "SEA": "SEA",
   "SYR": "SYR",
-  "UCLA": "UCLA",
-  "UVA": "UVA"
+  "UCLA": "UCLA"
  },
  "espn_to_dk": {
   "ILL": "IL",
   "NCSU": "NCST"
  },
  "by_date": {
-  "2026-12-29|CLEM": "CLEM",
   "2026-12-29|FSU": "FSU",
   "2026-12-29|IL": "ILL",
   "2026-12-29|MIA": "MIA",
@@ -26,7 +23,6 @@
   "2026-12-29|SDSU": "SDSU",
   "2026-12-29|SEA": "SEA",
   "2026-12-29|SYR": "SYR",
-  "2026-12-29|UCLA": "UCLA",
-  "2026-12-29|UVA": "UVA"
+  "2026-12-29|UCLA": "UCLA"
  }
 }

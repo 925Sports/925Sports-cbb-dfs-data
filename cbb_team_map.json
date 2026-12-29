@@ -1,19 +1,42 @@
 {
- "updated": "2026-12-29T17:57:15.460954+00:00",
+ "updated": "2026-12-29T20:45:44.263605+00:00",
  "note": "dk_to_espn maps DraftKings team codes to the ESPN codes used in odds, game logs and DVP.",
  "dk_to_espn": {
+  "CAL": "CAL",
+  "DPU": "DEP",
+  "DUKE": "DUKE",
   "FSU": "FSU",
+  "GT": "GT",
+  "GU": "GTWN",
   "IL": "ILL",
   "MIA": "MIA",
   "NCST": "NCSU",
+  "ND": "ND",
+  "ORE": "ORE",
+  "OSU": "OSU",
+  "PROV": "PROV",
+  "PUR": "PUR",
   "SDSU": "SDSU",
   "SEA": "SEA",
+  "SHU": "HALL",
+  "STAN": "STAN",
+  "STJN": "SJU",
   "SYR": "SYR",
-  "UCLA": "UCLA"
+  "UCLA": "UCLA",
+  "UL": "LOU",
+  "UNC": "UNC",
+  "USC": "USC",
+  "VT": "VT",
+  "XAV": "XAV"
  },
  "espn_to_dk": {
+  "DEP": "DPU",
+  "GTWN": "GU",
+  "HALL": "SHU",
   "ILL": "IL",
-  "NCSU": "NCST"
+  "LOU": "UL",
+  "NCSU": "NCST",
+  "SJU": "STJN"
  },
  "by_date": {
   "2026-12-29|FSU": "FSU",
@@ -23,6 +46,24 @@
   "2026-12-29|SDSU": "SDSU",
   "2026-12-29|SEA": "SEA",
   "2026-12-29|SYR": "SYR",
-  "2026-12-29|UCLA": "UCLA"
+  "2026-12-29|UCLA": "UCLA",
+  "2026-12-30|CAL": "CAL",
+  "2026-12-30|DPU": "DEP",
+  "2026-12-30|DUKE": "DUKE",
+  "2026-12-30|GT": "GT",
+  "2026-12-30|GU": "GTWN",
+  "2026-12-30|ND": "ND",
+  "2026-12-30|ORE": "ORE",
+  "2026-12-30|OSU": "OSU",
+  "2026-12-30|PROV": "PROV",
+  "2026-12-30|PUR": "PUR",
+  "2026-12-30|SHU": "HALL",
+  "2026-12-30|STAN": "STAN",
+  "2026-12-30|STJN": "SJU",
+  "2026-12-30|UL": "LOU",
+  "2026-12-30|UNC": "UNC",
+  "2026-12-30|USC": "USC",
+  "2026-12-30|VT": "VT",
+  "2026-12-30|XAV": "XAV"
  }
 }

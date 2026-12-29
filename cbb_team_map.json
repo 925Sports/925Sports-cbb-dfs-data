@@ -1,33 +1,32 @@
 {
- "updated": "2026-12-28T18:58:25.886482+00:00",
+ "updated": "2026-12-29T02:23:28.144196+00:00",
  "note": "dk_to_espn maps DraftKings team codes to the ESPN codes used in odds, game logs and DVP.",
  "dk_to_espn": {
-  "ARIZ": "ARIZ",
-  "GWB": "GWEB",
-  "INCWO": "UIW",
-  "JKST": "JKST",
-  "LSU": "LSU",
-  "MISS": "MISS",
-  "MSVL": "MVSU",
-  "TTU": "TTU",
-  "UK": "UK",
-  "WSU": "WSU"
+  "CLEM": "CLEM",
+  "FSU": "FSU",
+  "IL": "ILL",
+  "MIA": "MIA",
+  "NCST": "NCSU",
+  "SDSU": "SDSU",
+  "SEA": "SEA",
+  "SYR": "SYR",
+  "UCLA": "UCLA",
+  "UVA": "UVA"
  },
  "espn_to_dk": {
-  "GWEB": "GWB",
-  "MVSU": "MSVL",
-  "UIW": "INCWO"
+  "ILL": "IL",
+  "NCSU": "NCST"
  },
  "by_date": {
-  "2026-12-28|ARIZ": "ARIZ",
-  "2026-12-28|GWB": "GWEB",
-  "2026-12-28|INCWO": "UIW",
-  "2026-12-28|JKST": "JKST",
-  "2026-12-28|LSU": "LSU",
-  "2026-12-28|MISS": "MISS",
-  "2026-12-28|MSVL": "MVSU",
-  "2026-12-28|TTU": "TTU",
-  "2026-12-28|UK": "UK",
-  "2026-12-28|WSU": "WSU"
+  "2026-12-29|CLEM": "CLEM",
+  "2026-12-29|FSU": "FSU",
+  "2026-12-29|IL": "ILL",
+  "2026-12-29|MIA": "MIA",
+  "2026-12-29|NCST": "NCSU",
+  "2026-12-29|SDSU": "SDSU",
+  "2026-12-29|SEA": "SEA",
+  "2026-12-29|SYR": "SYR",
+  "2026-12-29|UCLA": "UCLA",
+  "2026-12-29|UVA": "UVA"
  }
 }

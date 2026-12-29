@@ -1,7 +1,6 @@
 {
- "updated": "2026-12-29T02:24:01.776400+00:00",
+ "updated": "2026-12-29T10:00:48.808930+00:00",
  "days": {
-  "2026-12-25": [],
   "2026-12-26": [],
   "2026-12-27": [
    "CLRY",
@@ -442,6 +441,34 @@
    "WGA",
    "WICH",
    "WKU"
+  ],
+  "2027-01-01": [
+   "BEL",
+   "CAN",
+   "CHSO",
+   "DRKE",
+   "FAIR",
+   "GWEB",
+   "IONA",
+   "LONG",
+   "MAN",
+   "MRMK",
+   "MRST",
+   "MUR",
+   "NIA",
+   "PRES",
+   "QUIN",
+   "RAD",
+   "RID",
+   "SHU",
+   "SIE",
+   "SPU",
+   "UIC",
+   "UNCA",
+   "UPST",
+   "USU",
+   "WIN",
+   "WUUT"
   ]
  },
  "d1_teams": [

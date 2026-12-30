@@ -1,12 +1,12 @@
 event_id,commence_time,home_team,away_team,home_abbr,away_abbr,spread_home,spread_away,total,implied_home,implied_away,ml_home,ml_away,provider
 401925736,2026-12-30T17:00Z,Michigan Wolverines,Toledo Rockets,MICH,TOL,,,,,,,,
 401911837,2026-12-30T18:00Z,Western Carolina Catamounts,Chattanooga Mocs,WCU,UTC,,,,,,,,
-401926066,2026-12-30T19:00Z,Nebraska Cornhuskers,New Haven Chargers,NEB,NHVN,-37.5,37.5,140.5,89.0,51.5,,,Draft Kings
+401926066,2026-12-30T19:00Z,Nebraska Cornhuskers,New Haven Chargers,NEB,NHVN,-37.5,37.5,139.5,88.5,51.0,,,Draft Kings
 401929052,2026-12-30T19:00Z,Western Illinois Leathernecks,Culver Stockton Wildcats,WIU,CUST,,,,,,,,
 401927750,2026-12-30T19:00Z,Rice Owls,Temple Owls,RICE,TEM,1.5,-1.5,152.5,75.5,77.0,,,Draft Kings
 401921291,2026-12-30T19:00Z,Holy Cross Crusaders,Army Black Knights,HC,ARMY,1.5,-1.5,142.5,70.5,72.0,,,Draft Kings
 401921271,2026-12-30T19:00Z,Loyola Maryland Greyhounds,Boston University Terriers,L-MD,BU,9.5,-9.5,139.5,65.0,74.5,,,Draft Kings
-401918097,2026-12-30T19:00Z,Notre Dame Fighting Irish,Stanford Cardinal,ND,STAN,-6.5,6.5,141.5,74.0,67.5,,,Draft Kings
+401918097,2026-12-30T19:00Z,Notre Dame Fighting Irish,Stanford Cardinal,ND,STAN,-6.5,6.5,140.5,73.5,67.0,,,Draft Kings
 401921891,2026-12-30T21:00Z,Ohio State Buckeyes,Oregon Ducks,OSU,ORE,-9.5,9.5,160.5,85.0,75.5,,,Draft Kings
 401921248,2026-12-30T21:00Z,Navy Midshipmen,Lafayette Leopards,NAVY,LAF,1.5,-1.5,133.5,66.0,67.5,,,Draft Kings
 401920580,2026-12-30T21:00Z,DePaul Blue Demons,Seton Hall Pirates,DEP,HALL,-5.5,5.5,130.5,68.0,62.5,,,Draft Kings

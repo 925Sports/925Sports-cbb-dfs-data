@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-29T23:31:30.430933+00:00",
+ "updated": "2026-12-30T03:44:05.200753+00:00",
  "note": "dk_to_espn maps DraftKings team codes to the ESPN codes used in odds, game logs and DVP.",
  "dk_to_espn": {
   "CAL": "CAL",
@@ -12,11 +12,9 @@
   "OSU": "OSU",
   "PROV": "PROV",
   "PUR": "PUR",
-  "SDSU": "SDSU",
   "SHU": "HALL",
   "STAN": "STAN",
   "STJN": "SJU",
-  "UCLA": "UCLA",
   "UL": "LOU",
   "UNC": "UNC",
   "USC": "USC",
@@ -31,8 +29,6 @@
   "SJU": "STJN"
  },
  "by_date": {
-  "2026-12-29|SDSU": "SDSU",
-  "2026-12-29|UCLA": "UCLA",
   "2026-12-30|CAL": "CAL",
   "2026-12-30|DPU": "DEP",
   "2026-12-30|DUKE": "DUKE",

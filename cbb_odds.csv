@@ -1,5 +1,5 @@
 event_id,commence_time,home_team,away_team,home_abbr,away_abbr,spread_home,spread_away,total,implied_home,implied_away,ml_home,ml_away,provider
-401925736,2026-12-30T17:00Z,Michigan Wolverines,Toledo Rockets,MICH,TOL,-24.5,24.5,166.5,95.5,71.0,,,DraftKings
+401925736,2026-12-30T17:00Z,Michigan Wolverines,Toledo Rockets,MICH,TOL,-24.5,24.5,167.5,96.0,71.5,,,DraftKings
 401911837,2026-12-30T18:00Z,Western Carolina Catamounts,Chattanooga Mocs,WCU,UTC,-2.5,2.5,147.5,75.0,72.5,,,DraftKings
 401926066,2026-12-30T19:00Z,Nebraska Cornhuskers,New Haven Chargers,NEB,NHVN,-37.5,37.5,140.5,89.0,51.5,,,DraftKings
 401929052,2026-12-30T19:00Z,Western Illinois Leathernecks,Culver Stockton Wildcats,WIU,CUST,,,,,,,,
@@ -18,7 +18,7 @@ event_id,commence_time,home_team,away_team,home_abbr,away_abbr,spread_home,sprea
 401911838,2026-12-30T23:00Z,Wofford Terriers,Tennessee Tech Golden Eagles,WOF,TNTC,10.5,-10.5,174.5,82.0,92.5,,,DraftKings
 401911836,2026-12-30T23:00Z,VMI Keydets,Furman Paladins,VMI,FUR,7.5,-7.5,153.5,73.0,80.5,,,DraftKings
 401911835,2026-12-30T23:00Z,Mercer Bears,East Tennessee State Buccaneers,MER,ETSU,-1.5,1.5,154.5,78.0,76.5,,,DraftKings
-401911067,2026-12-30T23:00Z,Massachusetts Minutemen,Akron Zips,MASS,AKR,3.5,-3.5,149.5,73.0,76.5,,,DraftKings
+401911067,2026-12-30T23:00Z,Massachusetts Minutemen,Akron Zips,MASS,AKR,3.5,-3.5,151.5,74.0,77.5,,,DraftKings
 401929422,2026-12-31T00:00Z,Florida A&M Rattlers,Thomas Night Hawks,FAMU,THMU,,,,,,,,
 401927339,2026-12-31T00:00Z,Fordham Rams,Saint Louis Billikens,FOR,SLU,5.5,-5.5,154.5,74.5,80.0,,,DraftKings
 401927338,2026-12-31T00:00Z,George Mason Patriots,Richmond Spiders,GMU,RICH,-9.5,9.5,144.5,77.0,67.5,,,DraftKings

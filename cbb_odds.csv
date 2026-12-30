@@ -5,7 +5,7 @@ event_id,commence_time,home_team,away_team,home_abbr,away_abbr,spread_home,sprea
 401929052,2026-12-30T19:00Z,Western Illinois Leathernecks,Culver Stockton Wildcats,WIU,CUST,,,,,,,,
 401927750,2026-12-30T19:00Z,Rice Owls,Temple Owls,RICE,TEM,1.5,-1.5,152.5,75.5,77.0,,,Draft Kings
 401921291,2026-12-30T19:00Z,Holy Cross Crusaders,Army Black Knights,HC,ARMY,3.5,-3.5,143.5,70.0,73.5,,,Draft Kings
-401921271,2026-12-30T19:00Z,Loyola Maryland Greyhounds,Boston University Terriers,L-MD,BU,10.5,-10.5,141.5,65.5,76.0,,,Draft Kings
+401921271,2026-12-30T19:00Z,Loyola Maryland Greyhounds,Boston University Terriers,L-MD,BU,10.5,-10.5,140.5,65.0,75.5,,,Draft Kings
 401918097,2026-12-30T19:00Z,Notre Dame Fighting Irish,Stanford Cardinal,ND,STAN,-5.5,5.5,140.5,73.0,67.5,,,Draft Kings
 401921891,2026-12-30T21:00Z,Ohio State Buckeyes,Oregon Ducks,OSU,ORE,-9.5,9.5,159.5,84.5,75.0,,,Draft Kings
 401921248,2026-12-30T21:00Z,Navy Midshipmen,Lafayette Leopards,NAVY,LAF,1.5,-1.5,134.5,66.5,68.0,,,Draft Kings
@@ -21,7 +21,7 @@ event_id,commence_time,home_team,away_team,home_abbr,away_abbr,spread_home,sprea
 401911067,2026-12-30T23:00Z,Massachusetts Minutemen,Akron Zips,MASS,AKR,3.5,-3.5,150.5,73.5,77.0,,,Draft Kings
 401929422,2026-12-31T00:00Z,Florida A&M Rattlers,Thomas Night Hawks,FAMU,THMU,,,,,,,,
 401927339,2026-12-31T00:00Z,Fordham Rams,Saint Louis Billikens,FOR,SLU,5.5,-5.5,155.5,75.0,80.5,,,Draft Kings
-401927338,2026-12-31T00:00Z,George Mason Patriots,Richmond Spiders,GMU,RICH,-8.5,8.5,144.5,76.5,68.0,,,Draft Kings
+401927338,2026-12-31T00:00Z,George Mason Patriots,Richmond Spiders,GMU,RICH,-9.5,9.5,144.5,77.0,67.5,,,Draft Kings
 401927337,2026-12-31T00:00Z,Saint Joseph's Hawks,Rhode Island Rams,JOES,URI,-6.5,6.5,142.5,74.5,68.0,,,Draft Kings
 401927336,2026-12-31T00:00Z,Dayton Flyers,La Salle Explorers,DAY,LAS,-10.5,10.5,142.5,76.5,66.0,,,Draft Kings
 401927334,2026-12-31T00:00Z,Duquesne Dukes,Davidson Wildcats,DUQ,DAV,3.5,-3.5,136.5,66.5,70.0,,,Draft Kings

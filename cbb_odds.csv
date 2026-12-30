@@ -92,7 +92,7 @@ event_id,commence_time,home_team,away_team,home_abbr,away_abbr,spread_home,sprea
 401920581,2026-12-30T23:00Z,Providence Friars,St. John's Red Storm,PROV,SJU,3.5,-3.5,153.5,75.0,78.5,,,Draft Kings
 401921892,2026-12-30T23:00Z,Purdue Boilermakers,USC Trojans,PUR,USC,-2.5,2.5,144.5,73.5,71.0,,,Draft Kings
 401919216,2026-12-30T23:00Z,Youngstown State Penguins,Northern Illinois Huskies,YSU,NIU,1.5,-1.5,143.5,71.0,72.5,,,Draft Kings
-401911838,2026-12-30T23:00Z,Wofford Terriers,Tennessee Tech Golden Eagles,WOF,TNTC,9.5,-9.5,174.5,82.5,92.0,,,Draft Kings
+401911838,2026-12-30T23:00Z,Wofford Terriers,Tennessee Tech Golden Eagles,WOF,TNTC,10.5,-10.5,174.5,82.0,92.5,,,Draft Kings
 401911836,2026-12-30T23:00Z,VMI Keydets,Furman Paladins,VMI,FUR,7.5,-7.5,153.5,73.0,80.5,,,Draft Kings
 401911835,2026-12-30T23:00Z,Mercer Bears,East Tennessee State Buccaneers,MER,ETSU,-1.5,1.5,154.5,78.0,76.5,,,Draft Kings
 401911067,2026-12-30T23:00Z,Massachusetts Minutemen,Akron Zips,MASS,AKR,3.5,-3.5,151.5,74.0,77.5,,,Draft Kings
@@ -107,7 +107,7 @@ event_id,commence_time,home_team,away_team,home_abbr,away_abbr,spread_home,sprea
 401919219,2026-12-31T00:00Z,Purdue Fort Wayne Mastodons,Robert Morris Colonials,PFW,RMU,-1.5,1.5,135.5,68.5,67.0,,,Draft Kings
 401919218,2026-12-31T00:00Z,Cleveland State Vikings,Wright State Raiders,CLE,WRST,10.5,-10.5,149.5,69.5,80.0,,,Draft Kings
 401919217,2026-12-31T00:00Z,Northern Kentucky Norse,IU Indianapolis Jaguars,NKU,IUIN,-2.5,2.5,159.5,81.0,78.5,,,Draft Kings
-401919215,2026-12-31T00:00Z,Detroit Mercy Titans,Milwaukee Panthers,DETM,MILW,4.5,-4.5,151.5,73.5,78.0,,,Draft Kings
+401919215,2026-12-31T00:00Z,Detroit Mercy Titans,Milwaukee Panthers,DETM,MILW,4.5,-4.5,152.5,74.0,78.5,,,Draft Kings
 401919214,2026-12-31T00:00Z,Oakland Golden Grizzlies,Green Bay Phoenix,OAK,GB,-3.5,3.5,149.5,76.5,73.0,,,Draft Kings
 401911834,2026-12-31T00:00Z,UNC Greensboro Spartans,The Citadel Bulldogs,UNCG,CIT,-6.5,6.5,142.5,74.5,68.0,,,Draft Kings
 401918098,2026-12-31T00:30Z,Georgia Tech Yellow Jackets,Duke Blue Devils,GT,DUKE,20.5,-20.5,154.5,67.0,87.5,,,Draft Kings

@@ -23,7 +23,7 @@ event_id,commence_time,home_team,away_team,home_abbr,away_abbr,spread_home,sprea
 401927339,2026-12-31T00:00Z,Fordham Rams,Saint Louis Billikens,FOR,SLU,5.5,-5.5,154.5,74.5,80.0,,,DraftKings
 401927338,2026-12-31T00:00Z,George Mason Patriots,Richmond Spiders,GMU,RICH,-9.5,9.5,144.5,77.0,67.5,,,DraftKings
 401927337,2026-12-31T00:00Z,Saint Joseph's Hawks,Rhode Island Rams,JOES,URI,-7.5,7.5,142.5,75.0,67.5,,,DraftKings
-401927336,2026-12-31T00:00Z,Dayton Flyers,La Salle Explorers,DAY,LAS,-10.5,10.5,142.5,76.5,66.0,,,DraftKings
+401927336,2026-12-31T00:00Z,Dayton Flyers,La Salle Explorers,DAY,LAS,-10.5,10.5,143.5,77.0,66.5,,,DraftKings
 401927334,2026-12-31T00:00Z,Duquesne Dukes,Davidson Wildcats,DUQ,DAV,3.5,-3.5,136.5,66.5,70.0,,,DraftKings
 401925667,2026-12-31T00:00Z,Alabama State Hornets,Talladega Tornadoes,ALST,TLDG,,,,,,,,
 401920780,2026-12-31T00:00Z,Bucknell Bison,Colgate Raiders,BUCK,COLG,3.5,-3.5,137.5,67.0,70.5,,,DraftKings
@@ -42,7 +42,7 @@ event_id,commence_time,home_team,away_team,home_abbr,away_abbr,spread_home,sprea
 401925644,2026-12-31T01:00Z,Alabama A&M Bulldogs,William Carey Crusaders,AAMU,WILC,,,,,,,,
 401922245,2026-12-31T01:00Z,Little Rock Trojans,Stetson Hatters,LR,STET,-8.5,8.5,156.5,82.5,74.0,,,DraftKings
 401920899,2026-12-31T01:00Z,Wisconsin Badgers,Colorado State Rams,WIS,CSU,-10.5,10.5,149.5,80.0,69.5,,,DraftKings
-401920579,2026-12-31T01:00Z,Georgetown Hoyas,Xavier Musketeers,GTWN,XAV,2.5,-2.5,159.5,78.5,81.0,,,DraftKings
+401920579,2026-12-31T01:00Z,Georgetown Hoyas,Xavier Musketeers,GTWN,XAV,2.5,-2.5,158.5,78.0,80.5,,,DraftKings
 401918099,2026-12-31T01:00Z,Virginia Tech Hokies,Louisville Cardinals,VT,LOU,1.5,-1.5,147.5,73.0,74.5,,,DraftKings
 401921017,2026-12-31T01:30Z,Kansas City Roos,Lincoln (MO) Blue Tigers,KC,LNMO,,,,,,,,
 401929414,2026-12-31T02:00Z,North Dakota Fighting Hawks,Minnesota Morris Cougars,UND,MNMO,,,,,,,,

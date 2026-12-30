@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-30T22:51:27.433968+00:00",
+ "updated": "2026-12-30T23:06:42.857866+00:00",
  "note": "dk_to_espn maps DraftKings team codes to the ESPN codes used in odds, game logs and DVP.",
  "dk_to_espn": {
   "BUTLE": "BTLR",
@@ -7,8 +7,6 @@
   "CRE": "CREI",
   "FAU": "FAU",
   "MARQ": "MARQ",
-  "PROV": "PROV",
-  "STJN": "SJU",
   "UCONN": "CONN",
   "UNT": "UNT",
   "WICH": "WICH"
@@ -17,12 +15,9 @@
   "BTLR": "BUTLE",
   "CLT": "CHAR",
   "CONN": "UCONN",
-  "CREI": "CRE",
-  "SJU": "STJN"
+  "CREI": "CRE"
  },
  "by_date": {
-  "2026-12-30|PROV": "PROV",
-  "2026-12-30|STJN": "SJU",
   "2026-12-31|BUTLE": "BTLR",
   "2026-12-31|CHAR": "CLT",
   "2026-12-31|CRE": "CREI",

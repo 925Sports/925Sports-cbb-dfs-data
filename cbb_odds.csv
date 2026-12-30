@@ -12,13 +12,13 @@ event_id,commence_time,home_team,away_team,home_abbr,away_abbr,spread_home,sprea
 401921291,2026-12-30T19:00Z,Holy Cross Crusaders,Army Black Knights,HC,ARMY,,,,,,,,
 401921271,2026-12-30T19:00Z,Loyola Maryland Greyhounds,Boston University Terriers,L-MD,BU,,,,,,,,
 401918097,2026-12-30T19:00Z,Notre Dame Fighting Irish,Stanford Cardinal,ND,STAN,,,,,,,,
-401920581,2026-12-30T23:00Z,Providence Friars,St. John's Red Storm,PROV,SJU,2.5,-2.5,155.5,76.5,79.0,,,Draft Kings
-401921892,2026-12-30T23:00Z,Purdue Boilermakers,USC Trojans,PUR,USC,-2.5,2.5,144.5,73.5,71.0,,,Draft Kings
-401919216,2026-12-30T23:00Z,Youngstown State Penguins,Northern Illinois Huskies,YSU,NIU,2.5,-2.5,146.5,72.0,74.5,,,Draft Kings
-401911838,2026-12-30T23:00Z,Wofford Terriers,Tennessee Tech Golden Eagles,WOF,TNTC,10.5,-10.5,172.5,81.0,91.5,,,Draft Kings
-401911836,2026-12-30T23:00Z,VMI Keydets,Furman Paladins,VMI,FUR,6.5,-6.5,154.5,74.0,80.5,,,Draft Kings
-401911835,2026-12-30T23:00Z,Mercer Bears,East Tennessee State Buccaneers,MER,ETSU,-1.5,1.5,155.5,78.5,77.0,,,Draft Kings
-401911067,2026-12-30T23:00Z,Massachusetts Minutemen,Akron Zips,MASS,AKR,3.5,-3.5,158.5,77.5,81.0,,,Draft Kings
+401920581,2026-12-30T23:00Z,Providence Friars,St. John's Red Storm,PROV,SJU,,,,,,,,
+401921892,2026-12-30T23:00Z,Purdue Boilermakers,USC Trojans,PUR,USC,-2.5,2.5,145.5,74.0,71.5,,,Draft Kings
+401919216,2026-12-30T23:00Z,Youngstown State Penguins,Northern Illinois Huskies,YSU,NIU,,,,,,,,
+401911838,2026-12-30T23:00Z,Wofford Terriers,Tennessee Tech Golden Eagles,WOF,TNTC,,,,,,,,
+401911836,2026-12-30T23:00Z,VMI Keydets,Furman Paladins,VMI,FUR,,,,,,,,
+401911835,2026-12-30T23:00Z,Mercer Bears,East Tennessee State Buccaneers,MER,ETSU,,,,,,,,
+401911067,2026-12-30T23:00Z,Massachusetts Minutemen,Akron Zips,MASS,AKR,,,,,,,,
 401929422,2026-12-31T00:00Z,Florida A&M Rattlers,Thomas Night Hawks,FAMU,THMU,,,,,,,,
 401927339,2026-12-31T00:00Z,Fordham Rams,Saint Louis Billikens,FOR,SLU,4.5,-4.5,152.5,74.0,78.5,,,Draft Kings
 401927338,2026-12-31T00:00Z,George Mason Patriots,Richmond Spiders,GMU,RICH,-8.5,8.5,144.5,76.5,68.0,,,Draft Kings

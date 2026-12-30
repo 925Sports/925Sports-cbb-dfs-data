@@ -30,13 +30,13 @@ event_id,commence_time,home_team,away_team,home_abbr,away_abbr,spread_home,sprea
 401919219,2026-12-31T00:00Z,Purdue Fort Wayne Mastodons,Robert Morris Colonials,PFW,RMU,-1.5,1.5,137.5,69.5,68.0,,,DraftKings
 401919218,2026-12-31T00:00Z,Cleveland State Vikings,Wright State Raiders,CLE,WRST,11.5,-11.5,149.5,69.0,80.5,,,DraftKings
 401919217,2026-12-31T00:00Z,Northern Kentucky Norse,IU Indianapolis Jaguars,NKU,IUIN,-2.5,2.5,159.5,81.0,78.5,,,DraftKings
-401919215,2026-12-31T00:00Z,Detroit Mercy Titans,Milwaukee Panthers,DETM,MILW,3.5,-3.5,152.5,74.5,78.0,,,DraftKings
-401919214,2026-12-31T00:00Z,Oakland Golden Grizzlies,Green Bay Phoenix,OAK,GB,-3.5,3.5,149.5,76.5,73.0,,,DraftKings
-401911834,2026-12-31T00:00Z,UNC Greensboro Spartans,The Citadel Bulldogs,UNCG,CIT,-6.5,6.5,142.5,74.5,68.0,,,DraftKings
+401919215,2026-12-31T00:00Z,Detroit Mercy Titans,Milwaukee Panthers,DETM,MILW,3.5,-3.5,153.5,75.0,78.5,,,DraftKings
+401919214,2026-12-31T00:00Z,Oakland Golden Grizzlies,Green Bay Phoenix,OAK,GB,-2.5,2.5,149.5,76.0,73.5,,,DraftKings
+401911834,2026-12-31T00:00Z,UNC Greensboro Spartans,The Citadel Bulldogs,UNCG,CIT,-6.5,6.5,141.5,74.0,67.5,,,DraftKings
 401918098,2026-12-31T00:30Z,Georgia Tech Yellow Jackets,Duke Blue Devils,GT,DUKE,19.5,-19.5,154.5,67.5,87.0,,,DraftKings
 401927748,2026-12-31T00:30Z,UAB Blazers,Tulane Green Wave,UAB,TULN,-4.5,4.5,151.5,78.0,73.5,,,DraftKings
 401926160,2026-12-31T00:30Z,Samford Bulldogs,Covenant Fighting Scots,SAM,COV,,,,,,,,
-401927751,2026-12-31T01:00Z,Tulsa Golden Hurricane,South Florida Bulls,TLSA,USF,-3.5,3.5,156.5,80.0,76.5,,,DraftKings
+401927751,2026-12-31T01:00Z,Tulsa Golden Hurricane,South Florida Bulls,TLSA,USF,-3.5,3.5,157.5,80.5,77.0,,,DraftKings
 401927340,2026-12-31T01:00Z,St. Bonaventure Bonnies,VCU Rams,SBU,VCU,6.5,-6.5,145.5,69.5,76.0,,,DraftKings
 401927335,2026-12-31T01:00Z,Loyola Chicago Ramblers,George Washington Revolutionaries,LUC,GW,4.5,-4.5,141.5,68.5,73.0,,,DraftKings
 401925644,2026-12-31T01:00Z,Alabama A&M Bulldogs,William Carey Crusaders,AAMU,WILC,,,,,,,,

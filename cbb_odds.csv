@@ -1,7 +1,7 @@
 event_id,commence_time,home_team,away_team,home_abbr,away_abbr,spread_home,spread_away,total,implied_home,implied_away,ml_home,ml_away,provider
 401925736,2026-12-30T17:00Z,Michigan Wolverines,Toledo Rockets,MICH,TOL,-24.5,24.5,167.5,96.0,71.5,,,DraftKings
 401911837,2026-12-30T18:00Z,Western Carolina Catamounts,Chattanooga Mocs,WCU,UTC,-2.5,2.5,147.5,75.0,72.5,,,DraftKings
-401926066,2026-12-30T19:00Z,Nebraska Cornhuskers,New Haven Chargers,NEB,NHVN,-37.5,37.5,140.5,89.0,51.5,,,DraftKings
+401926066,2026-12-30T19:00Z,Nebraska Cornhuskers,New Haven Chargers,NEB,NHVN,-37.5,37.5,141.5,89.5,52.0,,,DraftKings
 401929052,2026-12-30T19:00Z,Western Illinois Leathernecks,Culver Stockton Wildcats,WIU,CUST,,,,,,,,
 401927750,2026-12-30T19:00Z,Rice Owls,Temple Owls,RICE,TEM,1.5,-1.5,152.5,75.5,77.0,,,DraftKings
 401921291,2026-12-30T19:00Z,Holy Cross Crusaders,Army Black Knights,HC,ARMY,3.5,-3.5,143.5,70.0,73.5,,,DraftKings
@@ -26,7 +26,7 @@ event_id,commence_time,home_team,away_team,home_abbr,away_abbr,spread_home,sprea
 401927336,2026-12-31T00:00Z,Dayton Flyers,La Salle Explorers,DAY,LAS,-10.5,10.5,142.5,76.5,66.0,,,DraftKings
 401927334,2026-12-31T00:00Z,Duquesne Dukes,Davidson Wildcats,DUQ,DAV,3.5,-3.5,136.5,66.5,70.0,,,DraftKings
 401925667,2026-12-31T00:00Z,Alabama State Hornets,Talladega Tornadoes,ALST,TLDG,,,,,,,,
-401920780,2026-12-31T00:00Z,Bucknell Bison,Colgate Raiders,BUCK,COLG,3.5,-3.5,137.5,67.0,70.5,,,DraftKings
+401920780,2026-12-31T00:00Z,Bucknell Bison,Colgate Raiders,BUCK,COLG,3.5,-3.5,138.5,67.5,71.0,,,DraftKings
 401919219,2026-12-31T00:00Z,Purdue Fort Wayne Mastodons,Robert Morris Colonials,PFW,RMU,-1.5,1.5,136.5,69.0,67.5,,,DraftKings
 401919218,2026-12-31T00:00Z,Cleveland State Vikings,Wright State Raiders,CLE,WRST,11.5,-11.5,149.5,69.0,80.5,,,DraftKings
 401919217,2026-12-31T00:00Z,Northern Kentucky Norse,IU Indianapolis Jaguars,NKU,IUIN,-2.5,2.5,159.5,81.0,78.5,,,DraftKings

@@ -101,7 +101,7 @@ event_id,commence_time,home_team,away_team,home_abbr,away_abbr,spread_home,sprea
 401927338,2026-12-31T00:00Z,George Mason Patriots,Richmond Spiders,GMU,RICH,-8.5,8.5,144.5,76.5,68.0,,,DraftKings
 401927337,2026-12-31T00:00Z,Saint Joseph's Hawks,Rhode Island Rams,JOES,URI,-6.5,6.5,142.5,74.5,68.0,,,DraftKings
 401927336,2026-12-31T00:00Z,Dayton Flyers,La Salle Explorers,DAY,LAS,-10.5,10.5,142.5,76.5,66.0,,,DraftKings
-401927334,2026-12-31T00:00Z,Duquesne Dukes,Davidson Wildcats,DUQ,DAV,3.5,-3.5,135.5,66.0,69.5,,,DraftKings
+401927334,2026-12-31T00:00Z,Duquesne Dukes,Davidson Wildcats,DUQ,DAV,3.5,-3.5,136.5,66.5,70.0,,,DraftKings
 401925667,2026-12-31T00:00Z,Alabama State Hornets,Talladega Tornadoes,ALST,TLDG,,,,,,,,
 401920780,2026-12-31T00:00Z,Bucknell Bison,Colgate Raiders,BUCK,COLG,3.5,-3.5,138.5,67.5,71.0,,,DraftKings
 401919219,2026-12-31T00:00Z,Purdue Fort Wayne Mastodons,Robert Morris Colonials,PFW,RMU,-1.5,1.5,135.5,68.5,67.0,,,DraftKings
@@ -115,7 +115,7 @@ event_id,commence_time,home_team,away_team,home_abbr,away_abbr,spread_home,sprea
 401926160,2026-12-31T00:30Z,Samford Bulldogs,Covenant Fighting Scots,SAM,COV,,,,,,,,
 401927751,2026-12-31T01:00Z,Tulsa Golden Hurricane,South Florida Bulls,TLSA,USF,-3.5,3.5,156.5,80.0,76.5,,,DraftKings
 401927340,2026-12-31T01:00Z,St. Bonaventure Bonnies,VCU Rams,SBU,VCU,6.5,-6.5,144.5,69.0,75.5,,,DraftKings
-401927335,2026-12-31T01:00Z,Loyola Chicago Ramblers,George Washington Revolutionaries,LUC,GW,4.5,-4.5,143.5,69.5,74.0,,,DraftKings
+401927335,2026-12-31T01:00Z,Loyola Chicago Ramblers,George Washington Revolutionaries,LUC,GW,4.5,-4.5,142.5,69.0,73.5,,,DraftKings
 401925644,2026-12-31T01:00Z,Alabama A&M Bulldogs,William Carey Crusaders,AAMU,WILC,,,,,,,,
 401922245,2026-12-31T01:00Z,Little Rock Trojans,Stetson Hatters,LR,STET,-7.5,7.5,156.5,82.0,74.5,,,DraftKings
 401920899,2026-12-31T01:00Z,Wisconsin Badgers,Colorado State Rams,WIS,CSU,-10.5,10.5,149.5,80.0,69.5,,,DraftKings
@@ -123,7 +123,7 @@ event_id,commence_time,home_team,away_team,home_abbr,away_abbr,spread_home,sprea
 401918099,2026-12-31T01:00Z,Virginia Tech Hokies,Louisville Cardinals,VT,LOU,1.5,-1.5,147.5,73.0,74.5,,,DraftKings
 401921017,2026-12-31T01:30Z,Kansas City Roos,Lincoln (MO) Blue Tigers,KC,LNMO,,,,,,,,
 401929414,2026-12-31T02:00Z,North Dakota Fighting Hawks,Minnesota Morris Cougars,UND,MNMO,,,,,,,,
-401911577,2026-12-31T02:00Z,UT Martin Skyhawks,Morehead State Eagles,UTM,MORE,-10.5,10.5,142.5,76.5,66.0,,,DraftKings
+401911577,2026-12-31T02:00Z,UT Martin Skyhawks,Morehead State Eagles,UTM,MORE,-9.5,9.5,142.5,76.0,66.5,,,DraftKings
 401911563,2026-12-31T02:00Z,SIU Edwardsville Cougars,Lindenwood Lions,SIUE,LIN,-6.5,6.5,138.5,72.5,66.0,,,DraftKings
 401927749,2026-12-31T02:30Z,Memphis Tigers,East Carolina Pirates,MEM,ECU,-18.5,18.5,158.5,88.5,70.0,,,DraftKings
 401929195,2026-12-31T03:00Z,Oregon State Beavers,Western Oregon Wolves,ORST,WORU,,,,,,,,

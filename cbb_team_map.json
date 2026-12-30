@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-30T11:21:24.870996+00:00",
+ "updated": "2026-12-30T11:41:41.895788+00:00",
  "note": "dk_to_espn maps DraftKings team codes to the ESPN codes used in odds, game logs and DVP.",
  "dk_to_espn": {
   "CAL": "CAL",

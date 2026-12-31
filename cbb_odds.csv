@@ -1,7 +1,5 @@
 event_id,commence_time,home_team,away_team,home_abbr,away_abbr,spread_home,spread_away,total,implied_home,implied_away,ml_home,ml_away,provider
-401917911,2026-12-31T20:00Z,Lipscomb Bisons,West Georgia Wolves,LIP,WGA,,,,,,,,
 401911959,2026-12-31T20:00Z,Georgia Southern Eagles,Louisiana Ragin' Cajuns,GASO,UL,,,,,,,,
-401911958,2026-12-31T20:00Z,Coastal Carolina Chanticleers,Louisiana Tech Bulldogs,CCU,LT,,,,,,,,
 401905606,2026-12-31T20:30Z,Sam Houston Bearkats,Missouri State Bears,SHSU,MOST,,,,,,,,
 401917975,2026-12-31T21:00Z,Abilene Christian Wildcats,North Florida Ospreys,ACU,UNF,,,,,,,,
 401917391,2026-12-31T21:00Z,Sacramento State Hornets,Cal State Northridge Matadors,SAC,CSUN,,,,,,,,
@@ -36,9 +34,11 @@ event_id,commence_time,home_team,away_team,home_abbr,away_abbr,spread_home,sprea
 401905214,2026-12-31T19:00Z,Elon Phoenix,North Carolina A&T Aggies,ELON,NCAT,,,,,,,,
 401905213,2026-12-31T19:00Z,William & Mary Tribe,Drexel Dragons,W&M,DREX,,,,,,,,
 401920885,2026-12-31T20:00Z,UT Arlington Mavericks,Jacksonville Dolphins,UTA,JAX,,,,,,,,
+401917911,2026-12-31T20:00Z,Lipscomb Bisons,West Georgia Wolves,LIP,WGA,,,,,,,,
+401911958,2026-12-31T20:00Z,Coastal Carolina Chanticleers,Louisiana Tech Bulldogs,CCU,LT,,,,,,,,
 401927752,2026-12-31T23:00Z,Florida Atlantic Owls,Charlotte 49ers,FAU,CLT,2.5,-2.5,151.5,74.5,77.0,,,DraftKings
-401917388,2026-12-31T23:00Z,Long Beach State Beach,UC Irvine Anteaters,LBSU,UCI,9.5,-9.5,143.5,67.0,76.5,,,DraftKings
-401913428,2026-12-31T23:00Z,Montana Grizzlies,Northern Colorado Bears,MONT,UNCO,-5.5,5.5,144.5,75.0,69.5,,,DraftKings
+401917388,2026-12-31T23:00Z,Long Beach State Beach,UC Irvine Anteaters,LBSU,UCI,9.5,-9.5,142.5,66.5,76.0,,,DraftKings
+401913428,2026-12-31T23:00Z,Montana Grizzlies,Northern Colorado Bears,MONT,UNCO,-5.5,5.5,142.5,74.0,68.5,,,DraftKings
 401905605,2026-12-31T23:00Z,Kennesaw State Owls,Western Kentucky Hilltoppers,KENN,WKU,1.5,-1.5,157.5,78.0,79.5,,,DraftKings
 401920583,2027-01-01T00:00Z,Butler Bulldogs,UConn Huskies,BTLR,CONN,9.5,-9.5,145.5,68.0,77.5,,,DraftKings
 401927753,2027-01-01T01:00Z,Wichita State Shockers,North Texas Mean Green,WICH,UNT,-9.5,9.5,146.5,78.0,68.5,,,DraftKings

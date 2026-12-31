@@ -2,7 +2,7 @@ event_id,commence_time,home_team,away_team,home_abbr,away_abbr,spread_home,sprea
 401932056,2026-12-31T18:00Z,Howard Bison,Bowie State Bulldogs,HOW,BOWE,,,,,,,,
 401926829,2026-12-31T18:00Z,Hampton Pirates,Regent Regent Royals,HAMP,RGNT,,,,,,,,
 401924709,2026-12-31T18:00Z,Columbia Lions,Sarah Lawrence Gryphons,COLU,SLC,,,,,,,,
-401911960,2026-12-31T18:00Z,Georgia State Panthers,Southern Miss Golden Eagles,GAST,USM,-7.5,7.5,148.5,78.0,70.5,,,Draft Kings
+401911960,2026-12-31T18:00Z,Georgia State Panthers,Southern Miss Golden Eagles,GAST,USM,-7.5,7.5,147.5,77.5,70.0,,,Draft Kings
 401911957,2026-12-31T18:00Z,App State Mountaineers,Troy Trojans,APP,TROY,-8.5,8.5,135.5,72.0,63.5,,,Draft Kings
 401905212,2026-12-31T18:00Z,Stony Brook Seawolves,Monmouth Hawks,STBK,MONM,-7.5,7.5,136.5,72.0,64.5,,,Draft Kings
 401929398,2026-12-31T19:00Z,Omaha Mavericks,Park University Gilbert Buccaneers,OMA,PUGB,,,,,,,,
@@ -44,7 +44,7 @@ event_id,commence_time,home_team,away_team,home_abbr,away_abbr,spread_home,sprea
 401927753,2027-01-01T01:00Z,Wichita State Shockers,North Texas Mean Green,WICH,UNT,-9.5,9.5,146.5,78.0,68.5,,,Draft Kings
 401924727,2027-01-01T01:00Z,Gonzaga Bulldogs,Cornell Big Red,GONZ,COR,-32.5,32.5,167.5,100.0,67.5,,,Draft Kings
 401911711,2027-01-01T01:30Z,Southern Indiana Screaming Eagles,Tennessee State Tigers,USI,TNST,8.5,-8.5,149.5,70.5,79.0,,,Draft Kings
-401917389,2027-01-01T02:00Z,California Baptist Lancers,UC Santa Barbara Gauchos,CBU,UCSB,9.5,-9.5,139.5,65.0,74.5,,,Draft Kings
+401917389,2027-01-01T02:00Z,California Baptist Lancers,UC Santa Barbara Gauchos,CBU,UCSB,8.5,-8.5,139.5,65.5,74.0,,,Draft Kings
 401913427,2027-01-01T02:00Z,Idaho Vandals,Utah Tech Trailblazers,IDHO,UTU,-6.5,6.5,154.5,80.5,74.0,,,Draft Kings
 401924865,2027-01-01T19:00Z,Quinnipiac Bobcats,Saint Peter's Peacocks,QUIN,SPU,,,,,,,,
 401924849,2027-01-01T19:00Z,Sacred Heart Pioneers,Niagara Purple Eagles,SHU,NIA,,,,,,,,

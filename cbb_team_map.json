@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-31T01:06:24.634775+00:00",
+ "updated": "2026-12-31T01:21:25.625985+00:00",
  "note": "dk_to_espn maps DraftKings team codes to the ESPN codes used in odds, game logs and DVP.",
  "dk_to_espn": {
   "BUTLE": "BTLR",

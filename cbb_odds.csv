@@ -60,9 +60,9 @@ event_id,commence_time,home_team,away_team,home_abbr,away_abbr,spread_home,sprea
 401929393,2026-12-31T19:00Z,North Dakota State Bison,Concordia (NE) Clippers,NDSU,CUNE,,,,,,,,
 401921113,2026-12-31T19:00Z,Bellarmine Knights,North Alabama Lions,BELL,UNA,-5.5,5.5,144.5,75.0,69.5,,,DraftKings
 401917960,2026-12-31T19:00Z,Queens University Royals,Austin Peay Governors,QUC,APSU,-6.5,6.5,163.5,85.0,78.5,,,DraftKings
-401917947,2026-12-31T19:00Z,Central Arkansas Bears,Florida Gulf Coast Eagles,CARK,FGCU,-7.5,7.5,154.5,81.0,73.5,,,DraftKings
+401917947,2026-12-31T19:00Z,Central Arkansas Bears,Florida Gulf Coast Eagles,CARK,FGCU,-7.5,7.5,155.5,81.5,74.0,,,DraftKings
 401911963,2026-12-31T19:00Z,Old Dominion Monarchs,UL Monroe Warhawks,ODU,ULM,-14.5,14.5,140.5,77.5,63.0,,,DraftKings
-401911961,2026-12-31T19:00Z,James Madison Dukes,Arkansas State Red Wolves,JMU,ARST,-3.5,3.5,160.5,82.0,78.5,,,DraftKings
+401911961,2026-12-31T19:00Z,James Madison Dukes,Arkansas State Red Wolves,JMU,ARST,-3.5,3.5,161.5,82.5,79.0,,,DraftKings
 401905215,2026-12-31T19:00Z,UNC Wilmington Seahawks,Campbell Fighting Camels,UNCW,CAM,-8.5,8.5,152.5,80.5,72.0,,,DraftKings
 401905214,2026-12-31T19:00Z,Elon Phoenix,North Carolina A&T Aggies,ELON,NCAT,-7.5,7.5,146.5,77.0,69.5,,,DraftKings
 401905213,2026-12-31T19:00Z,William & Mary Tribe,Drexel Dragons,W&M,DREX,-8.5,8.5,154.5,81.5,73.0,,,DraftKings
@@ -78,7 +78,7 @@ event_id,commence_time,home_team,away_team,home_abbr,away_abbr,spread_home,sprea
 401913430,2026-12-31T21:00Z,Weber State Wildcats,Northern Arizona Lumberjacks,WEB,NAU,3.5,-3.5,153.5,75.0,78.5,,,DraftKings
 401913429,2026-12-31T21:00Z,Montana State Bobcats,Portland State Vikings,MTST,PRST,-7.5,7.5,148.5,78.0,70.5,,,DraftKings
 401911962,2026-12-31T21:00Z,Marshall Thundering Herd,South Alabama Jaguars,MRSH,USA,-8.5,8.5,145.5,77.0,68.5,,,DraftKings
-401905603,2026-12-31T21:00Z,New Mexico State Aggies,Florida International Panthers,NMSU,FIU,-3.5,3.5,155.5,79.5,76.0,,,DraftKings
+401905603,2026-12-31T21:00Z,New Mexico State Aggies,Florida International Panthers,NMSU,FIU,-3.5,3.5,153.5,78.5,75.0,,,DraftKings
 401905211,2026-12-31T21:00Z,Charleston Cougars,Northeastern Huskies,COFC,NE,-7.5,7.5,163.5,85.5,78.0,,,DraftKings
 401911547,2026-12-31T21:30Z,Eastern Illinois Panthers,Southeast Missouri State Redhawks,EIU,SEMO,4.5,-4.5,141.5,68.5,73.0,,,DraftKings
 401929147,2026-12-31T22:00Z,San Diego State Aztecs,Life Pacific Warriors,SDSU,LPU,,,,,,,,

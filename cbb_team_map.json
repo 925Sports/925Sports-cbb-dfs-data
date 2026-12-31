@@ -1,35 +1,21 @@
 {
- "updated": "2026-12-31T21:51:23.056924+00:00",
+ "updated": "2026-12-31T22:06:16.539419+00:00",
  "note": "dk_to_espn maps DraftKings team codes to the ESPN codes used in odds, game logs and DVP.",
  "dk_to_espn": {
   "BEL": "BEL",
   "BUTLE": "BTLR",
-  "CHAR": "CLT",
-  "CRE": "CREI",
   "DRA": "DRA",
-  "FAU": "FAU",
-  "MARQ": "MARQ",
   "MURR": "MURR",
   "UCONN": "CONN",
-  "UIC": "UIC",
-  "UNT": "UNT",
-  "WICH": "WICH"
+  "UIC": "UIC"
  },
  "espn_to_dk": {
   "BTLR": "BUTLE",
-  "CLT": "CHAR",
-  "CONN": "UCONN",
-  "CREI": "CRE"
+  "CONN": "UCONN"
  },
  "by_date": {
   "2026-12-31|BUTLE": "BTLR",
-  "2026-12-31|CHAR": "CLT",
-  "2026-12-31|CRE": "CREI",
-  "2026-12-31|FAU": "FAU",
-  "2026-12-31|MARQ": "MARQ",
   "2026-12-31|UCONN": "CONN",
-  "2026-12-31|UNT": "UNT",
-  "2026-12-31|WICH": "WICH",
   "2027-01-01|BEL": "BEL",
   "2027-01-01|DRA": "DRA",
   "2027-01-01|MURR": "MURR",

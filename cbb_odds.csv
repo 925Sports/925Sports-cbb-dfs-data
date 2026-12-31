@@ -1,5 +1,4 @@
 event_id,commence_time,home_team,away_team,home_abbr,away_abbr,spread_home,spread_away,total,implied_home,implied_away,ml_home,ml_away,provider
-401911961,2026-12-31T19:00Z,James Madison Dukes,Arkansas State Red Wolves,JMU,ARST,,,,,,,,
 401920885,2026-12-31T20:00Z,UT Arlington Mavericks,Jacksonville Dolphins,UTA,JAX,,,,,,,,
 401917911,2026-12-31T20:00Z,Lipscomb Bisons,West Georgia Wolves,LIP,WGA,,,,,,,,
 401911959,2026-12-31T20:00Z,Georgia Southern Eagles,Louisiana Ragin' Cajuns,GASO,UL,,,,,,,,
@@ -25,12 +24,13 @@ event_id,commence_time,home_team,away_team,home_abbr,away_abbr,spread_home,sprea
 401917960,2026-12-31T19:00Z,Queens University Royals,Austin Peay Governors,QUC,APSU,,,,,,,,
 401917947,2026-12-31T19:00Z,Central Arkansas Bears,Florida Gulf Coast Eagles,CARK,FGCU,,,,,,,,
 401911963,2026-12-31T19:00Z,Old Dominion Monarchs,UL Monroe Warhawks,ODU,ULM,,,,,,,,
+401911961,2026-12-31T19:00Z,James Madison Dukes,Arkansas State Red Wolves,JMU,ARST,,,,,,,,
 401905215,2026-12-31T19:00Z,UNC Wilmington Seahawks,Campbell Fighting Camels,UNCW,CAM,,,,,,,,
 401905214,2026-12-31T19:00Z,Elon Phoenix,North Carolina A&T Aggies,ELON,NCAT,,,,,,,,
 401905213,2026-12-31T19:00Z,William & Mary Tribe,Drexel Dragons,W&M,DREX,,,,,,,,
 401911547,2026-12-31T21:30Z,Eastern Illinois Panthers,Southeast Missouri State Redhawks,EIU,SEMO,4.5,-4.5,139.5,67.5,72.0,,,DraftKings
 401929147,2026-12-31T22:00Z,San Diego State Aztecs,Life Pacific Warriors,SDSU,LPU,,,,,,,,
-401922259,2026-12-31T22:00Z,West Florida Argonauts,Eastern Kentucky Colonels,UWF,EKU,-1.5,1.5,148.5,75.0,73.5,,,DraftKings
+401922259,2026-12-31T22:00Z,West Florida Argonauts,Eastern Kentucky Colonels,UWF,EKU,1.5,-1.5,148.5,73.5,75.0,,,DraftKings
 401920582,2026-12-31T22:00Z,Creighton Bluejays,Marquette Golden Eagles,CREI,MARQ,-1.5,1.5,147.5,74.5,73.0,,,DraftKings
 401917387,2026-12-31T22:00Z,Cal State Fullerton Titans,UC San Diego Tritons,CSUF,UCSD,-6.5,6.5,165.5,86.0,79.5,,,DraftKings
 401917386,2026-12-31T22:00Z,UC Riverside Highlanders,Cal Poly Mustangs,UCR,CP,-1.5,1.5,162.5,82.0,80.5,,,DraftKings

@@ -1,5 +1,5 @@
 {
- "updated": "2027-01-01T20:51:21.538122+00:00",
+ "updated": "2027-01-01T21:06:24.339106+00:00",
  "note": "dk_to_espn maps DraftKings team codes to the ESPN codes used in odds, game logs and DVP.",
  "dk_to_espn": {
   "ARIZ": "ARIZ",
@@ -9,13 +9,11 @@
   "BAMA": "ALA",
   "BAY": "BAY",
   "BC": "BC",
-  "BEL": "BEL",
   "BYU": "BYU",
   "CAL": "CAL",
   "CINCY": "CIN",
   "CLEM": "CLEM",
   "DPU": "DEP",
-  "DRA": "DRA",
   "DUKE": "DUKE",
   "GT": "GT",
   "IL": "ILL",
@@ -30,7 +28,6 @@
   "MIZZ": "MIZ",
   "MSST": "MSST",
   "MSU": "MSU",
-  "MURR": "MURR",
   "NCST": "NCSU",
   "NEB": "NEB",
   "OSU": "OSU",
@@ -53,7 +50,6 @@
   "UF": "FLA",
   "UGA": "UGA",
   "UH": "HOU",
-  "UIC": "UIC",
   "UK": "UK",
   "UL": "UL",
   "UMD": "MD",
@@ -84,10 +80,6 @@
   "WIS": "WISC"
  },
  "by_date": {
-  "2027-01-01|BEL": "BEL",
-  "2027-01-01|DRA": "DRA",
-  "2027-01-01|MURR": "MURR",
-  "2027-01-01|UIC": "UIC",
   "2027-01-02|ARIZ": "ARIZ",
   "2027-01-02|ARK": "ARK",
   "2027-01-02|ASU": "ASU",

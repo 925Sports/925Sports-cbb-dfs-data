@@ -1,6 +1,5 @@
 event_id,commence_time,home_team,away_team,home_abbr,away_abbr,spread_home,spread_away,total,implied_home,implied_away,ml_home,ml_away,provider
 401920583,2027-01-01T00:00Z,Butler Bulldogs,UConn Huskies,BTLR,CONN,,,,,,,,
-401917386,2026-12-31T22:00Z,UC Riverside Highlanders,Cal Poly Mustangs,UCR,CP,,,,,,,,
 401927752,2026-12-31T23:00Z,Florida Atlantic Owls,Charlotte 49ers,FAU,CLT,,,,,,,,
 401917388,2026-12-31T23:00Z,Long Beach State Beach,UC Irvine Anteaters,LBSU,UCI,,,,,,,,
 401913428,2026-12-31T23:00Z,Montana Grizzlies,Northern Colorado Bears,MONT,UNCO,,,,,,,,
@@ -39,6 +38,7 @@ event_id,commence_time,home_team,away_team,home_abbr,away_abbr,spread_home,sprea
 401922259,2026-12-31T22:00Z,West Florida Argonauts,Eastern Kentucky Colonels,UWF,EKU,,,,,,,,
 401920582,2026-12-31T22:00Z,Creighton Bluejays,Marquette Golden Eagles,CREI,MARQ,,,,,,,,
 401917387,2026-12-31T22:00Z,Cal State Fullerton Titans,UC San Diego Tritons,CSUF,UCSD,,,,,,,,
+401917386,2026-12-31T22:00Z,UC Riverside Highlanders,Cal Poly Mustangs,UCR,CP,,,,,,,,
 401913426,2026-12-31T22:00Z,Eastern Washington Eagles,Southern Utah Thunderbirds,EWU,SUU,,,,,,,,
 401905604,2026-12-31T22:00Z,Jacksonville State Gamecocks,Middle Tennessee Blue Raiders,JXST,MTSU,,,,,,,,
 401927753,2027-01-01T01:00Z,Wichita State Shockers,North Texas Mean Green,WICH,UNT,-9.5,9.5,146.5,78.0,68.5,,,DraftKings
@@ -46,7 +46,7 @@ event_id,commence_time,home_team,away_team,home_abbr,away_abbr,spread_home,sprea
 401911711,2027-01-01T01:30Z,Southern Indiana Screaming Eagles,Tennessee State Tigers,USI,TNST,9.5,-9.5,150.5,70.5,80.0,,,DraftKings
 401917389,2027-01-01T02:00Z,California Baptist Lancers,UC Santa Barbara Gauchos,CBU,UCSB,9.5,-9.5,140.5,65.5,75.0,,,DraftKings
 401913427,2027-01-01T02:00Z,Idaho Vandals,Utah Tech Trailblazers,IDHO,UTU,-6.5,6.5,155.5,81.0,74.5,,,DraftKings
-401924865,2027-01-01T19:00Z,Quinnipiac Bobcats,Saint Peter's Peacocks,QUIN,SPU,-3.5,3.5,131.5,67.5,64.0,,,DraftKings
+401924865,2027-01-01T19:00Z,Quinnipiac Bobcats,Saint Peter's Peacocks,QUIN,SPU,-3.5,3.5,132.5,68.0,64.5,,,DraftKings
 401924849,2027-01-01T19:00Z,Sacred Heart Pioneers,Niagara Purple Eagles,SHU,NIA,-4.5,4.5,154.5,79.5,75.0,,,DraftKings
 401924783,2027-01-01T19:00Z,Manhattan Jaspers,Merrimack Warriors,MAN,MRMK,3.5,-3.5,134.5,65.5,69.0,,,DraftKings
 401924034,2027-01-01T19:00Z,South Carolina Upstate Spartans,UNC Asheville Bulldogs,UPST,UNCA,,,,,,,,

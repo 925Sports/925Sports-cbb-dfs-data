@@ -76,7 +76,26 @@ th { background:var(--card2); color:var(--aqua); position:sticky; top:0; text-al
 td { padding:0.38rem 0.45rem; border-bottom:1px solid var(--border); vertical-align:middle; }
 .pool-wrap, .lineups-wrap, .cs-wrap, .lab-wrap { max-height:560px; overflow:auto; }
 .tag { font-size:0.62rem; font-weight:700; padding:1px 5px; border-radius:4px; margin-left:4px; }
-.tag.q { background:#fbbf24; color:#1a1404; } .tag.d { background:#f97316; color:#1a1404; } .tag.o { background:#ef4444; color:#fff; } .tag.s { background:#134e4a; color:#99f6e4; } .tag.hot { background:#14532d; color:#86efac; } .tag.cold { background:#7f1d1d; color:#fecaca; }
+.tag.q { background:#fbbf24; color:#1a1404; } .tag.d { background:#f97316; color:#1a1404; } .tag.o { background:#ef4444; color:#fff; } .tag.lo { background:#fb923c; color:#1c1104; }
+.inj-bar { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:0.65rem; margin-bottom:0.85rem; }
+.inj-pills { display:flex; flex-wrap:wrap; gap:0.45rem; }
+.inj-pill { padding:0.25rem 0.6rem; border-radius:999px; font-size:0.76rem; font-weight:700; border:1px solid var(--border); background:var(--card2); color:var(--text); }
+.inj-pill.out { border-color:rgba(239,68,68,.55); color:#fca5a5; }
+.inj-pill.lo { border-color:rgba(251,146,60,.55); color:#fdba74; }
+.inj-pill.q { border-color:rgba(251,191,36,.55); color:#fde68a; }
+[data-theme="light"] .inj-pill.out { color:#b91c1c; } [data-theme="light"] .inj-pill.lo { color:#c2410c; } [data-theme="light"] .inj-pill.q { color:#92400e; }
+.inj-controls { display:flex; flex-wrap:wrap; align-items:center; gap:0.45rem; }
+.inj-controls input { padding:0.32rem 0.6rem; border-radius:8px; border:1px solid var(--border); background:var(--card2); color:var(--text); font-size:0.8rem; min-width:170px; }
+.inj-grid { display:grid; grid-template-columns:repeat(auto-fill, minmax(310px, 1fr)); gap:0.75rem; }
+.inj-card { border:1px solid var(--border); border-radius:12px; background:var(--card2); overflow:hidden; }
+.inj-card-hd { display:flex; align-items:center; justify-content:space-between; padding:0.5rem 0.75rem; border-bottom:1px solid var(--border); font-weight:800; font-size:0.85rem; }
+.inj-card-hd .inj-cnt { font-size:0.72rem; font-weight:700; color:var(--muted); }
+.inj-row { display:flex; align-items:flex-start; justify-content:space-between; gap:0.5rem; padding:0.5rem 0.75rem; border-bottom:1px solid rgba(148,163,184,.12); font-size:0.8rem; }
+.inj-row:last-child { border-bottom:none; }
+.inj-row-main { min-width:0; flex:1; }
+.inj-row-top { display:flex; align-items:center; flex-wrap:wrap; gap:0.35rem; }
+.inj-row-note { font-size:0.73rem; color:var(--muted); margin-top:0.2rem; line-height:1.35; }
+.inj-src { font-size:0.65rem; font-weight:700; padding:0.1rem 0.4rem; border-radius:6px; background:rgba(148,163,184,.16); color:var(--muted); text-transform:uppercase; letter-spacing:0.03em; } .tag.s { background:#134e4a; color:#99f6e4; } .tag.hot { background:#14532d; color:#86efac; } .tag.cold { background:#7f1d1d; color:#fecaca; }
 .high-value { color:var(--good); font-weight:700; } .low-value { color:var(--bad); font-weight:600; }
 .val-7 { color:#38bdf8; font-weight:700; } .val-6 { color:#4ade80; font-weight:700; }
 .val-5 { color:#fbbf24; font-weight:600; } .val-4 { color:#f87171; font-weight:600; }
@@ -1542,6 +1561,7 @@ body.setup-open { overflow:hidden; }
   <button class="tab" type="button" data-tab="cheatsheet">Cheat Sheet</button>
   <button class="tab" type="button" data-tab="slate">Slate Preview</button>
   <button class="tab" type="button" data-tab="game">Game Preview</button>
+  <button class="tab" type="button" data-tab="injuries">Injury Report</button>
   <button class="tab" type="button" data-tab="dvp">DVP</button>
   <button class="tab" type="button" data-tab="onoff" hidden>On/Off</button>
   <button class="tab" type="button" data-tab="stacks">Stacks Lab</button>
@@ -1908,7 +1928,8 @@ body.setup-open { overflow:hidden; }
     <div class="note" id="spLabel" style="margin-bottom:0.45rem;">Script board for this slate. A name opens the player card. Open a game to see the expected lineup.</div>
     <div id="slatePreview"></div>
   </div></div></div>
-  <div id="tab-game" style="display:none;"><div class="card"><div class="card-header">Game preview</div><div class="card-body">
+  <div id="tab-injuries" style="display:none;"><div class="card"><div class="card-header"><span>CBB Injury Report</span><span class="note" id="injMeta" style="margin:0;font-weight:500;"></span></div><div class="card-body"><div id="injuriesContent"><p class="note">Loading injury report…</p></div></div></div></div>
+<div id="tab-game" style="display:none;"><div class="card"><div class="card-header">Game preview</div><div class="card-body">
     <div class="gp-toolbar">
       <label>Sort games
         <select id="gpSort">
@@ -3755,6 +3776,8 @@ const STATS_URL = "https://raw.githubusercontent.com/925Sports/925Sports-cbb-dfs
 const SHEET_MIN_URL = "https://docs.google.com/spreadsheets/d/e/2PACX-1vSlih5zVh4Cc8lD9adZlavkQ3cGIRubL0likj4LYyhuTtdpnnZ-BodsJVBCiQa2HC8kkSNYfGaywd6P/pub?gid=286321000&single=true&output=csv";
 const LOG_URL = "https://raw.githubusercontent.com/925Sports/925Sports-cbb-dfs-data/main/cbb_game_log.csv";
 const DVP_URL = "https://raw.githubusercontent.com/925Sports/925Sports-cbb-dfs-data/main/cbb_dvp.csv";
+const INJURIES_URL = "https://raw.githubusercontent.com/925Sports/925Sports-cbb-dfs-data/main/cbb_injuries.csv";
+let injuryRowsAll = []; let injuriesScope = "slate"; let injuriesSearch = ""; let injuriesLoaded = false;
 const STARTERS_URL = "";
 const ONOFF_URL = "";
 const ODDS_FALLBACK_URLS = [
@@ -4368,15 +4391,17 @@ function tagPills(p) {
   if (t.exp === t.role) return role;
   return role + `<span class="ptag ${cls(t.exp)}" data-tip="${esc(t.why)}">${esc(t.exp)}</span>`;
 }
-function injuryTag(s) {
+function injuryTag(s, note) {
   const u = String(s || "").toUpperCase();
   if (!u) return "";
-  if (u.includes("OUT") || u === "O") return '<span class="tag o">OUT</span>';
-  if (u.includes("DOUBT")) return '<span class="tag d">D</span>';
-  if (u === "Q") return '<span class="tag q">Q</span>';
-  if (u.includes("QUESTION") || u.includes("DAY-TO-DAY") || u.includes("DAY TO DAY")) return '<span class="tag q">DTD</span>';
-  if (u === "GTD" || u.includes("GAME TIME") || u.includes("GAME-TIME")) return '<span class="tag q">GTD</span>';
-  if (u.includes("IR")) return '<span class="tag o">IR</span>';
+  const tip = note ? ' title="' + esc(note) + '"' : "";
+  if (u.includes("LIKELY OUT")) return '<span class="tag lo"' + tip + '>LIKELY OUT</span>';
+  if (u.includes("OUT") || u === "O") return '<span class="tag o"' + tip + '>OUT</span>';
+  if (u.includes("DOUBT")) return '<span class="tag d"' + tip + '>D</span>';
+  if (u === "Q") return '<span class="tag q"' + tip + '>Q</span>';
+  if (u.includes("QUESTION") || u.includes("DAY-TO-DAY") || u.includes("DAY TO DAY")) return '<span class="tag q"' + tip + '>Q</span>';
+  if (u === "GTD" || u.includes("GAME TIME") || u.includes("GAME-TIME")) return '<span class="tag q"' + tip + '>GTD</span>';
+  if (u.includes("IR")) return '<span class="tag o"' + tip + '>IR</span>';
   return "";
 }
 // The more severe of several status strings: out beats questionable beats anything else.
@@ -4972,7 +4997,7 @@ function ovRefresh() {
 }
 function ovTagHtml(p) {
   const mode = ovMode(p);
-  if (mode === "auto") return injuryTag(p.injury);
+  if (mode === "auto") return injuryTag(p.injury, p.injuryNote);
   const feed = ovFeedStatus(p) || "active";
   return '<span class="tag wi" data-tip="What-if override. Feed status: ' + esc(feed) + '.">' + (mode === "out" ? "OUT·WI" : "IN·WI") + '</span>';
 }
@@ -4988,7 +5013,7 @@ function ovSegHtml(p, big) {
 // Pool name cell: questionable, doubtful, out, or overridden players get the one-click control.
 function poolStatusHtml(p) {
   const feed = ovFeedStatus(p);
-  if (ovMode(p) === "auto" && !isQStatus(feed) && !isOutStatus(feed)) return injuryTag(p.injury);
+  if (ovMode(p) === "auto" && !isQStatus(feed) && !isOutStatus(feed)) return injuryTag(p.injury, p.injuryNote);
   return ovTagHtml(p) + ovSegHtml(p, false);
 }
 function ovStatusByName(name, team) {
@@ -5194,16 +5219,27 @@ function prettyReason(t) {
   const words = String(t || "").replace(/_/g, " ").trim();
   return words ? words.charAt(0).toUpperCase() + words.slice(1) : "";
 }
+function prettyInjSource(src) {
+  const s = String(src || "").toLowerCase();
+  if (!s) return "";
+  if (s.includes("inferred")) return "Inferred (Game Logs)";
+  if (s.includes("draftkings") && s.includes("+")) return "Confirmed + Slate";
+  if (s.includes("draftkings")) return "Slate Status";
+  return "Confirmed Report";
+}
 function statusNoteHtml(p) {
   const f = feedStatusInfo(p);
-  const status = f.status && !/^(active|healthy|available|none|probable)$/i.test(f.status) ? f.status : "";
-  if (!status && !f.reason) return "";
+  const rawSt = f.status || (p && p.injury) || "";
+  const status = rawSt && !/^(active|healthy|available|none|probable)$/i.test(rawSt) ? rawSt : "";
+  const note = (p && p.injuryNote) || f.injury || "";
+  if (!status && !f.reason && !note) return "";
   const outish = isOutStatus(status) || /^o$|out|inactive|injur|suspend/i.test(status + " " + (f.reason || ""));
   const cls = outish ? "out" : isQStatus(status) ? "q" : "";
   const parts = [];
-  [prettyReason(status), prettyReason(f.reason), f.injury].forEach((x) => { if (x && !parts.includes(x)) parts.push(x); });
-  const zero = f.fp <= 0 && !(p.proj > 0 && p._ovState === "active");
-  const text = (zero ? "<b>Projected 0:</b>" : "<b>Status:</b>") + esc(parts.join(" \u2014 "));
+  [prettyReason(status), prettyReason(f.reason), note].forEach((x) => { if (x && !parts.includes(x)) parts.push(x); });
+  const srcTag = prettyInjSource(p && p.injurySource);
+  const zero = (f.fp <= 0 || (p && p.proj <= 0)) && outish && !(p && p.proj > 0 && p._ovState === "active");
+  const text = (zero ? "<b>Projected 0:</b>" : "<b>Status:</b>") + esc(parts.join(" \u2014 ")) + (srcTag ? ' <span class="inj-src">' + esc(srcTag) + '</span>' : "");
   return '<div class="status-note ' + cls + '">' + text + '</div>';
 }
 function snapStat(k, v, sub, cls) {
@@ -6146,7 +6182,8 @@ async function loadData() {
       const salary = parseInt(r.Salary, 10) || 0;
       const feedMin = Number(fe.minutes) > 0 && Number(fe.minutes) <= 48 ? Math.round(Number(fe.minutes) * 10) / 10 : 0;
       const minutes = feedMinutes(s) || feedMin;
-      const feedStatus = /out|inactive|suspend/i.test(String(fe.status || "")) ? "OUT" : /question|gtd|game.?time/i.test(String(fe.status || "")) ? "Questionable" : "";
+      const _fs = String(fe.status || "");
+      const feedStatus = /likely.?out/i.test(_fs) ? "LIKELY OUT" : /out|inactive|suspend/i.test(_fs) ? "OUT" : /doubt/i.test(_fs) ? "DOUBTFUL" : /question|gtd|game.?time/i.test(_fs) ? "Questionable" : "";
       const injury = worstStatus(d.Status, s["Injury Status"], feedStatus);
       const spread = numOrZero(s.Spread);
       return {
@@ -6200,6 +6237,8 @@ async function loadData() {
         news: String(s.Comment || "").trim(),
         returnDate: String(s["EST. Return Date"] || "").trim(),
         injuryFeed: String(s["Injury Status"] || "").trim(),
+        injuryNote: String(s["Injury Note"] || fe.injury_note || "").trim(),
+        injurySource: String(s["Injury Source"] || fe.injury_source || "").trim(),
         phantom: false,
         rawProj: base,
         own: 0,
@@ -11276,15 +11315,110 @@ function renderHand() {
 document.querySelectorAll(".tab").forEach((t) => t.onclick = () => {
   document.querySelectorAll(".tab").forEach((x) => x.classList.remove("active"));
   t.classList.add("active");
-  ["builder", "cheatsheet", "slate", "game", "dvp", "onoff", "stacks", "leverage", "variations", "howto"].forEach((id) => {
+  ["builder", "cheatsheet", "slate", "game", "injuries", "dvp", "onoff", "stacks", "leverage", "variations", "howto"].forEach((id) => {
     document.getElementById("tab-" + id).style.display = t.dataset.tab === id ? "block" : "none";
   });
   if (t.dataset.tab === "howto" && t.scrollIntoView) { try { t.scrollIntoView({ inline: "nearest", block: "nearest", behavior: "smooth" }); } catch (e) {} }
+  if (t.dataset.tab === "injuries") { renderInjuries(); ensureInjuries().then(() => renderInjuries()); }
   if (t.dataset.tab === "variations") renderHand();
   if (t.dataset.tab === "dvp") { renderDvp(); ensureLogs().then(() => renderDvp()); }
   if (t.dataset.tab === "onoff") renderOnOff();
   if (t.dataset.tab === "leverage") renderLeverage();
 });
+
+
+// ---------- Injury Report tab ----------
+let injPromise = null;
+function ensureInjuries() {
+  if (injuriesLoaded) return Promise.resolve(injuryRowsAll);
+  if (injPromise) return injPromise;
+  const url = (location.hostname === "localhost" || location.hostname === "127.0.0.1") ? "./cbb_injuries.csv" : INJURIES_URL;
+  injPromise = fetch(cacheBust(url)).then((r) => r.ok ? r.text() : "").then((txt) => {
+    if (txt) injuryRowsAll = Papa.parse(txt, { header: true, skipEmptyLines: true }).data.filter((r) => r.player && r.status);
+    injuriesLoaded = true;
+    return injuryRowsAll;
+  }).catch(() => { injuriesLoaded = true; return injuryRowsAll; });
+  return injPromise;
+}
+function renderInjuries() {
+  const host = document.getElementById("injuriesContent");
+  const meta = document.getElementById("injMeta");
+  if (!host) return;
+  const curSlate = document.getElementById("slateSel") ? document.getElementById("slateSel").value : "";
+  const seenSlate = new Set();
+  const slateItems = [];
+  const slateTeams = new Set();
+  allRows.forEach((p) => {
+    if (curSlate && p.slate !== curSlate) return;
+    if (p.pos === "CPT") return;
+    if (p.team) slateTeams.add(String(p.team).toUpperCase());
+    if (!p.injury) return;
+    const k = String(p.team || "").toUpperCase() + "|" + playerKey(p.name);
+    if (seenSlate.has(k)) return;
+    seenSlate.add(k);
+    slateItems.push({
+      player: p.name, team: String(p.team || "").toUpperCase(), pos: p.pos || "",
+      status: p.injury, note: p.injuryNote || "", source: p.injurySource || "",
+      onSlate: true, salary: p.salary || 0,
+    });
+  });
+  const allItems = injuryRowsAll.map((r) => ({
+    player: r.player, team: String(r.team || "").toUpperCase(), pos: "",
+    status: r.status, note: r.note || r.injury || "", source: r.source || "",
+    onSlate: slateTeams.has(String(r.team || "").toUpperCase()), salary: 0,
+  }));
+  const items = injuriesScope === "all" ? (allItems.length ? allItems : slateItems) : slateItems;
+  const q = injuriesSearch.trim().toLowerCase();
+  const filtered = q ? items.filter((x) => (x.player + " " + x.team + " " + x.status + " " + x.note).toLowerCase().includes(q)) : items;
+  const cntOut = slateItems.filter((x) => isOutStatus(x.status) && !/likely/i.test(x.status)).length;
+  const cntLo = slateItems.filter((x) => /likely/i.test(x.status)).length;
+  const cntQ = slateItems.filter((x) => isQStatus(x.status)).length;
+  if (meta) meta.textContent = slateItems.length + " flagged on active slate" + (allItems.length ? " · " + allItems.length + " D-I total" : "");
+  const byTeam = new Map();
+  filtered.forEach((x) => {
+    const t = x.team || "OTHER";
+    if (!byTeam.has(t)) byTeam.set(t, []);
+    byTeam.get(t).push(x);
+  });
+  const teamsSorted = Array.from(byTeam.keys()).sort();
+  const cards = teamsSorted.map((t) => {
+    const list = byTeam.get(t).sort((a, b) => (isOutStatus(b.status) - isOutStatus(a.status)) || a.player.localeCompare(b.player));
+    const col = typeof teamColor === "function" ? teamColor(t) : "";
+    const hdStyle = col ? ' style="border-left:4px solid ' + col + ';"' : "";
+    const rowsHtml = list.map((x) => {
+      const nameHtml = x.onSlate ? nameBtn(x.player) : '<b>' + esc(x.player) + '</b>';
+      const srcLabel = prettyInjSource(x.source);
+      return '<div class="inj-row"><div class="inj-row-main"><div class="inj-row-top">' +
+        nameHtml + (x.pos ? '<span class="note" style="margin:0;font-size:0.72rem;">' + esc(x.pos) + '</span>' : '') +
+        injuryTag(x.status, x.note) +
+        (srcLabel ? '<span class="inj-src">' + esc(srcLabel) + '</span>' : '') +
+        '</div>' + (x.note ? '<div class="inj-row-note">' + esc(x.note) + '</div>' : '') +
+        '</div></div>';
+    }).join("");
+    return '<div class="inj-card"><div class="inj-card-hd"' + hdStyle + '><span>' + esc(t) + '</span><span class="inj-cnt">' + list.length + (list.length === 1 ? ' player' : ' players') + '</span></div>' + rowsHtml + '</div>';
+  }).join("");
+  host.innerHTML =
+    '<div class="inj-bar">' +
+      '<div class="inj-pills">' +
+        '<span class="inj-pill out">Slate OUT: ' + cntOut + '</span>' +
+        '<span class="inj-pill lo">Likely Out (Inferred): ' + cntLo + '</span>' +
+        '<span class="inj-pill q">Q / GTD: ' + cntQ + '</span>' +
+        '<span class="inj-pill">D-I Total: ' + allItems.length + '</span>' +
+      '</div>' +
+      '<div class="inj-controls">' +
+        '<div class="site-switch" role="group" aria-label="Injury scope">' +
+          '<button type="button" class="site-btn' + (injuriesScope === "slate" ? " on" : "") + '" data-injscope="slate">Active Slate (' + slateItems.length + ')</button>' +
+          '<button type="button" class="site-btn' + (injuriesScope === "all" ? " on" : "") + '" data-injscope="all">All D-I (' + allItems.length + ')</button>' +
+        '</div>' +
+        '<input type="search" id="injSearch" placeholder="Filter player or team…" value="' + esc(injuriesSearch) + '">' +
+      '</div>' +
+    '</div>' +
+    (cards ? '<div class="inj-grid">' + cards + '</div>' : '<p class="note">No flagged injuries match this filter.</p>');
+  host.querySelectorAll("[data-injscope]").forEach((b) => b.onclick = () => { injuriesScope = b.dataset.injscope; renderInjuries(); });
+  const inp = document.getElementById("injSearch");
+  if (inp) inp.oninput = (e) => { injuriesSearch = e.target.value; renderInjuries(); };
+  bindNames(host);
+}
 
 // ---------- How to Use tab ----------
 const HU_PLAYS = {

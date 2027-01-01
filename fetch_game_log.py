@@ -25,7 +25,7 @@ OUT_FILE = "cbb_game_log.csv"
 HEADERS_OUT = [
     "PLAYER", "TEAM", "MATCH UP", "GAME DATE", "W/L", "SCORE", "MIN",
     "PTS", "FGM", "FGA", "FG%", "3sPM", "3PA", "3P%", "FTM", "FTA", "FT%",
-    "OREB", "DREB", "REB", "AST", "STL", "BLK", "TOV", "PF", "Plus/Minus", "FP", "POS",
+    "OREB", "DREB", "REB", "AST", "STL", "BLK", "TOV", "PF", "Plus/Minus", "FP", "POS", "STARTER",
 ]
 
 SCOREBOARD_URL = (
@@ -158,6 +158,7 @@ def fetch_event_boxscore(ev_meta):
                     "Plus/Minus": "",
                     "FP": fp,
                     "POS": pos,
+                    "STARTER": 1 if ath.get("starter") else 0,
                 })
     return rows
 

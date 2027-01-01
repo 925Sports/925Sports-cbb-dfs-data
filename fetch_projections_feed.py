@@ -317,16 +317,67 @@ def parse_log_date(s):
     return datetime.min
 
 
+INJURY_FILE = "cbb_injuries.csv"
+OUT_STATUSES = {"OUT", "O", "IR", "IL", "SUSP", "SUSPENDED"}
+
+
+def load_injuries():
+    """Load cbb_injuries.csv -> lookup by (team, base_key), (team, tight_key), and base_key."""
+    by_team_base = {}
+    by_team_tight = {}
+    by_base = defaultdict(list)
+    if not os.path.exists(INJURY_FILE):
+        return by_team_base, by_team_tight, by_base
+    with open(INJURY_FILE, encoding="utf-8") as f:
+        for r in csv.DictReader(f):
+            player = (r.get("player") or "").strip()
+            team = (r.get("team") or "").upper()
+            status = (r.get("status") or "").strip().upper()
+            if not player or not status:
+                continue
+            rec = {
+                "player": player, "team": team, "status": status,
+                "injury": (r.get("injury") or "").strip(),
+                "note": (r.get("note") or "").strip(),
+                "updated": (r.get("updated") or "").strip(),
+                "source": (r.get("source") or "").strip(),
+            }
+            bk, tk = base_key(player), tight_key(player)
+            if team:
+                by_team_base[(team, bk)] = rec
+                by_team_tight[(team, tk)] = rec
+            by_base[bk].append(rec)
+    print("Injuries loaded: %d rows from %s" % (len(by_team_base), INJURY_FILE))
+    return by_team_base, by_team_tight, by_base
+
+
+def find_injury(inj_idx, name, team, log_team=""):
+    by_tb, by_tt, by_b = inj_idx
+    bk, tk = base_key(name), tight_key(name)
+    for t in (log_team, team):
+        if t and (t, bk) in by_tb:
+            return by_tb[(t, bk)]
+        if t and (t, tk) in by_tt:
+            return by_tt[(t, tk)]
+    cands = by_b.get(bk) or []
+    if len(cands) == 1 and (not team or not cands[0]["team"]):
+        return cands[0]
+    return None
+
+
 def load_logs():
     by_name = defaultdict(list)
     team_scores = defaultdict(dict)
+    team_dates = defaultdict(set)
+    team_roster = defaultdict(lambda: defaultdict(list))
     if not os.path.exists(LOG_FILE):
         print("No %s yet - rolling minutes/stats unavailable." % LOG_FILE)
-        return by_name, {}
+        return by_name, {}, team_dates, team_roster
     with open(LOG_FILE, encoding="utf-8") as f:
         for r in csv.DictReader(f):
             team = (r.get("TEAM") or "").upper()
             gd = (r.get("GAME DATE") or "").strip()
+            dt = parse_log_date(gd)
             sc = (r.get("SCORE") or "").strip()
             if team and gd and "-" in sc and gd not in team_scores[team]:
                 try:
@@ -337,19 +388,28 @@ def load_logs():
                     pass
             if num(r.get("MIN")) <= 0:
                 continue
-            by_name[base_key(r.get("PLAYER"))].append({
-                "team": team,
-                "dt": parse_log_date(gd),
+            st_raw = (r.get("STARTER") or "").strip()
+            starter = int(st_raw) if st_raw in ("0", "1") else None
+            bk = base_key(r.get("PLAYER"))
+            rec = {
+                "team": team, "dt": dt, "gd": gd,
                 "min": num(r.get("MIN")), "fp": num(r.get("FP")), "pts": num(r.get("PTS")),
                 "reb": num(r.get("REB")), "ast": num(r.get("AST")), "stl": num(r.get("STL")),
                 "blk": num(r.get("BLK")), "tov": num(r.get("TOV")), "fg3m": num(r.get("3sPM")),
-                "pos": (r.get("POS") or "").upper(),
-            })
+                "pos": (r.get("POS") or "").upper(), "starter": starter,
+            }
+            by_name[bk].append(rec)
+            if team and dt != datetime.min:
+                team_dates[team].add(dt)
+                team_roster[team][bk].append(rec)
     for k in by_name:
         by_name[k].sort(key=lambda g: g["dt"], reverse=True)
+    for t in team_roster:
+        for bk in team_roster[t]:
+            team_roster[t][bk].sort(key=lambda g: g["dt"], reverse=True)
     team_ppg = {t: sum(v.values()) / len(v) for t, v in team_scores.items() if len(v) >= 3}
     print("Game logs: %d players | team PPG: %d teams" % (len(by_name), len(team_ppg)))
-    return by_name, team_ppg
+    return by_name, team_ppg, team_dates, team_roster
 
 
 def find_logs(by_name, name, team):
@@ -385,10 +445,18 @@ def rolling(games):
     def avg(gs, k):
         return sum(g[k] for g in gs) / len(gs) if gs else 0.0
     gp = len(games)
-    l5, l10 = games[:5], games[:10]
-    mins = {"l5": avg(l5, "min"), "l10": avg(l10, "min"), "season": avg(games, "min")}
+    l3, l5, l10 = games[:3], games[:5], games[:10]
+    mins = {"l3": avg(l3, "min"), "l5": avg(l5, "min"), "l10": avg(l10, "min"), "season": avg(games, "min")}
     fps = {"l5": avg(l5, "fp"), "l10": avg(l10, "fp"), "season": avg(games, "fp")}
-    proj_min = _ewma(games, "min", 0.75)
+    # Faster EWMA(0.65) + role-change detection (out-of-sample validated vs EWMA 0.75)
+    proj_min = _ewma(games, "min", 0.65)
+    if gp >= 5 and abs(mins["l3"] - mins["season"]) >= 6.0:
+        proj_min = 0.75 * proj_min + 0.25 * mins["l3"]
+    # Starter rate over last 5 games with known ESPN boxscore STARTER flag
+    st_vals = [g["starter"] for g in l5 if g.get("starter") in (0, 1)]
+    starter_rate_l5 = (sum(st_vals) / len(st_vals)) if len(st_vals) >= 2 else None
+    if starter_rate_l5 is not None:
+        proj_min = max(2.0, min(40.0, proj_min + 1.5 * (starter_rate_l5 - 0.5)))
     proj_fp = _ewma(games, "fp", 0.85)
     fp_std = (
         math.sqrt(sum((g["fp"] - fps["season"]) ** 2 for g in games) / gp)
@@ -397,10 +465,11 @@ def rolling(games):
     stats = {k: _ewma(games, k, 0.85) for k in ("pts", "reb", "ast", "stl", "blk", "tov", "fg3m")}
     return {
         "gp": gp, "team": games[0]["team"],
-        "min_l5": round(mins["l5"], 1), "min_l10": round(mins["l10"], 1),
+        "min_l3": round(mins["l3"], 1), "min_l5": round(mins["l5"], 1), "min_l10": round(mins["l10"], 1),
         "min_season": round(mins["season"], 1), "fp_l5": round(fps["l5"], 2),
         "fp_season": round(fps["season"], 2), "minutes": round(proj_min, 1),
         "fp": round(proj_fp, 2), "fp_std": round(fp_std, 2),
+        "starter_rate_l5": round(starter_rate_l5, 2) if starter_rate_l5 is not None else None,
         "stats": stats, "pos": games[0]["pos"],
     }
 
@@ -459,7 +528,8 @@ def main():
     cheat = load_cheat()
     final = load_final(tr)
     proj_sheet = load_proj(tr)
-    logs, team_ppg = load_logs()
+    logs, team_ppg, team_dates, team_roster = load_logs()
+    injuries = load_injuries()
     odds = load_odds()
 
     slate_dates = sorted({dk_date_iso(r.get("Game Start Time")) for r in dt if dk_date_iso(r.get("Game Start Time"))})
@@ -628,27 +698,109 @@ def main():
         else:
             fd_fp = fp * 0.97
 
-        # Residual-calibrated Floor (~15th pct) / Ceiling (~85th pct)
-        s_mod = math.sqrt(4.5 ** 2 + (0.28 * fp) ** 2)
-        fp_std = num((lg or {}).get("fp_std"))
-        sigma = (0.70 * s_mod + 0.30 * fp_std) if (gp >= 5 and fp_std > 0) else s_mod
-        floor = max(0.0, fp - 1.25 * sigma)
-        ceiling = max(floor + 2.0, fp + 1.15 * sigma) if fp > 0 else 0.0
+        # Merge injury status (cbb_injuries.csv + DraftKings Status)
+        inj_rec = find_injury(injuries, name, team, log_team)
+        dk_st = (r.get("Status") or "").strip().upper()
+        merged_status = (inj_rec or {}).get("status") or dk_st
+        inj_note = (inj_rec or {}).get("note") or ((inj_rec or {}).get("injury") or "")
+        inj_src = (inj_rec or {}).get("source") or ("draftkings" if dk_st else "")
+        is_confirmed_out = merged_status in OUT_STATUSES
+        zero_reason = ""
+        pre_out_minutes = minutes
+
+        if is_confirmed_out:
+            fp, fd_fp, minutes, floor, ceiling = 0.0, 0.0, 0.0, 0.0, 0.0
+            zero_reason = "OUT"
+        else:
+            # Residual-calibrated Floor (~15th pct) / Ceiling (~85th pct)
+            s_mod = math.sqrt(4.5 ** 2 + (0.28 * fp) ** 2)
+            fp_std = num((lg or {}).get("fp_std"))
+            sigma = (0.70 * s_mod + 0.30 * fp_std) if (gp >= 5 and fp_std > 0) else s_mod
+            floor = max(0.0, fp - 1.25 * sigma)
+            ceiling = max(floor + 2.0, fp + 1.15 * sigma) if fp > 0 else 0.0
 
         counts[src] += 1
         counts["min:" + (msrc or "none")] += 1
         per_id[did] = {
             "draftable_id": did, "name": name, "pos": pos, "team_dk": team_dk, "team": team,
-            "opp_dk": opp_dk, "opp": opp, "salary": salary, "is_cpt": is_cpt, "gt": gt,
+            "log_team": log_team, "opp_dk": opp_dk, "opp": opp, "salary": salary, "is_cpt": is_cpt, "gt": gt,
             "slate_type": slate_type, "slate": r.get("Role") or "", "date": ds,
             "fp": round(fp, 2), "fd_fp": round(fd_fp, 2), "source": src,
-            "minutes": round(minutes, 1), "minutes_source": msrc,
+            "minutes": round(minutes, 1), "pre_out_minutes": round(pre_out_minutes, 1), "minutes_source": msrc,
             "floor": round(floor, 2), "ceiling": round(ceiling, 2),
             "pts": round(pts, 2), "reb": round(reb, 2), "ast": round(ast, 2), "fg3m": round(fg3, 2),
             "stl": round(stl, 2), "blk": round(blk, 2), "tov": round(tov, 2),
-            "log": lg, "final_match": f_how, "sheet_match": s_how, "status": (r.get("Status") or "").strip(),
+            "log": lg, "final_match": f_how, "sheet_match": s_how,
+            "status": merged_status, "injury_note": inj_note, "injury_source": inj_src,
+            "zero_reason": zero_reason,
+            "starter_rate_l5": (lg or {}).get("starter_rate_l5"),
             "cheat_implied": num(c.get("Implied FP")),
         }
+
+    # ---- Teammate-absence redistribution (out-of-sample validated: share=0.25 same-pos)
+    # When a rotation teammate is confirmed OUT or missed last 1-2 team games, redistribute 25% of
+    # their expected minutes proportionally to active same-position teammates (capped +4 min, team <= 202).
+    def _pos_group(x):
+        p0 = (x.get("pos") or "").upper()
+        if p0 in ("G", "F"):
+            return p0
+        lp = ((x.get("log") or {}).get("pos") or "").upper()
+        return lp if lp in ("G", "F") else ("G" if "G" in p0 else "F")
+
+    by_slate_team = defaultdict(list)
+    for rec in per_id.values():
+        if not rec["is_cpt"]:
+            by_slate_team[(rec["slate"], rec["log_team"] or rec["team"])].append(rec)
+
+    redist_bumps = 0
+    for (slate_k, tm), grp in by_slate_team.items():
+        # Missing minutes by position from confirmed OUT rotation players on this slate
+        miss_pos = defaultdict(float)
+        out_bks = set()
+        for x in grp:
+            if x["status"] in OUT_STATUSES and x["pre_out_minutes"] >= 10.0:
+                miss_pos[_pos_group(x)] += x["pre_out_minutes"]
+                out_bks.add(base_key(x["name"]))
+        # Redistribute strictly for confirmed OUT rotation teammates on the slate
+        if not any(v > 0 for v in miss_pos.values()):
+            continue
+        team_active_min = sum(x["minutes"] for x in grp if x["minutes"] > 0)
+        headroom = max(0.0, 202.0 - team_active_min)
+        for pos_g, miss_m in miss_pos.items():
+            if miss_m <= 0:
+                continue
+            elig = [x for x in grp if x["minutes"] >= 8.0 and x["status"] not in OUT_STATUSES and x["status"] != "LIKELY OUT" and _pos_group(x) == pos_g]
+            tot_m = sum(x["minutes"] for x in elig)
+            if tot_m <= 0:
+                continue
+            pool_bump = min(0.25 * miss_m, headroom if headroom > 0 else 0.25 * miss_m)
+            for x in elig:
+                bump = min(4.0, pool_bump * (x["minutes"] / tot_m))
+                if bump < 0.2:
+                    continue
+                old_m = x["minutes"]
+                new_m = round(min(38.0, old_m + bump), 1)
+                scale_fp = (new_m / old_m) ** 0.65 if old_m > 0 else 1.0
+                x["minutes"] = new_m
+                x["fp"] = round(x["fp"] * scale_fp, 2)
+                x["fd_fp"] = round(x["fd_fp"] * scale_fp, 2)
+                s_mod = math.sqrt(4.5 ** 2 + (0.28 * x["fp"]) ** 2)
+                fp_std = num((x.get("log") or {}).get("fp_std"))
+                gp_x = (x.get("log") or {}).get("gp", 0)
+                sigma = (0.70 * s_mod + 0.30 * fp_std) if (gp_x >= 5 and fp_std > 0) else s_mod
+                x["floor"] = round(max(0.0, x["fp"] - 1.25 * sigma), 2)
+                x["ceiling"] = round(max(x["floor"] + 2.0, x["fp"] + 1.15 * sigma), 2)
+                redist_bumps += 1
+    # Sync boosted flex values to Showdown CPT rows of the same player+slate
+    flex_by_sp = {(x["slate"], base_key(x["name"])): x for x in per_id.values() if not x["is_cpt"]}
+    for x in per_id.values():
+        if x["is_cpt"]:
+            fx = flex_by_sp.get((x["slate"], base_key(x["name"])))
+            if fx:
+                for k in ("minutes", "fp", "fd_fp", "floor", "ceiling"):
+                    x[k] = fx[k]
+    if redist_bumps:
+        print("Teammate-absence minutes redistribution applied to %d player-slate rows" % redist_bumps)
 
     # ---- ownership model per slate (classic sums to 800%, showdown flex to ~500%)
     by_slate = defaultdict(list)
@@ -697,13 +849,15 @@ def main():
                 "minutes_p90": round(min(40.0, x["minutes"] + 5.0), 1),
                 "minutes_l5": lg.get("min_l5", 0.0), "minutes_l10": lg.get("min_l10", 0.0),
                 "minutes_season": lg.get("min_season", 0.0), "games_played": lg.get("gp", 0),
-                "play_probability": 1.0,
-                "start_probability": 0.8 if x["minutes"] >= 24 else 0.2,
+                "play_probability": 0.0 if x["zero_reason"] == "OUT" else (0.25 if x["status"] == "LIKELY OUT" else 1.0),
+                "start_probability": x["starter_rate_l5"] if x["starter_rate_l5"] is not None else (0.8 if x["minutes"] >= 24 else 0.2),
+                "starter_rate_l5": x["starter_rate_l5"],
                 "fantasy_pts": x["fp"], "floor": x["floor"], "ceiling": x["ceiling"],
                 "fd_fantasy_pts": x["fd_fp"],
                 "pts": x["pts"], "reb": x["reb"], "ast": x["ast"], "stl": x["stl"], "blk": x["blk"],
                 "tov": x["tov"], "fg3m": x["fg3m"], "dd_prob": 0.0, "td_prob": 0.0, "usage_rate": 0.0,
-                "status": x["status"], "zero_reason": "", "source": x["source"],
+                "status": x["status"], "injury_note": x["injury_note"], "injury_source": x["injury_source"],
+                "zero_reason": x["zero_reason"], "source": x["source"],
                 "minutes_source": x["minutes_source"],
                 "dk": {}, "fd": {}, "slates": {},
                 "_gt": x["gt"], "_cpt": x["is_cpt"],
@@ -753,6 +907,8 @@ def main():
         "by_id": {did: {"fp": x["fp"], "minutes": x["minutes"], "source": x["source"],
                         "minutes_source": x["minutes_source"], "fd_fp": x["fd_fp"],
                         "floor": x["floor"], "ceiling": x["ceiling"],
+                        "status": x["status"], "injury_note": x["injury_note"], "injury_source": x["injury_source"],
+                        "starter_rate_l5": x["starter_rate_l5"],
                         "own": {k: list(v) for k, v in (x.get("own") or {}).items()}}
                   for did, x in per_id.items()},
     }

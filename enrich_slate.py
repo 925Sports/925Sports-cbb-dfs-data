@@ -41,6 +41,7 @@ HEADERS = [
     "Floor", "Ceiling", "DraftKings", "FanDuel", "Spread", "O/U", "Fav", "Team Total",
     "Ownership", "Cash Ownership", "Headshot URL", "Game Start Time", "Tournament",
     "Injury Status", "DVP Rank", "DvP Projection", "Source", "Minutes Source",
+    "Injury Note", "Injury Source", "Starter Rate L5",
 ]
 
 
@@ -221,11 +222,19 @@ def main():
 
         b = by_id.get(did) or {}
         n = by_name.get(bk) or {}
-        fp = num(b.get("fp")) or num(n.get("fantasy_pts"))
-        fd_fp = num(b.get("fd_fp")) or num(n.get("fd_fantasy_pts"))
-        minutes = num(b.get("minutes")) or num(n.get("minutes"))
-        floor = num(b.get("floor")) or num(n.get("floor"))
-        ceiling = num(b.get("ceiling")) or num(n.get("ceiling"))
+        inj_status = (b.get("status") or n.get("status") or r.get("Status") or "").strip()
+        inj_note = (b.get("injury_note") or n.get("injury_note") or "").strip()
+        inj_source = (b.get("injury_source") or n.get("injury_source") or "").strip()
+        sr5 = b.get("starter_rate_l5") if b.get("starter_rate_l5") is not None else n.get("starter_rate_l5")
+        is_out = inj_status.upper() in ("OUT", "O", "IR", "IL", "SUSP", "SUSPENDED")
+        if is_out:
+            fp, fd_fp, minutes, floor, ceiling = 0.0, 0.0, 0.0, 0.0, 0.0
+        else:
+            fp = num(b.get("fp")) or num(n.get("fantasy_pts"))
+            fd_fp = num(b.get("fd_fp")) or num(n.get("fd_fantasy_pts"))
+            minutes = num(b.get("minutes")) or num(n.get("minutes"))
+            floor = num(b.get("floor")) or num(n.get("floor"))
+            ceiling = num(b.get("ceiling")) or num(n.get("ceiling"))
         c = cheat.get(did) or {}
 
         own = b.get("own") or {}
@@ -318,11 +327,14 @@ def main():
             "Headshot URL": r.get("Player Image") or "",
             "Game Start Time": r.get("Game Start Time") or "",
             "Tournament": game,
-            "Injury Status": r.get("Status") or "",
+            "Injury Status": inj_status,
             "DVP Rank": rank,
             "DvP Projection": dvp_proj,
             "Source": b.get("source") or n.get("source") or "",
             "Minutes Source": b.get("minutes_source") or n.get("minutes_source") or "",
+            "Injury Note": inj_note,
+            "Injury Source": inj_source,
+            "Starter Rate L5": fmt(sr5, 2) if sr5 is not None else "",
         })
 
     # Game-level odds: when live odds are missing, a sheet line on any player in the game

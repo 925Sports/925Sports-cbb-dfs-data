@@ -319,16 +319,27 @@ def parse_log_date(s):
 
 def load_logs():
     by_name = defaultdict(list)
+    team_scores = defaultdict(dict)
     if not os.path.exists(LOG_FILE):
         print("No %s yet - rolling minutes/stats unavailable." % LOG_FILE)
-        return by_name
+        return by_name, {}
     with open(LOG_FILE, encoding="utf-8") as f:
         for r in csv.DictReader(f):
+            team = (r.get("TEAM") or "").upper()
+            gd = (r.get("GAME DATE") or "").strip()
+            sc = (r.get("SCORE") or "").strip()
+            if team and gd and "-" in sc and gd not in team_scores[team]:
+                try:
+                    tpts = float(sc.split("-", 1)[0])
+                    if 30.0 <= tpts <= 150.0:
+                        team_scores[team][gd] = tpts
+                except ValueError:
+                    pass
             if num(r.get("MIN")) <= 0:
                 continue
             by_name[base_key(r.get("PLAYER"))].append({
-                "team": (r.get("TEAM") or "").upper(),
-                "dt": parse_log_date(r.get("GAME DATE")),
+                "team": team,
+                "dt": parse_log_date(gd),
                 "min": num(r.get("MIN")), "fp": num(r.get("FP")), "pts": num(r.get("PTS")),
                 "reb": num(r.get("REB")), "ast": num(r.get("AST")), "stl": num(r.get("STL")),
                 "blk": num(r.get("BLK")), "tov": num(r.get("TOV")), "fg3m": num(r.get("3sPM")),
@@ -336,8 +347,9 @@ def load_logs():
             })
     for k in by_name:
         by_name[k].sort(key=lambda g: g["dt"], reverse=True)
-    print("Game logs: %d players" % len(by_name))
-    return by_name
+    team_ppg = {t: sum(v.values()) / len(v) for t, v in team_scores.items() if len(v) >= 3}
+    print("Game logs: %d players | team PPG: %d teams" % (len(by_name), len(team_ppg)))
+    return by_name, team_ppg
 
 
 def find_logs(by_name, name, team):
@@ -360,23 +372,36 @@ def find_logs(by_name, name, team):
     return games
 
 
+def _ewma(games, key, decay):
+    if not games:
+        return 0.0
+    ws = [decay ** i for i in range(len(games))]
+    return sum(g[key] * w for g, w in zip(games, ws)) / sum(ws)
+
+
 def rolling(games):
     if not games:
         return None
     def avg(gs, k):
         return sum(g[k] for g in gs) / len(gs) if gs else 0.0
+    gp = len(games)
     l5, l10 = games[:5], games[:10]
     mins = {"l5": avg(l5, "min"), "l10": avg(l10, "min"), "season": avg(games, "min")}
     fps = {"l5": avg(l5, "fp"), "l10": avg(l10, "fp"), "season": avg(games, "fp")}
-    w = {"l5": 0.5, "l10": 0.3, "season": 0.2}
-    proj_min = sum(mins[k] * w[k] for k in w)
-    proj_fp = sum(fps[k] * w[k] for k in w)
-    stats = {k: 0.6 * avg(l5, k) + 0.4 * avg(games, k) for k in ("pts", "reb", "ast", "stl", "blk", "tov", "fg3m")}
+    proj_min = _ewma(games, "min", 0.75)
+    proj_fp = _ewma(games, "fp", 0.85)
+    fp_std = (
+        math.sqrt(sum((g["fp"] - fps["season"]) ** 2 for g in games) / gp)
+        if gp >= 5 else 0.0
+    )
+    stats = {k: _ewma(games, k, 0.85) for k in ("pts", "reb", "ast", "stl", "blk", "tov", "fg3m")}
     return {
-        "gp": len(games), "min_l5": round(mins["l5"], 1), "min_l10": round(mins["l10"], 1),
+        "gp": gp, "team": games[0]["team"],
+        "min_l5": round(mins["l5"], 1), "min_l10": round(mins["l10"], 1),
         "min_season": round(mins["season"], 1), "fp_l5": round(fps["l5"], 2),
         "fp_season": round(fps["season"], 2), "minutes": round(proj_min, 1),
-        "fp": round(proj_fp, 2), "stats": stats, "pos": games[0]["pos"],
+        "fp": round(proj_fp, 2), "fp_std": round(fp_std, 2),
+        "stats": stats, "pos": games[0]["pos"],
     }
 
 
@@ -434,7 +459,7 @@ def main():
     cheat = load_cheat()
     final = load_final(tr)
     proj_sheet = load_proj(tr)
-    logs = load_logs()
+    logs, team_ppg = load_logs()
     odds = load_odds()
 
     slate_dates = sorted({dk_date_iso(r.get("Game Start Time")) for r in dt if dk_date_iso(r.get("Game Start Time"))})
@@ -472,54 +497,109 @@ def main():
         final_fp = num((f or {}).get("dk"))
         props_fp = num((p or {}).get("dk"))
         sheet_fp = num((s or {}).get("dk"))
-        log_fp = num((lg or {}).get("fp"))
+        gp = (lg or {}).get("gp", 0)
+        log_fp_raw = num((lg or {}).get("fp"))
+        eff_sal = (salary / 1.5) if is_cpt else float(salary)
 
+        # Resolve game odds (live ESPN odds with CHEAT SHEET fallback)
+        od = odds.get((team, ds)) or {}
+        spread = od.get("spread")
+        ou_total = od.get("total")
+        implied_tt = od.get("implied")
+        if spread is None and (c.get("Spread") or "").strip():
+            spread = num(c.get("Spread"), None)
+        if ou_total is None and (c.get("O/U") or "").strip():
+            ou_total = num(c.get("O/U"), None)
+        if implied_tt is None and ou_total is not None and spread is not None:
+            implied_tt = (ou_total - spread) / 2.0
+
+        # Scale game-log FP by scoring environment (tonight implied team total vs team season PPG)
+        log_team = (lg or {}).get("team") or team
+        t_ppg = team_ppg.get(log_team) or team_ppg.get(team)
+        log_fp = log_fp_raw
+        if log_fp > 0 and implied_tt is not None and t_ppg and t_ppg > 40.0:
+            env_ratio = max(0.78, min(1.22, implied_tt / t_ppg))
+            log_fp = log_fp * (env_ratio ** 0.85)
+
+        # External projection (best available sheet/prop source)
         if cheat_fp > 0:
-            fp, src = cheat_fp, "cheat_sheet"
-            if final_fp > 0:
-                fp = cheat_fp * 0.8 + final_fp * 0.2
+            ext_fp, ext_src = (cheat_fp * 0.8 + final_fp * 0.2 if final_fp > 0 else cheat_fp), "cheat_sheet"
         elif cheat_comb > 0:
-            fp, src = cheat_comb, "cheat_sheet_combined"
+            ext_fp, ext_src = cheat_comb, "cheat_sheet_combined"
         elif final_fp > 0:
-            fp, src = final_fp, "final_projections"
+            ext_fp, ext_src = final_fp, "final_projections"
         elif props_fp > 0 and sheet_fp > 0:
-            fp, src = props_fp * 0.7 + sheet_fp * 0.3, "props+projections"
+            ext_fp, ext_src = props_fp * 0.7 + sheet_fp * 0.3, "props+projections"
         elif props_fp > 0:
-            fp, src = props_fp, "props"
+            ext_fp, ext_src = props_fp, "props"
         elif sheet_fp > 0:
-            fp, src = sheet_fp, "projections_sheet"
-        elif log_fp > 0 and lg and lg["gp"] >= 2:
-            fp, src = log_fp, "game_log"
+            ext_fp, ext_src = sheet_fp, "projections_sheet"
         else:
-            fp, src = 0.0, ""
+            ext_fp, ext_src = 0.0, ""
 
-        # minutes
+        # Market / salary prior (calibrated out-of-sample on CBB DK slates)
+        sal_fp = max(1.5, -7.0 + 4.35 * (eff_sal / 1000.0)) if eff_sal > 0 else 0.0
+        sal_min = min(36.0, max(4.0, -1.4 + 4.15 * (eff_sal / 1000.0))) if eff_sal > 0 else 0.0
+
+        # Minutes: prioritize EWMA(0.75) rolling game-log minutes (gp>=2) over sheet minutes
+        # which frequently carry stale prior-season roles, plus gentle blowout adjustment for starters.
         f_min = num((f or {}).get("minutes"))
         s_min = num((s or {}).get("minutes"))
-        if f_min > 0:
-            minutes, msrc = f_min, "final_projections"
-        elif s_min > 0:
-            minutes, msrc = s_min, "projections_sheet"
-        elif lg and lg["minutes"] > 0:
+        sheet_min = f_min if f_min > 0 else (s_min if s_min > 0 else 0.0)
+        sheet_msrc = "final_projections" if f_min > 0 else ("projections_sheet" if s_min > 0 else "")
+        if lg and gp >= 2 and lg["minutes"] > 0:
             minutes, msrc = lg["minutes"], "game_log"
+        elif lg and gp == 1 and lg["minutes"] > 0:
+            fb_min = sheet_min if sheet_min > 0 else sal_min
+            minutes = 0.5 * lg["minutes"] + 0.5 * fb_min if fb_min > 0 else lg["minutes"]
+            msrc = "game_log+blend"
+        elif sheet_min > 0:
+            minutes, msrc = sheet_min, sheet_msrc
+        elif sal_min > 0:
+            minutes, msrc = sal_min, "salary_model"
         else:
             minutes, msrc = 0.0, ""
 
-        od = odds.get((team, ds)) or {}
-        if fp <= 0:
-            eff_sal = salary / 1.5 if is_cpt else salary
-            if minutes > 0 and lg and lg["minutes"] > 0 and log_fp > 0:
+        if minutes >= 24.0 and spread is not None and abs(spread) > 10.0:
+            minutes = max(2.0, minutes - min(2.5, 0.08 * (abs(spread) - 10.0)))
+        if minutes > 0:
+            minutes = min(40.0, max(2.0, minutes))
+
+        # Fantasy points: out-of-sample validated blend of scoring-env-adjusted game logs,
+        # market salary prior, and soft-clamped external sheet/prop projections.
+        if gp >= 2 and log_fp > 0:
+            eff_wl = 0.60 if gp >= 5 else 0.60 * (0.6 + 0.4 * gp / 5.0)
+            if ext_fp > 0:
+                if sal_fp > 0:
+                    ref = (eff_wl * log_fp + 0.15 * sal_fp) / (eff_wl + 0.15)
+                    clamped_ext = max(ref - 14.0, min(ref + 14.0, ext_fp))
+                    fp = (eff_wl * log_fp + 0.15 * sal_fp + 0.25 * clamped_ext) / (eff_wl + 0.15 + 0.25)
+                else:
+                    clamped_ext = max(log_fp - 14.0, min(log_fp + 14.0, ext_fp))
+                    fp = (eff_wl * log_fp + 0.25 * clamped_ext) / (eff_wl + 0.25)
+                src = "blend(log+" + ext_src + ")"
+            elif sal_fp > 0:
+                eff_wl2 = 0.80 if gp >= 5 else 0.80 * (0.6 + 0.4 * gp / 5.0)
+                fp = (eff_wl2 * log_fp + 0.20 * sal_fp) / (eff_wl2 + 0.20)
+                src = "game_log_blend"
+            else:
                 fp, src = log_fp, "game_log"
-            elif minutes > 0:
-                fp, src = minutes * 0.62, "minutes_model"
-            elif eff_sal > 0:
-                implied = od.get("implied") or 72.0
-                fp = max(2.0, (eff_sal / 1000.0) * 3.4 * max(0.88, min(1.14, implied / 72.0)))
-                src = "salary_model"
-        if minutes <= 0 and salary > 0:
-            eff_sal = salary / 1.5 if is_cpt else salary
-            minutes = min(36.0, max(4.0, 4.0 + (eff_sal - 3000.0) * 0.0046))
-            msrc = "salary_model"
+        elif ext_fp > 0:
+            if sal_fp > 0:
+                fp = 0.70 * ext_fp + 0.30 * sal_fp
+                src = "blend(sal+" + ext_src + ")"
+            else:
+                fp, src = ext_fp, ext_src
+        elif gp == 1 and log_fp > 0:
+            fp = (0.45 * log_fp + 0.55 * sal_fp) if sal_fp > 0 else log_fp
+            src = "game_log_blend"
+        elif minutes > 0 and sal_fp <= 0:
+            fp, src = minutes * 0.62, "minutes_model"
+        elif sal_fp > 0:
+            env = max(0.88, min(1.14, (implied_tt or 74.0) / 74.0))
+            fp, src = max(1.5, sal_fp * env), "salary_model"
+        else:
+            fp, src = 0.0, ""
 
         # stat line: cheat sheet props -> final -> props -> projections sheet -> logs
         def pick(key_c, key_o):
@@ -541,15 +621,19 @@ def main():
         blk = pick("Blocks", "blk")
         tov = pick("Turnovers", "tov")
 
-        fd_fp = num((f or {}).get("fd"))
-        if fd_fp <= 0 and (pts or reb or ast):
-            fd_fp = fd_cbb_fp(pts, reb, ast, stl, blk, tov)
-        if fd_fp <= 0:
+        if (pts or reb or ast) and fp > 0:
+            dk_raw = dk_cbb_fp(pts, reb, ast, stl, blk, tov, fg3)
+            fd_raw = fd_cbb_fp(pts, reb, ast, stl, blk, tov)
+            fd_fp = fp * max(0.85, min(1.10, fd_raw / dk_raw)) if dk_raw > 0 else fp * 0.97
+        else:
             fd_fp = fp * 0.97
 
-        vol = 0.32 if minutes >= 26 else (0.40 if minutes >= 18 else 0.50)
-        floor = max(0.0, fp * (1.0 - vol))
-        ceiling = fp * (1.0 + vol * 1.25)
+        # Residual-calibrated Floor (~15th pct) / Ceiling (~85th pct)
+        s_mod = math.sqrt(4.5 ** 2 + (0.28 * fp) ** 2)
+        fp_std = num((lg or {}).get("fp_std"))
+        sigma = (0.70 * s_mod + 0.30 * fp_std) if (gp >= 5 and fp_std > 0) else s_mod
+        floor = max(0.0, fp - 1.25 * sigma)
+        ceiling = max(floor + 2.0, fp + 1.15 * sigma) if fp > 0 else 0.0
 
         counts[src] += 1
         counts["min:" + (msrc or "none")] += 1

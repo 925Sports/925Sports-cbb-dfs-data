@@ -1,8 +1,8 @@
 event_id,commence_time,home_team,away_team,home_abbr,away_abbr,spread_home,spread_away,total,implied_home,implied_away,ml_home,ml_away,provider
 401924865,2027-01-01T19:00Z,Quinnipiac Bobcats,Saint Peter's Peacocks,QUIN,SPU,-3.5,3.5,131.5,67.5,64.0,,,DraftKings
 401924849,2027-01-01T19:00Z,Sacred Heart Pioneers,Niagara Purple Eagles,SHU,NIA,-5.5,5.5,153.5,79.5,74.0,,,DraftKings
-401924783,2027-01-01T19:00Z,Manhattan Jaspers,Merrimack Warriors,MAN,MRMK,4.5,-4.5,133.5,64.5,69.0,,,DraftKings
-401924034,2027-01-01T19:00Z,South Carolina Upstate Spartans,UNC Asheville Bulldogs,UPST,UNCA,-1.5,1.5,143.5,72.5,71.0,,,DraftKings
+401924783,2027-01-01T19:00Z,Manhattan Jaspers,Merrimack Warriors,MAN,MRMK,4.5,-4.5,132.5,64.0,68.5,,,DraftKings
+401924034,2027-01-01T19:00Z,South Carolina Upstate Spartans,UNC Asheville Bulldogs,UPST,UNCA,1.5,-1.5,143.5,71.0,72.5,,,DraftKings
 401924032,2027-01-01T19:00Z,Winthrop Eagles,Gardner-Webb Runnin' Bulldogs,WIN,GWEB,-5.5,5.5,156.5,81.0,75.5,,,DraftKings
 401920284,2027-01-01T19:00Z,Marist Red Foxes,Canisius Golden Griffins,MRST,CAN,-13.5,13.5,133.5,73.5,60.0,,,DraftKings
 401921197,2027-01-01T20:00Z,Siena Saints,Iona Gaels,SIE,IONA,-7.5,7.5,165.5,86.5,79.0,,,DraftKings
@@ -84,7 +84,7 @@ event_id,commence_time,home_team,away_team,home_abbr,away_abbr,spread_home,sprea
 401927221,2027-01-02T21:00Z,George Washington Revolutionaries,Saint Joseph's Hawks,GW,JOES,,,,,,,,
 401927218,2027-01-02T21:00Z,La Salle Explorers,Fordham Rams,LAS,FOR,,,,,,,,
 401925845,2027-01-02T21:00Z,Morgan State Bears,Maryland Eastern Shore Hawks,MORG,UMES,,,,,,,,
-401922775,2027-01-02T21:00Z,UCF Knights,Utah Utes,UCF,UTAH,-12.5,12.5,148.5,80.5,68.0,,,DraftKings
+401922775,2027-01-02T21:00Z,UCF Knights,Utah Utes,UCF,UTAH,-11.5,11.5,148.5,80.0,68.5,,,DraftKings
 401921042,2027-01-02T21:00Z,Alcorn State Braves,Jackson State Tigers,ALCN,JKST,,,,,,,,
 401918107,2027-01-02T21:00Z,Boston College Eagles,North Carolina Tar Heels,BC,UNC,,,,,,,,
 401917397,2027-01-02T21:00Z,Utah Valley Wolverines,Cal State Northridge Matadors,UVU,CSUN,,,,,,,,

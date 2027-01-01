@@ -25,6 +25,59 @@ except Exception:
 
 from cbb_common import TeamResolver, base_key, num, dk_date_iso, opp_from_game
 
+
+def load_prop_lines():
+    """Median live prop line per (base name, ESPN team, market), plus a DK-implied FP."""
+    path = "cbb_props.csv"
+    grouped = defaultdict(lambda: defaultdict(list))
+    if not os.path.exists(path):
+        return {}
+    with open(path, encoding="utf-8") as f:
+        for r in csv.DictReader(f):
+            name = (r.get("player") or "").strip()
+            market = (r.get("market") or "").strip().lower()
+            team = (r.get("team") or "").strip().upper()
+            line = num(r.get("line"))
+            if name and market and line > 0:
+                grouped[(base_key(name), team)][market].append(line)
+    out = {}
+    for key, mk in grouped.items():
+        med = {}
+        for m, vals in mk.items():
+            vals = sorted(vals)
+            med[m] = vals[len(vals)//2] if len(vals) % 2 else (vals[len(vals)//2 - 1] + vals[len(vals)//2]) / 2.0
+        out[key] = med
+    return out
+
+
+def prop_display(markets):
+    if not markets:
+        return {}
+    pts = num(markets.get("points"))
+    reb = num(markets.get("reb"))
+    ast = num(markets.get("ast"))
+    pra = num(markets.get("pra"))
+    pr = num(markets.get("pr"))
+    pa = num(markets.get("pa"))
+    if pts <= 0 and pr > 0 and reb > 0:
+        pts = pr - reb
+    if pts <= 0 and pa > 0 and ast > 0:
+        pts = pa - ast
+    if reb <= 0 and pr > 0 and pts > 0:
+        reb = max(0.0, pr - pts)
+    if ast <= 0 and pa > 0 and pts > 0:
+        ast = max(0.0, pa - pts)
+    if pra <= 0 and pts > 0 and reb > 0 and ast > 0:
+        pra = pts + reb + ast
+    fg3 = num(markets.get("3pm"))
+    fp = 0.0
+    if pts > 0:
+        fp = pts + 0.5 * fg3 + 1.25 * max(reb, 0.0) + 1.5 * max(ast, 0.0)
+    return {
+        "pts": pts, "reb": reb, "ast": ast, "fg3": fg3, "pra": pra, "fp": fp,
+    }
+
+
 OUT_FILE = "cbb_stats.csv"
 SHEET_CHEAT_URL = (
     "https://docs.google.com/spreadsheets/d/e/"
@@ -42,6 +95,7 @@ HEADERS = [
     "Ownership", "Cash Ownership", "Headshot URL", "Game Start Time", "Tournament",
     "Injury Status", "DVP Rank", "DvP Projection", "Source", "Minutes Source",
     "Injury Note", "Injury Source", "Starter Rate L5",
+    "Prop Points", "Prop Rebounds", "Prop Assists", "Prop Threes", "Prop PRA", "Prop FP",
 ]
 
 
@@ -187,6 +241,7 @@ def main():
     cheat = load_cheat()
     odds = load_odds()
     dvp, dvp_ranks = load_dvp()
+    prop_lines = load_prop_lines()
 
     # Position lookup for showdown rows (CPT/UTIL) from classic rows or logs.
     classic_pos = {}
@@ -335,7 +390,22 @@ def main():
             "Injury Note": inj_note,
             "Injury Source": inj_source,
             "Starter Rate L5": fmt(sr5, 2) if sr5 is not None else "",
+            "Prop Points": "",
+            "Prop Rebounds": "",
+            "Prop Assists": "",
+            "Prop Threes": "",
+            "Prop PRA": "",
+            "Prop FP": "",
         })
+        mk = prop_lines.get((base_key(name), team))
+        disp = prop_display(mk)
+        if disp:
+            out[-1]["Prop Points"] = fmt(disp["pts"]) if disp["pts"] > 0 else ""
+            out[-1]["Prop Rebounds"] = fmt(disp["reb"]) if disp["reb"] > 0 else ""
+            out[-1]["Prop Assists"] = fmt(disp["ast"]) if disp["ast"] > 0 else ""
+            out[-1]["Prop Threes"] = fmt(disp["fg3"]) if disp["fg3"] > 0 else ""
+            out[-1]["Prop PRA"] = fmt(disp["pra"]) if disp["pra"] > 0 else ""
+            out[-1]["Prop FP"] = fmt(disp["fp"]) if disp["fp"] > 0 else ""
 
     # Game-level odds: when live odds are missing, a sheet line on any player in the game
     # fills the rest of that game (opponent gets the opposite spread, same total).

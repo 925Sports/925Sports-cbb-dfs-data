@@ -51,6 +51,11 @@ jobs:
         continue-on-error: true
         run: python3 fetch_injuries.py
 
+      - name: Fetch live CBB player props
+        id: props
+        continue-on-error: true
+        run: python3 fetch_props.py
+
       - name: Build projections, minutes + ownership (Cheat Sheet, Final Projections, props, game logs)
         id: projections
         continue-on-error: true
@@ -77,7 +82,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add cbb_team_map.json drafttable.csv players.csv cbb_stats.csv cbb_odds.csv fanduel_cbb_projections.json stat_api_cbb.json projections_feed.json cbb_schedule.json cbb_injuries.csv || true
+          git add cbb_team_map.json drafttable.csv players.csv cbb_stats.csv cbb_odds.csv fanduel_cbb_projections.json stat_api_cbb.json projections_feed.json cbb_schedule.json cbb_injuries.csv cbb_props.csv || true
           if git diff --cached --quiet; then
             echo "No data changes"
             exit 0

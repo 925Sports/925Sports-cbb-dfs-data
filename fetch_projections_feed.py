@@ -236,6 +236,94 @@ def load_proj(tr):
     return idx
 
 
+
+def load_live_props():
+    """Load cbb_props.csv written by fetch_props.py. Returns {(base_key, team): {market: median line}}."""
+    path = "cbb_props.csv"
+    if not os.path.exists(path):
+        print("Live props: cbb_props.csv not found")
+        return {}
+    grouped = defaultdict(lambda: defaultdict(list))
+    teams_by_name = defaultdict(set)
+    n = 0
+    with open(path, encoding="utf-8") as f:
+        for r in csv.DictReader(f):
+            name = (r.get("player") or "").strip()
+            market = (r.get("market") or "").strip().lower()
+            line = num(r.get("line"))
+            team = (r.get("team") or "").strip().upper()
+            if not name or not market or line <= 0:
+                continue
+            bk = base_key(name)
+            grouped[(bk, team)][market].append(line)
+            teams_by_name[bk].add(team)
+            n += 1
+    out = {}
+    for key, mk in grouped.items():
+        out[key] = {m: statistics.median(v) for m, v in mk.items() if v}
+    print("Live props: %d rows -> %d player-team groups" % (n, len(out)))
+    return out
+
+
+def live_prop_components(markets, lg, sheet_stats):
+    """Turn prop lines into a DK-implied stat line. Missing stl/blk/tov/3pm come from game logs."""
+    if not markets:
+        return None
+    pts = num(markets.get("points"))
+    reb = num(markets.get("reb"))
+    ast = num(markets.get("ast"))
+    pra = num(markets.get("pra"))
+    pr = num(markets.get("pr"))
+    pa = num(markets.get("pa"))
+    ra = num(markets.get("ra"))
+    log_stats = (lg or {}).get("stats") or {}
+    sp = num(log_stats.get("pts")) or num((sheet_stats or {}).get("pts"))
+    sr = num(log_stats.get("reb")) or num((sheet_stats or {}).get("reb"))
+    sa = num(log_stats.get("ast")) or num((sheet_stats or {}).get("ast"))
+    if pts <= 0:
+        if pra > 0 and reb > 0 and ast > 0:
+            pts = pra - reb - ast
+        elif pr > 0 and reb > 0:
+            pts = pr - reb
+        elif pa > 0 and ast > 0:
+            pts = pa - ast
+        elif pra > 0:
+            tot = sp + sr + sa
+            if tot > 0:
+                pts, reb, ast = pra * sp / tot, pra * sr / tot, pra * sa / tot
+            else:
+                pts, reb, ast = pra * 0.58, pra * 0.25, pra * 0.17
+    if pts <= 0:
+        return None
+    if reb <= 0:
+        if pr > 0 and pts > 0:
+            reb = max(0.0, pr - pts)
+        elif ra > 0 and ast > 0:
+            reb = max(0.0, ra - ast)
+        elif pra > 0 and pts > 0 and ast > 0:
+            reb = max(0.0, pra - pts - ast)
+        else:
+            reb = sr
+    if ast <= 0:
+        if pa > 0 and pts > 0:
+            ast = max(0.0, pa - pts)
+        elif ra > 0 and reb > 0:
+            ast = max(0.0, ra - reb)
+        elif pra > 0 and pts > 0 and reb > 0:
+            ast = max(0.0, pra - pts - reb)
+        else:
+            ast = sa
+    fg3 = num(markets.get("3pm")) or num(log_stats.get("fg3m")) or pts * 0.09
+    stl = num(markets.get("stl")) or num(log_stats.get("stl")) or pts * 0.07
+    blk = num(markets.get("blk")) or num(log_stats.get("blk")) or max(reb, 0.0) * 0.09
+    tov = num(markets.get("tov")) or num(log_stats.get("tov")) or pts * 0.12
+    return {
+        "pts": pts, "reb": reb, "ast": ast, "fg3m": fg3, "stl": stl, "blk": blk, "tov": tov,
+        "dk": dk_cbb_fp(pts, reb, ast, stl, blk, tov, fg3),
+        "lines": markets,
+    }
+
+
 def load_props(tr, slate_dates):
     rows = read_sheet(SHEET_PROPS_URL, "PLAYER PROPS",
                       header_probe=lambda l: "market" in l.lower() and "description" in l.lower())
@@ -534,6 +622,8 @@ def main():
 
     slate_dates = sorted({dk_date_iso(r.get("Game Start Time")) for r in dt if dk_date_iso(r.get("Game Start Time"))})
     props, prop_rows = load_props(tr, set(slate_dates or [today.isoformat()]))
+    live_props = load_live_props()
+    live_prop_hits = 0
 
     # ---- per Draftable ID record
     per_id = {}
@@ -561,6 +651,18 @@ def main():
         if p is not None and team and p.get("teams") and team not in p["teams"] and any(p["teams"]):
             p = None
         lg = rolling(find_logs(logs, name, team))
+        live_mk = live_props.get((base_key(name), team))
+        if live_mk is None:
+            # Name-only fallback only when that name has props for exactly one team.
+            name_teams = [t for (bk, t) in live_props if bk == base_key(name)]
+            if len(set(name_teams)) == 1 and (not team or name_teams[0] in ("", team)):
+                live_mk = live_props.get((base_key(name), name_teams[0]))
+        live_rec = live_prop_components(live_mk, lg, None)
+        live_fp = num((live_rec or {}).get("dk"))
+        if live_fp > 0:
+            live_prop_hits += 1
+            # Live market lines replace the stale published props sheet when both exist.
+            p = live_rec
 
         cheat_fp = num(c.get("Projected FP"))
         cheat_comb = num(c.get("Combined FP"))
@@ -606,6 +708,18 @@ def main():
             ext_fp, ext_src = sheet_fp, "projections_sheet"
         else:
             ext_fp, ext_src = 0.0, ""
+
+        # Live props share the existing 25% external leg when a prop exists.
+        # No historical prop archive yet, so the prop does not get more than half of that leg
+        # when a sheet projection is already the external source.
+        if live_fp > 0:
+            if ext_fp > 0 and ext_src not in ("props", "props+projections"):
+                ext_fp = 0.5 * ext_fp + 0.5 * live_fp
+                ext_src = (ext_src + "+live_props") if ext_src else "live_props"
+            elif ext_fp <= 0:
+                ext_fp, ext_src = live_fp, "live_props"
+            elif ext_src in ("props", "props+projections"):
+                ext_fp, ext_src = live_fp, "live_props"
 
         # Market / salary prior (calibrated out-of-sample on CBB DK slates)
         sal_fp = max(1.5, -7.0 + 4.35 * (eff_sal / 1000.0)) if eff_sal > 0 else 0.0

@@ -5322,12 +5322,19 @@ function projPane(p) {
     const at = Math.max(0, Math.min(100, ((used - floor) / (ceil - floor)) * 100));
     range = '<div class="pj-sec">Outcome range</div><div class="pj-range"><i style="left:' + at.toFixed(1) + '%"></i></div><div class="pj-range-l"><span>Floor ' + floor.toFixed(1) + '</span><span>Proj ' + used.toFixed(1) + '</span><span>Ceiling ' + ceil.toFixed(1) + '</span></div>';
   }
+  const propBits = [];
+  if (p.propPts > 0) propBits.push("Pts " + p.propPts.toFixed(1));
+  if (p.propReb > 0) propBits.push("Reb " + p.propReb.toFixed(1));
+  if (p.propAst > 0) propBits.push("Ast " + p.propAst.toFixed(1));
+  if (p.prop3pm > 0) propBits.push("3PM " + p.prop3pm.toFixed(1));
+  if (p.propPra > 0) propBits.push("PRA " + p.propPra.toFixed(1));
+  const propLine = propBits.length ? '<p class="note">Market props: ' + propBits.join(" · ") + (p.propFp > 0 ? " · implied " + p.propFp.toFixed(1) + " FP" : "") + '</p>' : "";
   const ooLine = Math.abs(delta) >= 0.05 ? '<p class="note">On/off moved this projection ' + signedHtml(delta) + ' FP. ' + esc(p.onOffWhy || "") + '</p>' : "";
   const restoredLine = restored ? '<p class="note">What-if Active: projection restored from ' + esc(restored) + ' because the feed had him at 0.</p>' : "";
   return statusNoteHtml(p) + '<div class="pj-kpis">' + kpis + '</div>' + restoredLine +
     '<div class="pj-sec">Sources</div><div class="pj-list">' + rows + '</div>' +
     '<p class="note" style="margin-top:0;">Blend is the equal average of the sources without a gray bar (' + blendSet.map((x) => x.label).join(", ") + '). Δ is each source against the projection the optimizer uses.</p>' +
-    range + ooLine;
+    range + propLine + ooLine;
 }
 // Rows for the On/Off tab and Game Preview: one per (absent player, teammate).
 // lift is the full effect if he sits; applied is what the projection carries now.
@@ -6217,6 +6224,12 @@ async function loadData() {
         stl: numOrZero(s["STL Avg"]),
         blk: numOrZero(s["BLK Avg"]),
         tov: numOrZero(s["TO Avg"]),
+        propPts: numOrZero(s["Prop Points"]),
+        propReb: numOrZero(s["Prop Rebounds"]),
+        propAst: numOrZero(s["Prop Assists"]),
+        prop3pm: numOrZero(s["Prop Threes"]),
+        propPra: numOrZero(s["Prop PRA"]),
+        propFp: numOrZero(s["Prop FP"]),
         pPts: numOrZero(s.Points) || numOrZero(fe.pts),
         pReb: numOrZero(s.Rebounds) || numOrZero(fe.reb),
         pAst: numOrZero(s.Assists) || numOrZero(fe.ast),

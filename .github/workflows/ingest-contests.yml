@@ -1,0 +1,56 @@
+name: Ingest CBB contest ownership
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "contests/**"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: cbb-contest-ownership
+  cancel-in-progress: false
+
+jobs:
+  ingest:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install requests
+
+      - name: Ingest contest ownership
+        id: ingest
+        continue-on-error: true
+        run: python3 ingest_contests.py
+
+      - name: Ownership backtest
+        continue-on-error: true
+        run: python3 backtest/backtest_ownership.py
+
+      - name: Commit ownership actuals
+        if: always()
+        continue-on-error: true
+        run: |
+          if [ "${{ steps.ingest.outcome }}" != "success" ]; then
+            echo "::warning::Contest ownership ingest failed; leaving backtest/ownership_actuals.csv unchanged."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add backtest/ownership_actuals.csv || true
+          if git diff --cached --quiet; then
+            echo "No ownership actuals changes"
+            exit 0
+          fi
+          git commit -m "cbb ownership actuals $(date -u +%F)" || true
+          git pull --rebase origin main || true
+          git push origin HEAD:main || echo "::warning::Could not push ownership actuals"

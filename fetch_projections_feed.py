@@ -802,7 +802,7 @@ def main():
     if redist_bumps:
         print("Teammate-absence minutes redistribution applied to %d player-slate rows" % redist_bumps)
 
-    # ---- ownership model per slate (classic sums to 800%, showdown flex to ~500%)
+    # ---- ownership model per slate (classic sums to 800%, showdown CPT 100%, showdown flex 500%)
     by_slate = defaultdict(list)
     for rec in per_id.values():
         by_slate[rec["slate"]].append(rec)
@@ -814,6 +814,7 @@ def main():
             if not group:
                 continue
             target = {"classic": 800.0, "cpt": 100.0, "flex": 500.0}[seat]
+            cap = 70.0
             scores = []
             for x in group:
                 sal = x["salary"] / 1.5 if x["is_cpt"] else x["salary"]
@@ -821,11 +822,32 @@ def main():
                 if sal <= 0 or fpv <= 0:
                     scores.append((x, 0.0))
                     continue
+                # Recalibrated on pre-lock classic ownership vs completed-contest actuals.
+                # Projection and salary carry more of the signal than raw value;
+                # the previous value-heavy score put 70% on cheap inflated projections.
                 val = fpv / (sal / 1000.0)
-                scores.append((x, math.exp(max(-4.0, min(6.0, (val - 3.4) * 0.8 + (fpv - 18.0) * 0.05)))))
-            tot = sum(v for _, v in scores) or 1.0
-            for x, v in scores:
-                g = round(min(70.0, (v / tot) * target), 2) if v > 0 else 0.0
+                z = 0.22 * fpv + 0.30 * val + 0.30 * (sal / 1000.0)
+                scores.append((x, math.exp(max(-8.0, min(8.0, z)))))
+            # Allocate the seat target, and give any mass lost to the cap back to uncapped players
+            # so classic sums to 800, showdown CPT to 100, and showdown UTIL/FLEX to 500.
+            own_vals = [0.0] * len(scores)
+            free = [i for i, (_, v) in enumerate(scores) if v > 0]
+            remaining = float(target)
+            while free and remaining > 1e-9:
+                tot = sum(scores[i][1] for i in free)
+                if tot <= 0:
+                    break
+                newly = [i for i in free if remaining * scores[i][1] / tot > cap + 1e-9]
+                if not newly:
+                    for i in free:
+                        own_vals[i] = remaining * scores[i][1] / tot
+                    break
+                for i in newly:
+                    own_vals[i] = cap
+                    remaining -= cap
+                    free.remove(i)
+            for (x, v), g_raw in zip(scores, own_vals):
+                g = round(g_raw, 2) if v > 0 else 0.0
                 csh = round(min(85.0, g * (1.25 if g >= 15 else 0.8)), 2)
                 x.setdefault("own", {})[seat] = (g, csh)
 

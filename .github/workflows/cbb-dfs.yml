@@ -77,12 +77,17 @@ jobs:
         continue-on-error: true
         run: python3 enrich_slate.py
 
+      - name: Update late-news OUT alerts
+        id: latenews
+        continue-on-error: true
+        run: python3 build_late_news.py
+
       - name: Commit and push updated data
         if: always()
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add cbb_team_map.json drafttable.csv players.csv cbb_stats.csv cbb_odds.csv fanduel_cbb_projections.json stat_api_cbb.json projections_feed.json cbb_schedule.json cbb_injuries.csv cbb_props.csv || true
+          git add cbb_team_map.json drafttable.csv players.csv cbb_stats.csv cbb_odds.csv fanduel_cbb_projections.json stat_api_cbb.json projections_feed.json cbb_schedule.json cbb_injuries.csv cbb_props.csv late_news_state.json late_news_alerts.json || true
           if git diff --cached --quiet; then
             echo "No data changes"
             exit 0

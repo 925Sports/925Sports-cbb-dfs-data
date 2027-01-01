@@ -1481,6 +1481,14 @@ body.setup-open { overflow:hidden; }
   .setup-card { padding:1.15rem 1rem 1rem; }
   .setup-card h2 { font-size:1.1rem; }
 }
+
+.late-news { margin:0.55rem 0 0.7rem; border:1px solid #c9842a; background:rgba(201,132,42,0.10); border-radius:10px; padding:0.55rem 0.7rem; }
+.late-news h3 { margin:0 0 0.35rem; font-size:0.92rem; }
+.late-news .ln-item { padding:0.35rem 0; border-top:1px solid rgba(201,132,42,0.25); }
+.late-news .ln-item:first-of-type { border-top:0; }
+.late-news button.ln-name { background:none; border:0; color:var(--aqua); font-weight:700; cursor:pointer; padding:0; }
+.late-news .ln-pivots { display:flex; flex-wrap:wrap; gap:0.3rem; margin-top:0.25rem; }
+.late-news .ln-pivots button { background:var(--card2); color:var(--text); border:1px solid var(--border); border-radius:999px; padding:0.15rem 0.5rem; cursor:pointer; font-size:0.78rem; }
 </style>
 </head>
 <body>
@@ -1570,6 +1578,7 @@ body.setup-open { overflow:hidden; }
   <button class="tab" type="button" data-tab="howto">How to Use</button>
 </div></div>
 <div class="status-strip"><div id="status" class="status-line" role="status" aria-live="polite">Loading player pool…</div></div>
+<div id="lateNewsBanner" class="late-news" hidden></div>
 </div>
 <div id="actFlash"></div>
 <div class="main">
@@ -1928,7 +1937,7 @@ body.setup-open { overflow:hidden; }
     <div class="note" id="spLabel" style="margin-bottom:0.45rem;">Script board for this slate. A name opens the player card. Open a game to see the expected lineup.</div>
     <div id="slatePreview"></div>
   </div></div></div>
-  <div id="tab-injuries" style="display:none;"><div class="card"><div class="card-header"><span>CBB Injury Report</span><span class="note" id="injMeta" style="margin:0;font-weight:500;"></span></div><div class="card-body"><div id="injuriesContent"><p class="note">Loading injury report…</p></div></div></div></div>
+  <div id="tab-injuries" style="display:none;"><div id="lateNewsInjuries" class="late-news" hidden></div><div class="card"><div class="card-header"><span>CBB Injury Report</span><span class="note" id="injMeta" style="margin:0;font-weight:500;"></span></div><div class="card-body"><div id="injuriesContent"><p class="note">Loading injury report…</p></div></div></div></div>
 <div id="tab-game" style="display:none;"><div class="card"><div class="card-header">Game preview</div><div class="card-body">
     <div class="gp-toolbar">
       <label>Sort games
@@ -13332,6 +13341,48 @@ function toast(msg, kind) {
   window.addEventListener("scroll", schedule, { passive: true, capture: true });
   window.addEventListener("orientationchange", schedule);
 })();
+
+// ---------- Late news alerts ----------
+function lateNewsUrl() {
+  return (location.hostname === "localhost" || location.hostname === "127.0.0.1")
+    ? "./late_news_alerts.json"
+    : "https://raw.githubusercontent.com/925Sports/925Sports-cbb-dfs-data/main/late_news_alerts.json";
+}
+function renderLateNews(data) {
+  const alerts = (data && Array.isArray(data.alerts)) ? data.alerts : [];
+  const hosts = [document.getElementById("lateNewsBanner"), document.getElementById("lateNewsInjuries")].filter(Boolean);
+  hosts.forEach((host) => {
+    if (!alerts.length) {
+      host.hidden = true;
+      host.innerHTML = "";
+      return;
+    }
+    const items = alerts.slice().reverse().map((a) => {
+      const piv = (a.pivots || []).map((p) => {
+        return '<button type="button" data-player="' + esc(p.player) + '">' + esc(p.player) + ' · ' + esc(p.team || "") + ' · $' + Number(p.salary || 0).toLocaleString() + ' · ' + Number(p.proj || 0).toFixed(1) + '</button>';
+      }).join("");
+      const oldS = a.old_status ? esc(a.old_status) : "active";
+      return '<div class="ln-item"><button type="button" class="ln-name" data-player="' + esc(a.player) + '">' + esc(a.player) + '</button>'
+        + ' <span>' + esc(a.team || "") + ' ' + esc(a.pos || "") + ' · ' + oldS + ' → ' + esc(a.new_status || "") + '</span>'
+        + '<div class="note">' + esc(a.slate || "") + (a.lock ? " · lock " + esc(a.lock) : "") + (a.proj_before ? " · was " + Number(a.proj_before).toFixed(1) + " FP" : "") + '</div>'
+        + (piv ? '<div class="ln-pivots">' + piv + '</div>' : "")
+        + '</div>';
+    }).join("");
+    host.hidden = false;
+    host.innerHTML = '<h3>Late News</h3>' + items;
+    bindNames(host);
+  });
+}
+async function loadLateNews() {
+  try {
+    const res = await fetch(cacheBust(lateNewsUrl()));
+    if (!res.ok) return;
+    renderLateNews(await res.json());
+  } catch (e) {
+    console.warn("late news", e);
+  }
+}
+loadLateNews();
 </script>
 </body>
 </html>

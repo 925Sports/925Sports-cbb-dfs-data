@@ -46,19 +46,19 @@ event_id,commence_time,home_team,away_team,home_abbr,away_abbr,spread_home,sprea
 401911711,2027-01-01T01:45Z,Southern Indiana Screaming Eagles,Tennessee State Tigers,USI,TNST,,,,,,,,
 401917389,2027-01-01T02:00Z,California Baptist Lancers,UC Santa Barbara Gauchos,CBU,UCSB,,,,,,,,
 401913427,2027-01-01T02:00Z,Idaho Vandals,Utah Tech Trailblazers,IDHO,UTU,,,,,,,,
-401924865,2027-01-01T19:00Z,Quinnipiac Bobcats,Saint Peter's Peacocks,QUIN,SPU,-3.5,3.5,133.5,68.5,65.0,,,Draft Kings
-401924849,2027-01-01T19:00Z,Sacred Heart Pioneers,Niagara Purple Eagles,SHU,NIA,-4.5,4.5,155.5,80.0,75.5,,,Draft Kings
-401924783,2027-01-01T19:00Z,Manhattan Jaspers,Merrimack Warriors,MAN,MRMK,3.5,-3.5,134.5,65.5,69.0,,,Draft Kings
-401924034,2027-01-01T19:00Z,South Carolina Upstate Spartans,UNC Asheville Bulldogs,UPST,UNCA,-1.5,1.5,144.5,73.0,71.5,,,Draft Kings
-401924032,2027-01-01T19:00Z,Winthrop Eagles,Gardner-Webb Runnin' Bulldogs,WIN,GWEB,-5.5,5.5,156.5,81.0,75.5,,,Draft Kings
-401920284,2027-01-01T19:00Z,Marist Red Foxes,Canisius Golden Griffins,MRST,CAN,-11.5,11.5,131.5,71.5,60.0,,,Draft Kings
-401921197,2027-01-01T20:00Z,Siena Saints,Iona Gaels,SIE,IONA,-8.5,8.5,162.5,85.5,77.0,,,Draft Kings
+401924865,2027-01-01T19:00Z,Quinnipiac Bobcats,Saint Peter's Peacocks,QUIN,SPU,-3.5,3.5,133.5,68.5,65.0,,,DraftKings
+401924849,2027-01-01T19:00Z,Sacred Heart Pioneers,Niagara Purple Eagles,SHU,NIA,-4.5,4.5,155.5,80.0,75.5,,,DraftKings
+401924783,2027-01-01T19:00Z,Manhattan Jaspers,Merrimack Warriors,MAN,MRMK,3.5,-3.5,134.5,65.5,69.0,,,DraftKings
+401924034,2027-01-01T19:00Z,South Carolina Upstate Spartans,UNC Asheville Bulldogs,UPST,UNCA,-1.5,1.5,144.5,73.0,71.5,,,DraftKings
+401924032,2027-01-01T19:00Z,Winthrop Eagles,Gardner-Webb Runnin' Bulldogs,WIN,GWEB,-5.5,5.5,156.5,81.0,75.5,,,DraftKings
+401920284,2027-01-01T19:00Z,Marist Red Foxes,Canisius Golden Griffins,MRST,CAN,-11.5,11.5,131.5,71.5,60.0,,,DraftKings
+401921197,2027-01-01T20:00Z,Siena Saints,Iona Gaels,SIE,IONA,-8.5,8.5,162.5,85.5,77.0,,,DraftKings
 401929294,2027-01-01T21:00Z,Utah State Aggies,Westminster (UT) Griffins,USU,WUUT,,,,,,,,
-401924033,2027-01-01T21:00Z,Radford Highlanders,Presbyterian Blue Hose,RAD,PRES,-1.5,1.5,139.5,70.5,69.0,,,Draft Kings
-401922526,2027-01-01T21:00Z,Murray State Racers,Drake Bulldogs,MUR,DRKE,-16.5,16.5,153.5,85.0,68.5,,,Draft Kings
-401924031,2027-01-01T22:00Z,Longwood Lancers,Charleston Southern Buccaneers,LONG,CHSO,-5.5,5.5,165.5,85.5,80.0,,,Draft Kings
-401922527,2027-01-01T22:00Z,Belmont Bruins,UIC Flames,BEL,UIC,1.5,-1.5,136.5,67.5,69.0,,,Draft Kings
-401924768,2027-01-02T00:00Z,Rider Broncs,Fairfield Stags,RID,FAIR,9.5,-9.5,140.5,65.5,75.0,,,Draft Kings
+401924033,2027-01-01T21:00Z,Radford Highlanders,Presbyterian Blue Hose,RAD,PRES,-1.5,1.5,139.5,70.5,69.0,,,DraftKings
+401922526,2027-01-01T21:00Z,Murray State Racers,Drake Bulldogs,MUR,DRKE,-16.5,16.5,153.5,85.0,68.5,,,DraftKings
+401924031,2027-01-01T22:00Z,Longwood Lancers,Charleston Southern Buccaneers,LONG,CHSO,-5.5,5.5,165.5,85.5,80.0,,,DraftKings
+401922527,2027-01-01T22:00Z,Belmont Bruins,UIC Flames,BEL,UIC,1.5,-1.5,136.5,67.5,69.0,,,DraftKings
+401924768,2027-01-02T00:00Z,Rider Broncs,Fairfield Stags,RID,FAIR,9.5,-9.5,140.5,65.5,75.0,,,DraftKings
 401922769,2027-01-02T17:00Z,Iowa State Cyclones,Arizona Wildcats,ISU,ARIZ,,,,,,,,
 401922774,2027-01-02T17:00Z,Cincinnati Bearcats,Texas Tech Red Raiders,CIN,TTU,,,,,,,,
 401922772,2027-01-02T17:00Z,Baylor Bears,Kansas State Wildcats,BAY,KSU,,,,,,,,

@@ -279,7 +279,11 @@ def main():
             slates.pop(role, None)
 
     write_json(STATE, state)
-    write_json(OUT, {'updated': detected, 'alerts': kept})
+    newest = max(kept, key=lambda a: str(a.get('detected') or '')) if kept else None
+    write_json(OUT, {'updated': detected, 'count': len(kept),
+                     'latest_id': (newest or {}).get('id', ''),
+                     'latest_detected': (newest or {}).get('detected', ''),
+                     'alerts': kept})
     print('Late news: %d new alerts, %d kept' % (new_alerts, len(kept)))
     return 0
 

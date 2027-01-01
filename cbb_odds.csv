@@ -1,6 +1,4 @@
 event_id,commence_time,home_team,away_team,home_abbr,away_abbr,spread_home,spread_away,total,implied_home,implied_away,ml_home,ml_away,provider
-401917389,2027-01-01T02:00Z,California Baptist Lancers,UC Santa Barbara Gauchos,CBU,UCSB,,,,,,,,
-401913427,2027-01-01T02:00Z,Idaho Vandals,Utah Tech Trailblazers,IDHO,UTU,,,,,,,,
 401920583,2027-01-01T00:00Z,Butler Bulldogs,UConn Huskies,BTLR,CONN,,,,,,,,
 401932056,2026-12-31T18:00Z,Howard Bison,Bowie State Bulldogs,HOW,BOWE,,,,,,,,
 401926829,2026-12-31T18:00Z,Hampton Pirates,Regent Regent Royals,HAMP,RGNT,,,,,,,,
@@ -46,7 +44,9 @@ event_id,commence_time,home_team,away_team,home_abbr,away_abbr,spread_home,sprea
 401927753,2027-01-01T01:00Z,Wichita State Shockers,North Texas Mean Green,WICH,UNT,,,,,,,,
 401924727,2027-01-01T01:00Z,Gonzaga Bulldogs,Cornell Big Red,GONZ,COR,,,,,,,,
 401911711,2027-01-01T01:45Z,Southern Indiana Screaming Eagles,Tennessee State Tigers,USI,TNST,,,,,,,,
-401924865,2027-01-01T19:00Z,Quinnipiac Bobcats,Saint Peter's Peacocks,QUIN,SPU,-3.5,3.5,131.5,67.5,64.0,,,DraftKings
+401917389,2027-01-01T02:00Z,California Baptist Lancers,UC Santa Barbara Gauchos,CBU,UCSB,,,,,,,,
+401913427,2027-01-01T02:00Z,Idaho Vandals,Utah Tech Trailblazers,IDHO,UTU,,,,,,,,
+401924865,2027-01-01T19:00Z,Quinnipiac Bobcats,Saint Peter's Peacocks,QUIN,SPU,-3.5,3.5,133.5,68.5,65.0,,,DraftKings
 401924849,2027-01-01T19:00Z,Sacred Heart Pioneers,Niagara Purple Eagles,SHU,NIA,-4.5,4.5,155.5,80.0,75.5,,,DraftKings
 401924783,2027-01-01T19:00Z,Manhattan Jaspers,Merrimack Warriors,MAN,MRMK,3.5,-3.5,134.5,65.5,69.0,,,DraftKings
 401924034,2027-01-01T19:00Z,South Carolina Upstate Spartans,UNC Asheville Bulldogs,UPST,UNCA,-1.5,1.5,144.5,73.0,71.5,,,DraftKings

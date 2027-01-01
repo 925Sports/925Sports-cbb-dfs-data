@@ -1,5 +1,5 @@
 {
- "updated": "2027-01-01T10:21:27.026230+00:00",
+ "updated": "2027-01-01T10:36:15.347523+00:00",
  "note": "dk_to_espn maps DraftKings team codes to the ESPN codes used in odds, game logs and DVP.",
  "dk_to_espn": {
   "BEL": "BEL",

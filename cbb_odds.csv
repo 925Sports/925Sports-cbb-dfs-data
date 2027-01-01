@@ -34,7 +34,7 @@ event_id,commence_time,home_team,away_team,home_abbr,away_abbr,spread_home,sprea
 401911839,2027-01-02T18:00Z,The Citadel Bulldogs,Chattanooga Mocs,CIT,UTC,7.5,-7.5,144.5,68.5,76.0,,,DraftKings
 401922776,2027-01-02T18:30Z,Kansas Jayhawks,West Virginia Mountaineers,KU,WVU,-8.5,8.5,147.5,78.0,69.5,,,DraftKings
 401921782,2027-01-02T19:00Z,Indiana Hoosiers,USC Trojans,IU,USC,-6.5,6.5,154.5,80.5,74.0,,,DraftKings
-401918103,2027-01-02T19:00Z,Pittsburgh Panthers,Miami Hurricanes,PITT,MIA,6.5,-6.5,152.5,73.0,79.5,,,DraftKings
+401918103,2027-01-02T19:00Z,Pittsburgh Panthers,Miami Hurricanes,PITT,MIA,6.5,-6.5,151.5,72.5,79.0,,,DraftKings
 401927638,2027-01-02T19:00Z,Temple Owls,UTSA Roadrunners,TEM,UTSA,,,,,,,,
 401927637,2027-01-02T19:00Z,UAB Blazers,East Carolina Pirates,UAB,ECU,,,,,,,,
 401925904,2027-01-02T19:00Z,Norfolk State Spartans,North Carolina Central Eagles,NORF,NCCU,,,,,,,,
@@ -86,7 +86,7 @@ event_id,commence_time,home_team,away_team,home_abbr,away_abbr,spread_home,sprea
 401925845,2027-01-02T21:00Z,Morgan State Bears,Maryland Eastern Shore Hawks,MORG,UMES,,,,,,,,
 401922775,2027-01-02T21:00Z,UCF Knights,Utah Utes,UCF,UTAH,-10.5,10.5,149.5,80.0,69.5,,,DraftKings
 401921042,2027-01-02T21:00Z,Alcorn State Braves,Jackson State Tigers,ALCN,JKST,,,,,,,,
-401918107,2027-01-02T21:00Z,Boston College Eagles,North Carolina Tar Heels,BC,UNC,1.5,-1.5,142.5,70.5,72.0,,,DraftKings
+401918107,2027-01-02T21:00Z,Boston College Eagles,North Carolina Tar Heels,BC,UNC,1.5,-1.5,143.5,71.0,72.5,,,DraftKings
 401917397,2027-01-02T21:00Z,Utah Valley Wolverines,Cal State Northridge Matadors,UVU,CSUN,,,,,,,,
 401917395,2027-01-02T21:00Z,UC Riverside Highlanders,UC Santa Barbara Gauchos,UCR,UCSB,,,,,,,,
 401913434,2027-01-02T21:00Z,Montana Grizzlies,Portland State Vikings,MONT,PRST,,,,,,,,
@@ -129,7 +129,7 @@ event_id,commence_time,home_team,away_team,home_abbr,away_abbr,spread_home,sprea
 401918101,2027-01-02T23:00Z,Louisville Cardinals,Stanford Cardinal,LOU,STAN,-11.5,11.5,139.5,75.5,64.0,,,DraftKings
 401913433,2027-01-02T23:00Z,Idaho State Bengals,Northern Arizona Lumberjacks,IDST,NAU,,,,,,,,
 401905607,2027-01-02T23:00Z,Liberty Flames,Delaware Blue Hens,LIB,DEL,,,,,,,,
-401902305,2027-01-02T23:00Z,Mississippi State Bulldogs,Alabama Crimson Tide,MSST,ALA,1.5,-1.5,164.5,81.5,83.0,,,DraftKings
+401902305,2027-01-02T23:00Z,Mississippi State Bulldogs,Alabama Crimson Tide,MSST,ALA,2.5,-2.5,167.5,82.5,85.0,,,DraftKings
 401929178,2027-01-02T23:30Z,Colorado State Rams,CSU Pueblo Thunderwolves,CSU,CSUP,,,,,,,,
 401917976,2027-01-03T00:00Z,Abilene Christian Wildcats,Jacksonville Dolphins,ACU,JAX,,,,,,,,
 401917599,2027-01-03T00:00Z,San Francisco Dons,Denver Pioneers,SF,DEN,,,,,,,,

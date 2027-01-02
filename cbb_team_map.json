@@ -1,5 +1,5 @@
 {
- "updated": "2027-01-02T18:07:24.367691+00:00",
+ "updated": "2027-01-02T18:22:15.582294+00:00",
  "note": "dk_to_espn maps DraftKings team codes to the ESPN codes used in odds, game logs and DVP.",
  "dk_to_espn": {
   "ARK": "ARK",

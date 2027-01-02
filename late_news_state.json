@@ -3971,7 +3971,7 @@
         },
         "45587156": {
           "status": "",
-          "proj": 31.27,
+          "proj": 31.42,
           "minutes": 36.4,
           "name": "Rodney Rice",
           "team": "USC",
@@ -5051,7 +5051,7 @@
         },
         "45587272": {
           "status": "",
-          "proj": 14.17,
+          "proj": 14.24,
           "minutes": 25.2,
           "name": "JJ Andrews",
           "team": "ARK",
@@ -6910,7 +6910,7 @@
         },
         "45587781": {
           "status": "",
-          "proj": 25.26,
+          "proj": 25.29,
           "minutes": 21.5,
           "name": "Tahaad Pettiford",
           "team": "AUB",
@@ -7207,7 +7207,7 @@
         },
         "45587527": {
           "status": "",
-          "proj": 18.2,
+          "proj": 18.17,
           "minutes": 22.5,
           "name": "Berke Buyuktuncel",
           "team": "VAND",
@@ -7234,7 +7234,7 @@
         },
         "45587533": {
           "status": "",
-          "proj": 18.34,
+          "proj": 18.46,
           "minutes": 23.9,
           "name": "Thomas Dowd",
           "team": "AUB",
@@ -7504,7 +7504,7 @@
         },
         "45587559": {
           "status": "",
-          "proj": 14.82,
+          "proj": 15.23,
           "minutes": 22.9,
           "name": "Adam Olsen",
           "team": "AUB",
@@ -7738,7 +7738,7 @@
         },
         "45587863": {
           "status": "",
-          "proj": 18.9,
+          "proj": 18.63,
           "minutes": 21.9,
           "name": "George Kimble III",
           "team": "AUB",
@@ -10034,7 +10034,7 @@
         },
         "45589972": {
           "status": "",
-          "proj": 18.59,
+          "proj": 18.56,
           "minutes": 22.5,
           "name": "Berke Buyuktuncel",
           "team": "VAND",
@@ -10142,7 +10142,7 @@
         },
         "45589941": {
           "status": "",
-          "proj": 18.59,
+          "proj": 18.56,
           "minutes": 22.5,
           "name": "Berke Buyuktuncel",
           "team": "VAND",
@@ -10540,5 +10540,5 @@
     }
   },
   "alerts": [],
-  "updated": "2027-01-02T00:41:50Z"
+  "updated": "2027-01-02T00:52:53Z"
 }

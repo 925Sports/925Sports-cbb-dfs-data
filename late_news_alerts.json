@@ -1,5 +1,5 @@
 {
-  "updated": "2027-01-02T18:52:59Z",
+  "updated": "2027-01-02T19:08:11Z",
   "count": 23,
   "latest_id": "Classic 01/02 12:00PM, 10 Games|45586749|OUT",
   "latest_detected": "2027-01-02T16:22:34Z",
@@ -511,8 +511,7 @@
           "own": 1.73
         }
       ],
-      "tip": "2027-01-02 02:00 PM ET",
-      "slate_lock": "2027-01-02 02:00 PM ET"
+      "tip": "2027-01-02 02:00 PM ET"
     },
     {
       "id": "Classic 01/02 4:00PM, 10 Games (Afternoon)|45587140|OUT",
@@ -575,8 +574,7 @@
           "own": 0.33
         }
       ],
-      "tip": "2027-01-02 02:00 PM ET",
-      "slate_lock": "2027-01-02 02:00 PM ET"
+      "tip": "2027-01-02 02:00 PM ET"
     },
     {
       "id": "Classic 01/02 4:00PM, 10 Games (Afternoon)|45587432|OUT",
@@ -639,8 +637,7 @@
           "own": 0.4
         }
       ],
-      "tip": "2027-01-02 03:30 PM ET",
-      "slate_lock": "2027-01-02 02:00 PM ET"
+      "tip": "2027-01-02 03:30 PM ET"
     },
     {
       "id": "Classic 01/02 10:00PM, 10 Games (Night)|45588051|OUT",

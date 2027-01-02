@@ -1,5 +1,5 @@
 {
- "updated": "2027-01-02T18:22:15.582294+00:00",
+ "updated": "2027-01-02T18:37:10.030566+00:00",
  "note": "dk_to_espn maps DraftKings team codes to the ESPN codes used in odds, game logs and DVP.",
  "dk_to_espn": {
   "ARK": "ARK",
@@ -16,7 +16,6 @@
   "GU": "GTWN",
   "IL": "ILL",
   "IU": "IU",
-  "KU": "KU",
   "LSU": "LSU",
   "MEM": "MEM",
   "MIA": "MIA",
@@ -52,8 +51,7 @@
   "VT": "VT",
   "VU": "VILL",
   "WAKE": "WAKE",
-  "WISC": "WIS",
-  "WVU": "WVU"
+  "WISC": "WIS"
  },
  "espn_to_dk": {
   "ALA": "BAMA",
@@ -86,7 +84,6 @@
   "2027-01-02|DUKE": "DUKE",
   "2027-01-02|IL": "ILL",
   "2027-01-02|IU": "IU",
-  "2027-01-02|KU": "KU",
   "2027-01-02|LSU": "LSU",
   "2027-01-02|MIA": "MIA",
   "2027-01-02|MIZZ": "MIZ",
@@ -116,7 +113,6 @@
   "2027-01-02|VT": "VT",
   "2027-01-02|WAKE": "WAKE",
   "2027-01-02|WISC": "WIS",
-  "2027-01-02|WVU": "WVU",
   "2027-01-03|BUTLE": "BTLR",
   "2027-01-03|CRE": "CREI",
   "2027-01-03|GU": "GTWN",

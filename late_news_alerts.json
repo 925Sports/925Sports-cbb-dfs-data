@@ -1,7 +1,132 @@
 {
-  "updated": "2027-01-02T01:22:30Z",
-  "count": 0,
-  "latest_id": "",
-  "latest_detected": "",
-  "alerts": []
+  "updated": "2027-01-02T01:37:47Z",
+  "count": 2,
+  "latest_id": "Classic 01/02 12:00PM, 10 Games|45586303|OUT",
+  "latest_detected": "2027-01-02T01:37:47Z",
+  "alerts": [
+    {
+      "id": "Classic 01/02 12:00PM, 10 Games|45586303|OUT",
+      "slate": "Classic 01/02 12:00PM, 10 Games",
+      "lock": "2027-01-02 01:00 PM ET",
+      "player": "Micah Handlogten",
+      "team": "MISS",
+      "pos": "F",
+      "salary": 5300,
+      "old_status": "",
+      "new_status": "OUT",
+      "source": "draftkings",
+      "note": "Listed OUT on DraftKings slate",
+      "detected": "2027-01-02T01:37:47Z",
+      "proj_before": 17.33,
+      "pivots": [
+        {
+          "player": "Roman Siulepa",
+          "team": "MISS",
+          "pos": "F",
+          "salary": 4400,
+          "proj": 15.34,
+          "value": 3.49,
+          "own": 1.27
+        },
+        {
+          "player": "Darrion Williams",
+          "team": "TTU",
+          "pos": "F",
+          "salary": 6000,
+          "proj": 24.67,
+          "value": 4.11,
+          "own": 12.13
+        },
+        {
+          "player": "Blake Buchanan",
+          "team": "ISU",
+          "pos": "F",
+          "salary": 5600,
+          "proj": 22.61,
+          "value": 4.04,
+          "own": 10.6
+        },
+        {
+          "player": "Isaac Celiscar",
+          "team": "BAY",
+          "pos": "F",
+          "salary": 5500,
+          "proj": 22.09,
+          "value": 4.02,
+          "own": 9.12
+        },
+        {
+          "player": "Santiago Trouet",
+          "team": "MISS",
+          "pos": "F",
+          "salary": 5700,
+          "proj": 21.09,
+          "value": 3.7,
+          "own": 7.07
+        }
+      ]
+    },
+    {
+      "id": "Classic 01/02 10:00PM, 10 Games (Night)|45587599|OUT",
+      "slate": "Classic 01/02 10:00PM, 10 Games (Night)",
+      "lock": "2027-01-02 06:00 PM ET",
+      "player": "Filip Jovic",
+      "team": "UCLA",
+      "pos": "F",
+      "salary": 4000,
+      "old_status": "",
+      "new_status": "OUT",
+      "source": "draftkings",
+      "note": "Listed OUT on DraftKings slate",
+      "detected": "2027-01-02T01:37:47Z",
+      "proj_before": 11.26,
+      "pivots": [
+        {
+          "player": "Bangot Dak",
+          "team": "VAND",
+          "pos": "F",
+          "salary": 4600,
+          "proj": 18.24,
+          "value": 3.97,
+          "own": 2.76
+        },
+        {
+          "player": "Chase McCarty",
+          "team": "UH",
+          "pos": "F",
+          "salary": 4200,
+          "proj": 16.82,
+          "value": 4.0,
+          "own": 1.81
+        },
+        {
+          "player": "Robbie Avila",
+          "team": "TCU",
+          "pos": "F",
+          "salary": 4500,
+          "proj": 16.4,
+          "value": 3.64,
+          "own": 1.62
+        },
+        {
+          "player": "Sebastian Williams-Adams",
+          "team": "VAND",
+          "pos": "F",
+          "salary": 4700,
+          "proj": 15.71,
+          "value": 3.34,
+          "own": 1.35
+        },
+        {
+          "player": "Austin Rapp",
+          "team": "WISC",
+          "pos": "F",
+          "salary": 3500,
+          "proj": 15.35,
+          "value": 4.39,
+          "own": 1.19
+        }
+      ]
+    }
+  ]
 }

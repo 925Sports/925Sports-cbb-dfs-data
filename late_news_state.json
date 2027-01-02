@@ -68,7 +68,7 @@
         },
         "45586543": {
           "status": "",
-          "proj": 40.25,
+          "proj": 40.42,
           "minutes": 38.0,
           "name": "Ryan Moesch",
           "team": "SYR",
@@ -121,8 +121,8 @@
           "salary": 8200
         },
         "45586549": {
-          "status": "QUESTIONABLE",
-          "proj": 25.32,
+          "status": "",
+          "proj": 25.41,
           "minutes": 33.4,
           "name": "Cruz Davis",
           "team": "TTU",
@@ -167,7 +167,7 @@
         },
         "45586251": {
           "status": "",
-          "proj": 26.62,
+          "proj": 26.5,
           "minutes": 27.3,
           "name": "Kanon Catchings",
           "team": "UGA",
@@ -248,7 +248,7 @@
         },
         "45586259": {
           "status": "",
-          "proj": 19.92,
+          "proj": 20.0,
           "minutes": 23.9,
           "name": "Victor Valdes",
           "team": "GT",
@@ -293,7 +293,7 @@
         },
         "45586575": {
           "status": "",
-          "proj": 22.91,
+          "proj": 22.99,
           "minutes": 31.5,
           "name": "Dra Gibbs-Lawhorn",
           "team": "TTU",
@@ -311,7 +311,7 @@
         },
         "45586263": {
           "status": "QUESTIONABLE",
-          "proj": 17.46,
+          "proj": 17.54,
           "minutes": 25.6,
           "name": "Jackson Fields",
           "team": "GT",
@@ -320,7 +320,7 @@
         },
         "45586265": {
           "status": "",
-          "proj": 21.78,
+          "proj": 21.88,
           "minutes": 25.8,
           "name": "Jamichael Stillwell",
           "team": "TTU",
@@ -347,7 +347,7 @@
         },
         "45586579": {
           "status": "QUESTIONABLE",
-          "proj": 12.7,
+          "proj": 12.74,
           "minutes": 17.8,
           "name": "Aiden Tobiason",
           "team": "SYR",
@@ -401,7 +401,7 @@
         },
         "45586273": {
           "status": "",
-          "proj": 28.11,
+          "proj": 28.2,
           "minutes": 31.2,
           "name": "Amarri Monroe",
           "team": "SYR",
@@ -419,7 +419,7 @@
         },
         "45586591": {
           "status": "",
-          "proj": 18.17,
+          "proj": 18.23,
           "minutes": 15.7,
           "name": "Tylen Riley",
           "team": "CINCY",
@@ -446,7 +446,7 @@
         },
         "45586275": {
           "status": "",
-          "proj": 20.16,
+          "proj": 20.23,
           "minutes": 28.6,
           "name": "Tyler Tejada",
           "team": "CINCY",
@@ -482,7 +482,7 @@
         },
         "45586279": {
           "status": "",
-          "proj": 19.43,
+          "proj": 19.53,
           "minutes": 25.9,
           "name": "Tylis Jordan",
           "team": "GT",
@@ -509,7 +509,7 @@
         },
         "45586603": {
           "status": "",
-          "proj": 21.47,
+          "proj": 21.33,
           "minutes": 31.8,
           "name": "Leroy Blyden Jr.",
           "team": "KU",
@@ -535,8 +535,8 @@
           "salary": 6100
         },
         "45586607": {
-          "status": "",
-          "proj": 24.66,
+          "status": "QUESTIONABLE",
+          "proj": 24.79,
           "minutes": 27.2,
           "name": "MJ Collins Jr.",
           "team": "CINCY",
@@ -545,7 +545,7 @@
         },
         "45586285": {
           "status": "QUESTIONABLE",
-          "proj": 24.59,
+          "proj": 24.67,
           "minutes": 30.2,
           "name": "Darrion Williams",
           "team": "TTU",
@@ -554,7 +554,7 @@
         },
         "45586287": {
           "status": "",
-          "proj": 17.29,
+          "proj": 17.38,
           "minutes": 21.4,
           "name": "Sadiq White Jr.",
           "team": "SYR",
@@ -626,8 +626,8 @@
         },
         "45586293": {
           "status": "",
-          "proj": 19.35,
-          "minutes": 20.5,
+          "proj": 21.09,
+          "minutes": 23.4,
           "name": "Santiago Trouet",
           "team": "MISS",
           "pos": "F",
@@ -671,7 +671,7 @@
         },
         "45586839": {
           "status": "QUESTIONABLE",
-          "proj": 15.96,
+          "proj": 16.02,
           "minutes": 33.1,
           "name": "Kam Craft",
           "team": "GT",
@@ -742,9 +742,9 @@
           "salary": 5400
         },
         "45586303": {
-          "status": "",
+          "status": "OUT",
           "proj": 17.33,
-          "minutes": 18.8,
+          "minutes": 0.0,
           "name": "Micah Handlogten",
           "team": "MISS",
           "pos": "F",
@@ -752,7 +752,7 @@
         },
         "45586305": {
           "status": "",
-          "proj": 15.52,
+          "proj": 15.59,
           "minutes": 31.0,
           "name": "Mark Morano",
           "team": "SYR",
@@ -770,7 +770,7 @@
         },
         "45586633": {
           "status": "",
-          "proj": 14.9,
+          "proj": 14.96,
           "minutes": 23.4,
           "name": "Damarion Dennis",
           "team": "TTU",
@@ -779,7 +779,7 @@
         },
         "45586635": {
           "status": "",
-          "proj": 14.85,
+          "proj": 14.9,
           "minutes": 22.7,
           "name": "Kiyan Anthony",
           "team": "SYR",
@@ -842,7 +842,7 @@
         },
         "45586647": {
           "status": "QUESTIONABLE",
-          "proj": 17.21,
+          "proj": 17.27,
           "minutes": 28.0,
           "name": "Donovan Atwell",
           "team": "TTU",
@@ -869,7 +869,7 @@
         },
         "45586309": {
           "status": "QUESTIONABLE",
-          "proj": 14.29,
+          "proj": 14.33,
           "minutes": 10.5,
           "name": "Jayden Hastings",
           "team": "CINCY",
@@ -896,7 +896,7 @@
         },
         "45586655": {
           "status": "",
-          "proj": 17.44,
+          "proj": 17.53,
           "minutes": 22.4,
           "name": "Elijah Perryman",
           "team": "CINCY",
@@ -914,7 +914,7 @@
         },
         "45586313": {
           "status": "",
-          "proj": 19.72,
+          "proj": 19.81,
           "minutes": 25.8,
           "name": "Luke Wilson",
           "team": "SYR",
@@ -968,7 +968,7 @@
         },
         "45586665": {
           "status": "",
-          "proj": 17.89,
+          "proj": 17.96,
           "minutes": 24.2,
           "name": "Nasir Whitlock",
           "team": "GT",
@@ -986,8 +986,8 @@
         },
         "45586319": {
           "status": "",
-          "proj": 14.04,
-          "minutes": 12.3,
+          "proj": 15.34,
+          "minutes": 14.1,
           "name": "Roman Siulepa",
           "team": "MISS",
           "pos": "F",
@@ -1013,7 +1013,7 @@
         },
         "45586669": {
           "status": "",
-          "proj": 15.0,
+          "proj": 15.05,
           "minutes": 14.2,
           "name": "Garwey Dual",
           "team": "SYR",
@@ -1031,7 +1031,7 @@
         },
         "45586673": {
           "status": "",
-          "proj": 15.03,
+          "proj": 15.08,
           "minutes": 15.8,
           "name": "Myles Colvin",
           "team": "CINCY",
@@ -1067,7 +1067,7 @@
         },
         "45586331": {
           "status": "",
-          "proj": 8.68,
+          "proj": 8.72,
           "minutes": 9.0,
           "name": "Amani Lyles",
           "team": "CINCY",
@@ -1076,7 +1076,7 @@
         },
         "45586333": {
           "status": "",
-          "proj": 13.97,
+          "proj": 14.06,
           "minutes": 18.6,
           "name": "Devin Williams",
           "team": "SHU",
@@ -1139,7 +1139,7 @@
         },
         "45586343": {
           "status": "",
-          "proj": 15.14,
+          "proj": 15.19,
           "minutes": 19.0,
           "name": "Riley Allenspach",
           "team": "CINCY",
@@ -1247,7 +1247,7 @@
         },
         "45586355": {
           "status": "",
-          "proj": 13.65,
+          "proj": 13.69,
           "minutes": 9.7,
           "name": "Tasman Goodrick",
           "team": "SYR",
@@ -1265,7 +1265,7 @@
         },
         "45586691": {
           "status": "",
-          "proj": 11.67,
+          "proj": 11.72,
           "minutes": 22.0,
           "name": "Kaiden Bailey",
           "team": "GT",
@@ -1292,7 +1292,7 @@
         },
         "45586693": {
           "status": "",
-          "proj": 9.99,
+          "proj": 10.03,
           "minutes": 14.7,
           "name": "Eric Mahaffey",
           "team": "CINCY",
@@ -1310,7 +1310,7 @@
         },
         "45586363": {
           "status": "",
-          "proj": 8.27,
+          "proj": 8.3,
           "minutes": 9.3,
           "name": "David Iweze",
           "team": "CINCY",
@@ -1346,7 +1346,7 @@
         },
         "45586697": {
           "status": "QUESTIONABLE",
-          "proj": 13.62,
+          "proj": 13.71,
           "minutes": 20.8,
           "name": "Mihailo Petrovic",
           "team": "SHU",
@@ -1373,7 +1373,7 @@
         },
         "45586369": {
           "status": "",
-          "proj": 11.24,
+          "proj": 11.27,
           "minutes": 9.7,
           "name": "Josiah Moseley",
           "team": "TTU",
@@ -1382,7 +1382,7 @@
         },
         "45586371": {
           "status": "",
-          "proj": 10.73,
+          "proj": 10.76,
           "minutes": 13.8,
           "name": "Adlan Elamin",
           "team": "CINCY",
@@ -1391,7 +1391,7 @@
         },
         "45586373": {
           "status": "",
-          "proj": 8.96,
+          "proj": 9.0,
           "minutes": 12.3,
           "name": "Abdramane Siby",
           "team": "SYR",
@@ -1427,7 +1427,7 @@
         },
         "45586375": {
           "status": "",
-          "proj": 6.66,
+          "proj": 6.7,
           "minutes": 14.1,
           "name": "Jackson McVey",
           "team": "GT",
@@ -1535,7 +1535,7 @@
         },
         "45586391": {
           "status": "",
-          "proj": 7.64,
+          "proj": 7.68,
           "minutes": 12.7,
           "name": "Ilja Kurucs",
           "team": "GT",
@@ -1589,7 +1589,7 @@
         },
         "45586723": {
           "status": "",
-          "proj": 9.69,
+          "proj": 9.72,
           "minutes": 12.4,
           "name": "Trevian Carson",
           "team": "CINCY",
@@ -1643,7 +1643,7 @@
         },
         "45586727": {
           "status": "QUESTIONABLE",
-          "proj": 11.47,
+          "proj": 11.51,
           "minutes": 17.0,
           "name": "Akai Fleming",
           "team": "CINCY",
@@ -1661,7 +1661,7 @@
         },
         "45586731": {
           "status": "",
-          "proj": 11.22,
+          "proj": 11.27,
           "minutes": 17.0,
           "name": "DaKari Spear",
           "team": "TTU",
@@ -1706,7 +1706,7 @@
         },
         "45586409": {
           "status": "",
-          "proj": 4.71,
+          "proj": 4.73,
           "minutes": 9.6,
           "name": "Moustapha Diop",
           "team": "GT",
@@ -1769,7 +1769,7 @@
         },
         "45586421": {
           "status": "",
-          "proj": 10.13,
+          "proj": 10.15,
           "minutes": 6.4,
           "name": "Francis Folefac",
           "team": "SYR",
@@ -1796,7 +1796,7 @@
         },
         "45586427": {
           "status": "QUESTIONABLE",
-          "proj": 9.6,
+          "proj": 9.65,
           "minutes": 14.4,
           "name": "Bassala Bagayoko",
           "team": "TTU",
@@ -1868,7 +1868,7 @@
         },
         "45586747": {
           "status": "",
-          "proj": 7.85,
+          "proj": 7.89,
           "minutes": 11.4,
           "name": "Kayden Allen",
           "team": "GT",
@@ -2057,7 +2057,7 @@
         },
         "45586473": {
           "status": "",
-          "proj": 3.93,
+          "proj": 3.94,
           "minutes": 2.8,
           "name": "Marial Akuentok",
           "team": "TTU",
@@ -2102,7 +2102,7 @@
         },
         "45586483": {
           "status": "",
-          "proj": 3.44,
+          "proj": 3.45,
           "minutes": 3.1,
           "name": "Trey Hall",
           "team": "TTU",
@@ -2174,7 +2174,7 @@
         },
         "45586499": {
           "status": "",
-          "proj": 2.46,
+          "proj": 2.47,
           "minutes": 2.7,
           "name": "Iker Martinez",
           "team": "SYR",
@@ -2282,7 +2282,7 @@
         },
         "45586523": {
           "status": "",
-          "proj": 3.94,
+          "proj": 3.96,
           "minutes": 5.1,
           "name": "Cole Kirouac",
           "team": "GT",
@@ -2471,7 +2471,7 @@
         },
         "45586783": {
           "status": "",
-          "proj": 2.0,
+          "proj": 2.01,
           "minutes": 2.3,
           "name": "Cody Cross",
           "team": "GT",
@@ -2543,7 +2543,7 @@
         },
         "45586799": {
           "status": "",
-          "proj": 7.85,
+          "proj": 7.89,
           "minutes": 7.2,
           "name": "Amari Barrett",
           "team": "TTU",
@@ -2669,7 +2669,7 @@
         },
         "45586827": {
           "status": "",
-          "proj": 5.85,
+          "proj": 5.89,
           "minutes": 11.6,
           "name": "Grant Darbyshire",
           "team": "CINCY",
@@ -3372,7 +3372,7 @@
         },
         "45589849": {
           "status": "",
-          "proj": 21.6,
+          "proj": 21.47,
           "minutes": 31.8,
           "name": "Leroy Blyden Jr.",
           "team": "KU",
@@ -3453,7 +3453,7 @@
         },
         "45589817": {
           "status": "",
-          "proj": 21.6,
+          "proj": 21.47,
           "minutes": 31.8,
           "name": "Leroy Blyden Jr.",
           "team": "KU",
@@ -3890,7 +3890,7 @@
       "players": {
         "45586854": {
           "status": "",
-          "proj": 36.27,
+          "proj": 36.41,
           "minutes": 30.9,
           "name": "Malachi Moreno",
           "team": "UK",
@@ -3917,7 +3917,7 @@
         },
         "45587150": {
           "status": "",
-          "proj": 33.21,
+          "proj": 32.85,
           "minutes": 34.8,
           "name": "Terrence Brown",
           "team": "UNC",
@@ -3926,7 +3926,7 @@
         },
         "45586856": {
           "status": "",
-          "proj": 33.32,
+          "proj": 33.44,
           "minutes": 26.4,
           "name": "Baye Ndongo",
           "team": "PITT",
@@ -3944,7 +3944,7 @@
         },
         "45586858": {
           "status": "",
-          "proj": 25.72,
+          "proj": 25.8,
           "minutes": 35.7,
           "name": "Milan Momcilovic",
           "team": "UK",
@@ -4043,7 +4043,7 @@
         },
         "45586870": {
           "status": "",
-          "proj": 28.22,
+          "proj": 28.31,
           "minutes": 29.8,
           "name": "Shelton Henderson",
           "team": "MIA",
@@ -4052,7 +4052,7 @@
         },
         "45587164": {
           "status": "QUESTIONABLE",
-          "proj": 28.04,
+          "proj": 28.15,
           "minutes": 32.0,
           "name": "Xzayvier Brown",
           "team": "OU",
@@ -4070,7 +4070,7 @@
         },
         "45587166": {
           "status": "",
-          "proj": 32.01,
+          "proj": 32.13,
           "minutes": 33.2,
           "name": "Naithan George",
           "team": "PITT",
@@ -4106,7 +4106,7 @@
         },
         "45587170": {
           "status": "",
-          "proj": 24.48,
+          "proj": 24.56,
           "minutes": 29.3,
           "name": "Cayden Boozer",
           "team": "DUKE",
@@ -4115,7 +4115,7 @@
         },
         "45586878": {
           "status": "",
-          "proj": 28.43,
+          "proj": 28.52,
           "minutes": 24.8,
           "name": "Joaquim Boumtje Boumtje",
           "team": "DUKE",
@@ -4124,7 +4124,7 @@
         },
         "45587172": {
           "status": "",
-          "proj": 22.83,
+          "proj": 22.9,
           "minutes": 29.0,
           "name": "B.J. Edwards",
           "team": "OU",
@@ -4133,7 +4133,7 @@
         },
         "45586880": {
           "status": "",
-          "proj": 27.56,
+          "proj": 27.96,
           "minutes": 25.3,
           "name": "Brandon Benjamin",
           "team": "BC",
@@ -4151,7 +4151,7 @@
         },
         "45587174": {
           "status": "",
-          "proj": 27.94,
+          "proj": 28.25,
           "minutes": 31.7,
           "name": "Money Williams",
           "team": "BC",
@@ -4160,7 +4160,7 @@
         },
         "45586882": {
           "status": "",
-          "proj": 26.25,
+          "proj": 25.87,
           "minutes": 26.4,
           "name": "Maximo Adams",
           "team": "UNC",
@@ -4187,7 +4187,7 @@
         },
         "45587178": {
           "status": "",
-          "proj": 22.45,
+          "proj": 22.52,
           "minutes": 30.2,
           "name": "Zoom Diallo",
           "team": "UK",
@@ -4205,7 +4205,7 @@
         },
         "45587180": {
           "status": "",
-          "proj": 26.53,
+          "proj": 26.59,
           "minutes": 32.0,
           "name": "Acaden Lewis",
           "team": "MIA",
@@ -4214,7 +4214,7 @@
         },
         "45586888": {
           "status": "",
-          "proj": 21.1,
+          "proj": 21.21,
           "minutes": 24.7,
           "name": "Jake Wilkins",
           "team": "CAL",
@@ -4232,7 +4232,7 @@
         },
         "45587184": {
           "status": "",
-          "proj": 22.56,
+          "proj": 22.63,
           "minutes": 28.0,
           "name": "John Blackwell",
           "team": "DUKE",
@@ -4241,7 +4241,7 @@
         },
         "45586890": {
           "status": "",
-          "proj": 17.58,
+          "proj": 17.63,
           "minutes": 23.1,
           "name": "Cameron Williams",
           "team": "DUKE",
@@ -4250,7 +4250,7 @@
         },
         "45587186": {
           "status": "",
-          "proj": 21.75,
+          "proj": 21.84,
           "minutes": 30.5,
           "name": "Nojus Indrusaitis",
           "team": "CAL",
@@ -4259,7 +4259,7 @@
         },
         "45587188": {
           "status": "",
-          "proj": 23.1,
+          "proj": 23.17,
           "minutes": 30.2,
           "name": "Dante Allen",
           "team": "MIA",
@@ -4277,7 +4277,7 @@
         },
         "45587190": {
           "status": "",
-          "proj": 26.81,
+          "proj": 27.21,
           "minutes": 34.6,
           "name": "Armoni Zeigler",
           "team": "BC",
@@ -4286,7 +4286,7 @@
         },
         "45586894": {
           "status": "",
-          "proj": 22.17,
+          "proj": 22.26,
           "minutes": 32.1,
           "name": "Chase Foster",
           "team": "PITT",
@@ -4295,7 +4295,7 @@
         },
         "45587192": {
           "status": "",
-          "proj": 20.44,
+          "proj": 20.51,
           "minutes": 27.1,
           "name": "Michael Cooper",
           "team": "CAL",
@@ -4367,7 +4367,7 @@
         },
         "45587200": {
           "status": "",
-          "proj": 20.84,
+          "proj": 20.92,
           "minutes": 29.7,
           "name": "Pop Isaacs",
           "team": "OU",
@@ -4403,7 +4403,7 @@
         },
         "45586908": {
           "status": "",
-          "proj": 22.38,
+          "proj": 22.46,
           "minutes": 30.1,
           "name": "Derrion Reid",
           "team": "OU",
@@ -4412,7 +4412,7 @@
         },
         "45587449": {
           "status": "",
-          "proj": 20.39,
+          "proj": 20.68,
           "minutes": 31.5,
           "name": "Zak Smrekar",
           "team": "BC",
@@ -4430,7 +4430,7 @@
         },
         "45587206": {
           "status": "",
-          "proj": 20.17,
+          "proj": 19.97,
           "minutes": 29.2,
           "name": "Matt Able",
           "team": "UNC",
@@ -4493,7 +4493,7 @@
         },
         "45587452": {
           "status": "",
-          "proj": 18.94,
+          "proj": 19.0,
           "minutes": 24.2,
           "name": "Dame Sarr",
           "team": "DUKE",
@@ -4511,7 +4511,7 @@
         },
         "45586914": {
           "status": "",
-          "proj": 19.73,
+          "proj": 19.84,
           "minutes": 23.0,
           "name": "Sammie Yeanay",
           "team": "CAL",
@@ -4520,7 +4520,7 @@
         },
         "45587218": {
           "status": "",
-          "proj": 15.22,
+          "proj": 15.28,
           "minutes": 17.8,
           "name": "A'lahn Sumler",
           "team": "PITT",
@@ -4547,7 +4547,7 @@
         },
         "45587455": {
           "status": "",
-          "proj": 19.68,
+          "proj": 19.75,
           "minutes": 33.6,
           "name": "Jonathan Powell",
           "team": "PITT",
@@ -4556,7 +4556,7 @@
         },
         "45586920": {
           "status": "",
-          "proj": 10.07,
+          "proj": 10.1,
           "minutes": 18.5,
           "name": "Tae Davis",
           "team": "OU",
@@ -4583,7 +4583,7 @@
         },
         "45586926": {
           "status": "",
-          "proj": 20.2,
+          "proj": 20.28,
           "minutes": 20.3,
           "name": "Malik Reneau",
           "team": "MIA",
@@ -4628,7 +4628,7 @@
         },
         "45586930": {
           "status": "",
-          "proj": 17.09,
+          "proj": 17.15,
           "minutes": 21.1,
           "name": "Lee Dort",
           "team": "CAL",
@@ -4646,7 +4646,7 @@
         },
         "45587228": {
           "status": "",
-          "proj": 13.39,
+          "proj": 13.44,
           "minutes": 23.5,
           "name": "Jordan Ross",
           "team": "CAL",
@@ -4664,7 +4664,7 @@
         },
         "45586934": {
           "status": "",
-          "proj": 19.75,
+          "proj": 19.81,
           "minutes": 23.4,
           "name": "Somto Cyril",
           "team": "MIA",
@@ -4682,7 +4682,7 @@
         },
         "45587230": {
           "status": "",
-          "proj": 19.11,
+          "proj": 19.2,
           "minutes": 28.7,
           "name": "Kam Williams",
           "team": "UK",
@@ -4736,7 +4736,7 @@
         },
         "45586942": {
           "status": "",
-          "proj": 17.22,
+          "proj": 17.03,
           "minutes": 31.3,
           "name": "Jarin Stevenson",
           "team": "UNC",
@@ -4826,7 +4826,7 @@
         },
         "45587248": {
           "status": "",
-          "proj": 13.07,
+          "proj": 13.12,
           "minutes": 14.4,
           "name": "Bryson Howard",
           "team": "DUKE",
@@ -4835,7 +4835,7 @@
         },
         "45586952": {
           "status": "",
-          "proj": 16.19,
+          "proj": 16.24,
           "minutes": 22.0,
           "name": "Caleb Gaskins",
           "team": "MIA",
@@ -4844,7 +4844,7 @@
         },
         "45586954": {
           "status": "",
-          "proj": 16.69,
+          "proj": 16.5,
           "minutes": 24.0,
           "name": "Sayon Keita",
           "team": "UNC",
@@ -4862,7 +4862,7 @@
         },
         "45586958": {
           "status": "",
-          "proj": 15.94,
+          "proj": 16.08,
           "minutes": 14.3,
           "name": "Luke Hunger",
           "team": "BC",
@@ -4898,7 +4898,7 @@
         },
         "45587254": {
           "status": "",
-          "proj": 13.75,
+          "proj": 13.81,
           "minutes": 19.8,
           "name": "Semetri Carr",
           "team": "CAL",
@@ -4916,7 +4916,7 @@
         },
         "45586964": {
           "status": "QUESTIONABLE",
-          "proj": 13.16,
+          "proj": 13.22,
           "minutes": 16.0,
           "name": "Robert Miller III",
           "team": "MIA",
@@ -4925,7 +4925,7 @@
         },
         "45586966": {
           "status": "",
-          "proj": 11.75,
+          "proj": 11.8,
           "minutes": 23.0,
           "name": "Kai Rogers",
           "team": "OU",
@@ -4934,7 +4934,7 @@
         },
         "45586968": {
           "status": "",
-          "proj": 12.65,
+          "proj": 12.83,
           "minutes": 20.4,
           "name": "Colby Duggan",
           "team": "BC",
@@ -4970,7 +4970,7 @@
         },
         "45587258": {
           "status": "",
-          "proj": 10.65,
+          "proj": 10.67,
           "minutes": 12.2,
           "name": "Tyler Hendricks",
           "team": "OU",
@@ -4988,7 +4988,7 @@
         },
         "45587262": {
           "status": "",
-          "proj": 12.06,
+          "proj": 11.91,
           "minutes": 23.0,
           "name": "Jaydon Young",
           "team": "UNC",
@@ -4997,7 +4997,7 @@
         },
         "45586974": {
           "status": "",
-          "proj": 9.69,
+          "proj": 9.74,
           "minutes": 12.6,
           "name": "Braydon Hawthorne",
           "team": "UK",
@@ -5015,7 +5015,7 @@
         },
         "45587266": {
           "status": "",
-          "proj": 17.02,
+          "proj": 17.08,
           "minutes": 23.1,
           "name": "Alex Wilkins",
           "team": "UK",
@@ -5069,7 +5069,7 @@
         },
         "45587276": {
           "status": "",
-          "proj": 13.09,
+          "proj": 13.15,
           "minutes": 18.9,
           "name": "Mason Williams",
           "team": "UK",
@@ -5078,7 +5078,7 @@
         },
         "45587278": {
           "status": "",
-          "proj": 10.12,
+          "proj": 10.26,
           "minutes": 16.3,
           "name": "Ernest Shelton",
           "team": "BC",
@@ -5096,7 +5096,7 @@
         },
         "45586978": {
           "status": "",
-          "proj": 10.63,
+          "proj": 10.67,
           "minutes": 17.3,
           "name": "Khani Rooths",
           "team": "OU",
@@ -5123,7 +5123,7 @@
         },
         "45587284": {
           "status": "",
-          "proj": 14.0,
+          "proj": 14.04,
           "minutes": 18.6,
           "name": "Caleb Foster",
           "team": "DUKE",
@@ -5141,7 +5141,7 @@
         },
         "45586982": {
           "status": "QUESTIONABLE",
-          "proj": 8.3,
+          "proj": 8.34,
           "minutes": 8.0,
           "name": "Ousmane N'Diaye",
           "team": "UK",
@@ -5168,7 +5168,7 @@
         },
         "45587290": {
           "status": "",
-          "proj": 14.4,
+          "proj": 14.44,
           "minutes": 20.3,
           "name": "Nick Dorn",
           "team": "MIA",
@@ -5177,7 +5177,7 @@
         },
         "45587461": {
           "status": "",
-          "proj": 13.34,
+          "proj": 13.39,
           "minutes": 17.4,
           "name": "Sebastian Wilkins",
           "team": "DUKE",
@@ -5195,7 +5195,7 @@
         },
         "45587292": {
           "status": "",
-          "proj": 7.44,
+          "proj": 7.54,
           "minutes": 9.7,
           "name": "JB Frankel",
           "team": "BC",
@@ -5204,7 +5204,7 @@
         },
         "45587294": {
           "status": "",
-          "proj": 10.36,
+          "proj": 10.21,
           "minutes": 14.9,
           "name": "Angelo Brizzi",
           "team": "UNC",
@@ -5249,7 +5249,7 @@
         },
         "45586990": {
           "status": "",
-          "proj": 11.21,
+          "proj": 11.27,
           "minutes": 14.5,
           "name": "Dominykas Daubaris",
           "team": "CAL",
@@ -5258,7 +5258,7 @@
         },
         "45586992": {
           "status": "QUESTIONABLE",
-          "proj": 6.15,
+          "proj": 6.18,
           "minutes": 7.2,
           "name": "Akir Souare",
           "team": "PITT",
@@ -5267,7 +5267,7 @@
         },
         "45586994": {
           "status": "",
-          "proj": 11.96,
+          "proj": 12.0,
           "minutes": 8.6,
           "name": "Franck Kepnang",
           "team": "UK",
@@ -5321,7 +5321,7 @@
         },
         "45587308": {
           "status": "",
-          "proj": 9.72,
+          "proj": 9.76,
           "minutes": 12.3,
           "name": "Brent Bland",
           "team": "MIA",
@@ -5339,7 +5339,7 @@
         },
         "45587000": {
           "status": "",
-          "proj": 10.01,
+          "proj": 10.07,
           "minutes": 11.8,
           "name": "Gage Mayfield",
           "team": "OU",
@@ -5357,7 +5357,7 @@
         },
         "45587312": {
           "status": "",
-          "proj": 8.98,
+          "proj": 9.02,
           "minutes": 13.3,
           "name": "Dayton Forsythe",
           "team": "OU",
@@ -5375,7 +5375,7 @@
         },
         "45587316": {
           "status": "",
-          "proj": 12.65,
+          "proj": 12.71,
           "minutes": 29.5,
           "name": "Jalil Bethea",
           "team": "PITT",
@@ -5411,7 +5411,7 @@
         },
         "45587467": {
           "status": "",
-          "proj": 6.06,
+          "proj": 6.14,
           "minutes": 10.2,
           "name": "Andrija Bukumirovic",
           "team": "BC",
@@ -5429,7 +5429,7 @@
         },
         "45587004": {
           "status": "",
-          "proj": 8.15,
+          "proj": 8.04,
           "minutes": 11.2,
           "name": "Cameron Fens",
           "team": "UNC",
@@ -5519,7 +5519,7 @@
         },
         "45587328": {
           "status": "",
-          "proj": 5.68,
+          "proj": 5.76,
           "minutes": 10.8,
           "name": "Jacob Furphy",
           "team": "BC",
@@ -5528,7 +5528,7 @@
         },
         "45587330": {
           "status": "",
-          "proj": 7.39,
+          "proj": 7.42,
           "minutes": 8.9,
           "name": "Quincy Wadley",
           "team": "OU",
@@ -5573,7 +5573,7 @@
         },
         "45587334": {
           "status": "",
-          "proj": 8.73,
+          "proj": 8.77,
           "minutes": 12.4,
           "name": "Deron Rippey Jr.",
           "team": "DUKE",
@@ -5591,7 +5591,7 @@
         },
         "45587338": {
           "status": "",
-          "proj": 5.89,
+          "proj": 5.92,
           "minutes": 12.7,
           "name": "Jovani Ruff",
           "team": "CAL",
@@ -5609,7 +5609,7 @@
         },
         "45587026": {
           "status": "",
-          "proj": 5.93,
+          "proj": 5.97,
           "minutes": 11.1,
           "name": "Benjamin Mayhew",
           "team": "PITT",
@@ -5618,7 +5618,7 @@
         },
         "45587028": {
           "status": "",
-          "proj": 4.57,
+          "proj": 4.58,
           "minutes": 6.5,
           "name": "Nicolas Mitrovic",
           "team": "CAL",
@@ -5636,7 +5636,7 @@
         },
         "45587032": {
           "status": "",
-          "proj": 3.79,
+          "proj": 3.8,
           "minutes": 2.6,
           "name": "Timofei Rudovskii",
           "team": "PITT",
@@ -5672,7 +5672,7 @@
         },
         "45587040": {
           "status": "",
-          "proj": 2.96,
+          "proj": 2.93,
           "minutes": 2.0,
           "name": "John Holbrook",
           "team": "UNC",
@@ -5717,7 +5717,7 @@
         },
         "45587050": {
           "status": "",
-          "proj": 5.67,
+          "proj": 5.72,
           "minutes": 6.5,
           "name": "Jack Bailey",
           "team": "BC",
@@ -5726,7 +5726,7 @@
         },
         "45587052": {
           "status": "",
-          "proj": 2.61,
+          "proj": 2.63,
           "minutes": 2.0,
           "name": "Aly Tounkara",
           "team": "BC",
@@ -5771,7 +5771,7 @@
         },
         "45587062": {
           "status": "",
-          "proj": 3.49,
+          "proj": 3.51,
           "minutes": 3.4,
           "name": "Kraig Gilbert",
           "team": "PITT",
@@ -5807,7 +5807,7 @@
         },
         "45587070": {
           "status": "",
-          "proj": 3.18,
+          "proj": 3.19,
           "minutes": 3.6,
           "name": "Dominique Diomande",
           "team": "PITT",
@@ -5816,7 +5816,7 @@
         },
         "45587072": {
           "status": "",
-          "proj": 2.76,
+          "proj": 2.77,
           "minutes": 3.8,
           "name": "Dhiaukuei Manyiel Dut",
           "team": "CAL",
@@ -5870,7 +5870,7 @@
         },
         "45587084": {
           "status": "",
-          "proj": 1.95,
+          "proj": 1.96,
           "minutes": 2.8,
           "name": "Christopher Birden Jr.",
           "team": "MIA",
@@ -5879,7 +5879,7 @@
         },
         "45587086": {
           "status": "",
-          "proj": 2.48,
+          "proj": 2.49,
           "minutes": 2.9,
           "name": "Reece Potter",
           "team": "UK",
@@ -5996,7 +5996,7 @@
         },
         "45587112": {
           "status": "",
-          "proj": 5.45,
+          "proj": 5.48,
           "minutes": 3.9,
           "name": "Mantas Kocanas",
           "team": "CAL",
@@ -6014,7 +6014,7 @@
         },
         "45587116": {
           "status": "",
-          "proj": 4.92,
+          "proj": 4.94,
           "minutes": 7.8,
           "name": "DeSean Goode",
           "team": "MIA",
@@ -6023,7 +6023,7 @@
         },
         "45587118": {
           "status": "",
-          "proj": 5.29,
+          "proj": 5.31,
           "minutes": 9.0,
           "name": "Egor Ryzhov",
           "team": "MIA",
@@ -6032,7 +6032,7 @@
         },
         "45587120": {
           "status": "",
-          "proj": 6.56,
+          "proj": 6.58,
           "minutes": 8.8,
           "name": "Drew Scharnowski",
           "team": "DUKE",
@@ -6050,7 +6050,7 @@
         },
         "45587124": {
           "status": "",
-          "proj": 5.09,
+          "proj": 5.11,
           "minutes": 11.4,
           "name": "Armani Mighty",
           "team": "PITT",
@@ -6059,7 +6059,7 @@
         },
         "45587126": {
           "status": "",
-          "proj": 4.46,
+          "proj": 4.48,
           "minutes": 4.0,
           "name": "Justin McBride",
           "team": "UK",
@@ -6068,7 +6068,7 @@
         },
         "45587128": {
           "status": "",
-          "proj": 5.85,
+          "proj": 5.77,
           "minutes": 8.7,
           "name": "Alex Samodurov",
           "team": "UNC",
@@ -6122,7 +6122,7 @@
         },
         "45587140": {
           "status": "",
-          "proj": 5.93,
+          "proj": 5.97,
           "minutes": 11.1,
           "name": "Jajuan Nelson",
           "team": "PITT",
@@ -6158,7 +6158,7 @@
         },
         "45587342": {
           "status": "",
-          "proj": 5.85,
+          "proj": 5.97,
           "minutes": 6.0,
           "name": "Will Eggemeier",
           "team": "BC",
@@ -6167,7 +6167,7 @@
         },
         "45587344": {
           "status": "",
-          "proj": 3.89,
+          "proj": 3.9,
           "minutes": 6.0,
           "name": "Jameson O'Toole",
           "team": "BC",
@@ -6185,7 +6185,7 @@
         },
         "45587348": {
           "status": "",
-          "proj": 6.62,
+          "proj": 6.66,
           "minutes": 6.0,
           "name": "Nick Arnold",
           "team": "DUKE",
@@ -6275,7 +6275,7 @@
         },
         "45587368": {
           "status": "",
-          "proj": 5.85,
+          "proj": 5.97,
           "minutes": 6.0,
           "name": "Jordan Ghee",
           "team": "BC",
@@ -6302,7 +6302,7 @@
         },
         "45587374": {
           "status": "",
-          "proj": 2.28,
+          "proj": 2.26,
           "minutes": 2.3,
           "name": "Evan Smith",
           "team": "UNC",
@@ -6329,7 +6329,7 @@
         },
         "45587380": {
           "status": "",
-          "proj": 2.02,
+          "proj": 2.03,
           "minutes": 2.8,
           "name": "Ben Moser",
           "team": "OU",
@@ -6347,7 +6347,7 @@
         },
         "45587384": {
           "status": "",
-          "proj": 2.35,
+          "proj": 2.36,
           "minutes": 2.0,
           "name": "Gabriel Sularski",
           "team": "CAL",
@@ -6419,7 +6419,7 @@
         },
         "45587400": {
           "status": "",
-          "proj": 1.68,
+          "proj": 1.69,
           "minutes": 3.2,
           "name": "Quin Berger",
           "team": "MIA",
@@ -6428,7 +6428,7 @@
         },
         "45587402": {
           "status": "",
-          "proj": 4.8,
+          "proj": 4.82,
           "minutes": 3.9,
           "name": "Jermal Jones Jr.",
           "team": "PITT",
@@ -6473,7 +6473,7 @@
         },
         "45587412": {
           "status": "",
-          "proj": 2.99,
+          "proj": 3.0,
           "minutes": 3.5,
           "name": "Macari Moore",
           "team": "PITT",
@@ -6536,7 +6536,7 @@
         },
         "45587426": {
           "status": "",
-          "proj": 7.21,
+          "proj": 7.11,
           "minutes": 6.4,
           "name": "Isaiah Denis",
           "team": "UNC",
@@ -6626,7 +6626,7 @@
         },
         "45587470": {
           "status": "",
-          "proj": 2.45,
+          "proj": 2.46,
           "minutes": 2.0,
           "name": "Dionycius Bakare",
           "team": "CAL",
@@ -6635,7 +6635,7 @@
         },
         "45587473": {
           "status": "",
-          "proj": 4.11,
+          "proj": 4.06,
           "minutes": 5.8,
           "name": "Kevin Thomas",
           "team": "UNC",
@@ -6811,7 +6811,7 @@
         },
         "45587771": {
           "status": "",
-          "proj": 21.23,
+          "proj": 21.13,
           "minutes": 22.5,
           "name": "Mercy Miller",
           "team": "UH",
@@ -6829,7 +6829,7 @@
         },
         "45587493": {
           "status": "",
-          "proj": 28.98,
+          "proj": 29.02,
           "minutes": 31.5,
           "name": "Flory Bidunga",
           "team": "UL",
@@ -6838,7 +6838,7 @@
         },
         "45587773": {
           "status": "",
-          "proj": 26.31,
+          "proj": 26.23,
           "minutes": 30.6,
           "name": "Dedan Thomas Jr.",
           "team": "UH",
@@ -6856,7 +6856,7 @@
         },
         "45587497": {
           "status": "",
-          "proj": 26.43,
+          "proj": 26.83,
           "minutes": 31.5,
           "name": "Pharrel Payne",
           "team": "UMD",
@@ -6937,7 +6937,7 @@
         },
         "45587505": {
           "status": "",
-          "proj": 24.54,
+          "proj": 24.45,
           "minutes": 24.1,
           "name": "Joseph Tugler",
           "team": "UH",
@@ -7108,7 +7108,7 @@
         },
         "45587805": {
           "status": "",
-          "proj": 19.84,
+          "proj": 19.88,
           "minutes": 31.0,
           "name": "Karter Knox",
           "team": "UL",
@@ -7117,7 +7117,7 @@
         },
         "45588075": {
           "status": "",
-          "proj": 22.96,
+          "proj": 23.08,
           "minutes": 27.7,
           "name": "Eric Dailey Jr.",
           "team": "UCLA",
@@ -7162,7 +7162,7 @@
         },
         "45587811": {
           "status": "",
-          "proj": 21.27,
+          "proj": 21.3,
           "minutes": 33.7,
           "name": "Adrian Wooley",
           "team": "UL",
@@ -7243,7 +7243,7 @@
         },
         "45587815": {
           "status": "",
-          "proj": 19.0,
+          "proj": 19.02,
           "minutes": 20.7,
           "name": "De'Shayne Montgomery",
           "team": "UL",
@@ -7261,7 +7261,7 @@
         },
         "45587817": {
           "status": "",
-          "proj": 20.67,
+          "proj": 21.48,
           "minutes": 31.8,
           "name": "DJ Wagner",
           "team": "UMD",
@@ -7279,7 +7279,7 @@
         },
         "45587537": {
           "status": "",
-          "proj": 20.17,
+          "proj": 21.03,
           "minutes": 26.1,
           "name": "Baba Oladotun",
           "team": "UMD",
@@ -7351,7 +7351,7 @@
         },
         "45587829": {
           "status": "",
-          "proj": 20.27,
+          "proj": 20.3,
           "minutes": 37.8,
           "name": "Jackson Shelstad",
           "team": "UL",
@@ -7405,7 +7405,7 @@
         },
         "45587551": {
           "status": "",
-          "proj": 18.42,
+          "proj": 18.37,
           "minutes": 23.3,
           "name": "Delrecco Gillespie",
           "team": "UH",
@@ -7450,7 +7450,7 @@
         },
         "45587553": {
           "status": "",
-          "proj": 17.62,
+          "proj": 17.5,
           "minutes": 22.6,
           "name": "Tomislav Buljan",
           "team": "UMD",
@@ -7468,7 +7468,7 @@
         },
         "45587845": {
           "status": "",
-          "proj": 14.89,
+          "proj": 15.49,
           "minutes": 29.2,
           "name": "Mike McNair Jr.",
           "team": "UMD",
@@ -7576,7 +7576,7 @@
         },
         "45587569": {
           "status": "",
-          "proj": 15.4,
+          "proj": 15.41,
           "minutes": 27.2,
           "name": "Alvaro Folgueiras",
           "team": "UL",
@@ -7756,7 +7756,7 @@
         },
         "45587593": {
           "status": "",
-          "proj": 16.88,
+          "proj": 16.82,
           "minutes": 22.9,
           "name": "Chase McCarty",
           "team": "UH",
@@ -7783,7 +7783,7 @@
         },
         "45587871": {
           "status": "",
-          "proj": 16.05,
+          "proj": 15.99,
           "minutes": 21.7,
           "name": "Corey Hadnot II",
           "team": "UH",
@@ -7819,7 +7819,7 @@
         },
         "45587875": {
           "status": "",
-          "proj": 14.82,
+          "proj": 14.77,
           "minutes": 17.0,
           "name": "Chendall Weaver",
           "team": "UH",
@@ -7845,9 +7845,9 @@
           "salary": 4100
         },
         "45587599": {
-          "status": "",
+          "status": "OUT",
           "proj": 11.26,
-          "minutes": 9.5,
+          "minutes": 0.0,
           "name": "Filip Jovic",
           "team": "UCLA",
           "pos": "F",
@@ -7972,7 +7972,7 @@
         },
         "45587615": {
           "status": "",
-          "proj": 12.8,
+          "proj": 12.74,
           "minutes": 19.6,
           "name": "Arafan Diane",
           "team": "UH",
@@ -8188,7 +8188,7 @@
         },
         "45587637": {
           "status": "",
-          "proj": 7.99,
+          "proj": 8.0,
           "minutes": 14.0,
           "name": "Obinna Ekezie Jr.",
           "team": "UL",
@@ -8413,7 +8413,7 @@
         },
         "45587655": {
           "status": "",
-          "proj": 3.01,
+          "proj": 3.02,
           "minutes": 4.1,
           "name": "Boyuan Zhang",
           "team": "UL",
@@ -8467,7 +8467,7 @@
         },
         "45587667": {
           "status": "",
-          "proj": 8.42,
+          "proj": 8.39,
           "minutes": 11.9,
           "name": "Braden East",
           "team": "UH",
@@ -9097,7 +9097,7 @@
         },
         "45587999": {
           "status": "",
-          "proj": 6.4,
+          "proj": 6.37,
           "minutes": 6.6,
           "name": "Bryce Jackson",
           "team": "UH",
@@ -9214,7 +9214,7 @@
         },
         "45588025": {
           "status": "",
-          "proj": 4.35,
+          "proj": 4.33,
           "minutes": 4.6,
           "name": "Kordel Jefferson",
           "team": "UH",
@@ -10539,6 +10539,131 @@
       }
     }
   },
-  "alerts": [],
-  "updated": "2027-01-02T01:22:30Z"
+  "alerts": [
+    {
+      "id": "Classic 01/02 12:00PM, 10 Games|45586303|OUT",
+      "slate": "Classic 01/02 12:00PM, 10 Games",
+      "lock": "2027-01-02 01:00 PM ET",
+      "player": "Micah Handlogten",
+      "team": "MISS",
+      "pos": "F",
+      "salary": 5300,
+      "old_status": "",
+      "new_status": "OUT",
+      "source": "draftkings",
+      "note": "Listed OUT on DraftKings slate",
+      "detected": "2027-01-02T01:37:47Z",
+      "proj_before": 17.33,
+      "pivots": [
+        {
+          "player": "Roman Siulepa",
+          "team": "MISS",
+          "pos": "F",
+          "salary": 4400,
+          "proj": 15.34,
+          "value": 3.49,
+          "own": 1.27
+        },
+        {
+          "player": "Darrion Williams",
+          "team": "TTU",
+          "pos": "F",
+          "salary": 6000,
+          "proj": 24.67,
+          "value": 4.11,
+          "own": 12.13
+        },
+        {
+          "player": "Blake Buchanan",
+          "team": "ISU",
+          "pos": "F",
+          "salary": 5600,
+          "proj": 22.61,
+          "value": 4.04,
+          "own": 10.6
+        },
+        {
+          "player": "Isaac Celiscar",
+          "team": "BAY",
+          "pos": "F",
+          "salary": 5500,
+          "proj": 22.09,
+          "value": 4.02,
+          "own": 9.12
+        },
+        {
+          "player": "Santiago Trouet",
+          "team": "MISS",
+          "pos": "F",
+          "salary": 5700,
+          "proj": 21.09,
+          "value": 3.7,
+          "own": 7.07
+        }
+      ]
+    },
+    {
+      "id": "Classic 01/02 10:00PM, 10 Games (Night)|45587599|OUT",
+      "slate": "Classic 01/02 10:00PM, 10 Games (Night)",
+      "lock": "2027-01-02 06:00 PM ET",
+      "player": "Filip Jovic",
+      "team": "UCLA",
+      "pos": "F",
+      "salary": 4000,
+      "old_status": "",
+      "new_status": "OUT",
+      "source": "draftkings",
+      "note": "Listed OUT on DraftKings slate",
+      "detected": "2027-01-02T01:37:47Z",
+      "proj_before": 11.26,
+      "pivots": [
+        {
+          "player": "Bangot Dak",
+          "team": "VAND",
+          "pos": "F",
+          "salary": 4600,
+          "proj": 18.24,
+          "value": 3.97,
+          "own": 2.76
+        },
+        {
+          "player": "Chase McCarty",
+          "team": "UH",
+          "pos": "F",
+          "salary": 4200,
+          "proj": 16.82,
+          "value": 4.0,
+          "own": 1.81
+        },
+        {
+          "player": "Robbie Avila",
+          "team": "TCU",
+          "pos": "F",
+          "salary": 4500,
+          "proj": 16.4,
+          "value": 3.64,
+          "own": 1.62
+        },
+        {
+          "player": "Sebastian Williams-Adams",
+          "team": "VAND",
+          "pos": "F",
+          "salary": 4700,
+          "proj": 15.71,
+          "value": 3.34,
+          "own": 1.35
+        },
+        {
+          "player": "Austin Rapp",
+          "team": "WISC",
+          "pos": "F",
+          "salary": 3500,
+          "proj": 15.35,
+          "value": 4.39,
+          "own": 1.19
+        }
+      ]
+    }
+  ],
+  "updated": "2027-01-02T01:37:47Z"
 }

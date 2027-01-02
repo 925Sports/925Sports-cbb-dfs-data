@@ -232,6 +232,8 @@ def main():
                         'id': aid,
                         'slate': role,
                         'lock': lock,
+                        'tip': lock,
+                        'slate_lock': earliest[role].strftime('%Y-%m-%d %I:%M %p ET') if role in earliest else '',
                         'player': r.get('Player Name') or '',
                         'team': r.get('Team') or '',
                         'pos': r.get('Position') or '',
@@ -279,6 +281,10 @@ def main():
             slates.pop(role, None)
 
     write_json(STATE, state)
+    for a in kept:
+        a.setdefault('tip', a.get('lock', ''))
+        if not a.get('slate_lock') and a.get('slate') in earliest:
+            a['slate_lock'] = earliest[a['slate']].strftime('%Y-%m-%d %I:%M %p ET')
     newest = max(kept, key=lambda a: str(a.get('detected') or '')) if kept else None
     write_json(OUT, {'updated': detected, 'count': len(kept),
                      'latest_id': (newest or {}).get('id', ''),

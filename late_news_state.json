@@ -41,7 +41,7 @@
         },
         "45586539": {
           "status": "",
-          "proj": 31.42,
+          "proj": 31.93,
           "minutes": 35.4,
           "name": "Paul McNeil Jr.",
           "team": "NCST",
@@ -104,7 +104,7 @@
         },
         "45586249": {
           "status": "",
-          "proj": 27.09,
+          "proj": 26.47,
           "minutes": 29.9,
           "name": "Ven-Allen Lubin",
           "team": "NCST",
@@ -221,7 +221,7 @@
         },
         "45586567": {
           "status": "",
-          "proj": 28.01,
+          "proj": 27.57,
           "minutes": 36.8,
           "name": "Ace Buckner",
           "team": "CLEM",
@@ -365,7 +365,7 @@
         },
         "45586583": {
           "status": "",
-          "proj": 25.75,
+          "proj": 24.85,
           "minutes": 33.2,
           "name": "Preston Edmead",
           "team": "NCST",
@@ -707,7 +707,7 @@
         },
         "45586842": {
           "status": "",
-          "proj": 20.57,
+          "proj": 20.93,
           "minutes": 35.2,
           "name": "Liutauras Lelevicius",
           "team": "CLEM",
@@ -6928,7 +6928,7 @@
         },
         "45587503": {
           "status": "",
-          "proj": 25.72,
+          "proj": 25.63,
           "minutes": 25.0,
           "name": "Xavier Edmonds",
           "team": "TCU",
@@ -11223,5 +11223,5 @@
       ]
     }
   ],
-  "updated": "2027-01-02T05:52:23Z"
+  "updated": "2027-01-02T06:07:15Z"
 }

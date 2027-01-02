@@ -1,8 +1,8 @@
 {
-  "updated": "2027-01-02T02:07:21Z",
-  "count": 6,
-  "latest_id": "Classic 01/02 10:00PM, 10 Games (Night)|45587715|OUT",
-  "latest_detected": "2027-01-02T02:07:21Z",
+  "updated": "2027-01-02T02:23:06Z",
+  "count": 7,
+  "latest_id": "Classic 01/02 12:00PM, 10 Games|45586827|OUT",
+  "latest_detected": "2027-01-02T02:23:06Z",
   "alerts": [
     {
       "id": "Classic 01/02 12:00PM, 10 Games|45586303|OUT",
@@ -373,6 +373,68 @@
           "proj": 3.58,
           "value": 3.58,
           "own": 0.18
+        }
+      ]
+    },
+    {
+      "id": "Classic 01/02 12:00PM, 10 Games|45586827|OUT",
+      "slate": "Classic 01/02 12:00PM, 10 Games",
+      "lock": "2027-01-02 12:00 PM ET",
+      "player": "Grant Darbyshire",
+      "team": "CINCY",
+      "pos": "G",
+      "salary": 3000,
+      "old_status": "",
+      "new_status": "OUT",
+      "source": "draftkings",
+      "note": "Listed OUT on DraftKings slate",
+      "detected": "2027-01-02T02:23:06Z",
+      "proj_before": 5.89,
+      "pivots": [
+        {
+          "player": "Darin Smith Jr.",
+          "team": "RU",
+          "pos": "G",
+          "salary": 3700,
+          "proj": 11.72,
+          "value": 3.17,
+          "own": 0.42
+        },
+        {
+          "player": "Akai Fleming",
+          "team": "CINCY",
+          "pos": "G",
+          "salary": 3300,
+          "proj": 11.33,
+          "value": 3.43,
+          "own": 0.37
+        },
+        {
+          "player": "DaKari Spear",
+          "team": "TTU",
+          "pos": "G",
+          "salary": 3300,
+          "proj": 11.27,
+          "value": 3.42,
+          "own": 0.36
+        },
+        {
+          "player": "Trent Perry",
+          "team": "KU",
+          "pos": "G",
+          "salary": 3300,
+          "proj": 10.73,
+          "value": 3.25,
+          "own": 0.3
+        },
+        {
+          "player": "Darien Moore Jr.",
+          "team": "SHU",
+          "pos": "G",
+          "salary": 3000,
+          "proj": 10.32,
+          "value": 3.44,
+          "own": 0.27
         }
       ]
     }

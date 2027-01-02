@@ -3971,7 +3971,7 @@
         },
         "45587156": {
           "status": "",
-          "proj": 31.38,
+          "proj": 31.42,
           "minutes": 36.4,
           "name": "Rodney Rice",
           "team": "USC",
@@ -6785,7 +6785,7 @@
         "45587485": {
           "status": "",
           "proj": 27.83,
-          "minutes": 31.1,
+          "minutes": 31.0,
           "name": "Nick Townsend",
           "team": "STAN",
           "pos": "F",
@@ -6965,7 +6965,7 @@
         "45587787": {
           "status": "",
           "proj": 21.7,
-          "minutes": 31.5,
+          "minutes": 31.4,
           "name": "Julius Price",
           "team": "STAN",
           "pos": "G",
@@ -7550,7 +7550,7 @@
         "45587565": {
           "status": "QUESTIONABLE",
           "proj": 17.72,
-          "minutes": 26.5,
+          "minutes": 26.4,
           "name": "Austin Maurer",
           "team": "STAN",
           "pos": "F",
@@ -10540,5 +10540,5 @@
     }
   },
   "alerts": [],
-  "updated": "2027-01-01T23:52:17Z"
+  "updated": "2027-01-02T00:07:39Z"
 }

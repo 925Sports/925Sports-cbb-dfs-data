@@ -68,7 +68,7 @@
         },
         "45586543": {
           "status": "",
-          "proj": 40.25,
+          "proj": 40.37,
           "minutes": 38.0,
           "name": "Ryan Moesch",
           "team": "SYR",
@@ -401,7 +401,7 @@
         },
         "45586273": {
           "status": "",
-          "proj": 28.11,
+          "proj": 28.02,
           "minutes": 31.2,
           "name": "Amarri Monroe",
           "team": "SYR",
@@ -482,7 +482,7 @@
         },
         "45586279": {
           "status": "",
-          "proj": 19.43,
+          "proj": 19.64,
           "minutes": 25.9,
           "name": "Tylis Jordan",
           "team": "GT",
@@ -671,7 +671,7 @@
         },
         "45586839": {
           "status": "QUESTIONABLE",
-          "proj": 15.55,
+          "proj": 16.04,
           "minutes": 31.8,
           "name": "Kam Craft",
           "team": "GT",
@@ -752,7 +752,7 @@
         },
         "45586305": {
           "status": "",
-          "proj": 15.52,
+          "proj": 15.87,
           "minutes": 31.0,
           "name": "Mark Morano",
           "team": "SYR",
@@ -3953,7 +3953,7 @@
         },
         "45586860": {
           "status": "",
-          "proj": 30.78,
+          "proj": 30.32,
           "minutes": 28.8,
           "name": "Braden Frager",
           "team": "NEB",
@@ -4034,7 +4034,7 @@
         },
         "45586868": {
           "status": "",
-          "proj": 27.66,
+          "proj": 27.82,
           "minutes": 28.3,
           "name": "Pryce Sandfort",
           "team": "NEB",
@@ -4151,7 +4151,7 @@
         },
         "45587174": {
           "status": "",
-          "proj": 29.28,
+          "proj": 29.34,
           "minutes": 31.7,
           "name": "Money Williams",
           "team": "BC",
@@ -4394,7 +4394,7 @@
         },
         "45586906": {
           "status": "",
-          "proj": 21.35,
+          "proj": 21.25,
           "minutes": 20.7,
           "name": "Boden Kapke",
           "team": "NEB",
@@ -4619,7 +4619,7 @@
         },
         "45587224": {
           "status": "",
-          "proj": 14.82,
+          "proj": 16.03,
           "minutes": 24.0,
           "name": "Cale Jacobsen",
           "team": "NEB",
@@ -11223,5 +11223,5 @@
       ]
     }
   ],
-  "updated": "2027-01-02T05:22:23Z"
+  "updated": "2027-01-02T05:37:13Z"
 }

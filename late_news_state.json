@@ -6212,7 +6212,7 @@
         },
         "45587769": {
           "status": "",
-          "proj": 33.19,
+          "proj": 33.22,
           "minutes": 35.7,
           "name": "Amari Allen",
           "team": "BAMA",
@@ -6383,7 +6383,7 @@
         },
         "45587783": {
           "status": "",
-          "proj": 28.66,
+          "proj": 28.69,
           "minutes": 34.8,
           "name": "Aden Holloway",
           "team": "BAMA",
@@ -6401,7 +6401,7 @@
         },
         "45587787": {
           "status": "",
-          "proj": 21.49,
+          "proj": 21.62,
           "minutes": 31.3,
           "name": "Julius Price",
           "team": "STAN",
@@ -6437,7 +6437,7 @@
         },
         "45587791": {
           "status": "",
-          "proj": 22.75,
+          "proj": 22.8,
           "minutes": 31.8,
           "name": "Micah Robinson",
           "team": "TCU",
@@ -7040,7 +7040,7 @@
         },
         "45587571": {
           "status": "",
-          "proj": 15.65,
+          "proj": 15.68,
           "minutes": 20.7,
           "name": "Sebastian Williams-Adams",
           "team": "VAND",
@@ -9561,7 +9561,7 @@
         },
         "45589978": {
           "status": "",
-          "proj": 15.72,
+          "proj": 15.75,
           "minutes": 20.7,
           "name": "Sebastian Williams-Adams",
           "team": "VAND",
@@ -9642,7 +9642,7 @@
         },
         "45589947": {
           "status": "",
-          "proj": 15.72,
+          "proj": 15.75,
           "minutes": 20.7,
           "name": "Sebastian Williams-Adams",
           "team": "VAND",
@@ -13337,5 +13337,5 @@
       ]
     }
   ],
-  "updated": "2027-01-02T19:08:11Z"
+  "updated": "2027-01-02T19:22:45Z"
 }

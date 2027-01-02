@@ -41,7 +41,7 @@
         },
         "45586539": {
           "status": "",
-          "proj": 31.93,
+          "proj": 32.41,
           "minutes": 35.4,
           "name": "Paul McNeil Jr.",
           "team": "NCST",
@@ -104,7 +104,7 @@
         },
         "45586249": {
           "status": "",
-          "proj": 26.47,
+          "proj": 26.02,
           "minutes": 29.9,
           "name": "Ven-Allen Lubin",
           "team": "NCST",
@@ -212,7 +212,7 @@
         },
         "45586565": {
           "status": "",
-          "proj": 21.87,
+          "proj": 21.74,
           "minutes": 25.7,
           "name": "Tariq Francis",
           "team": "RU",
@@ -239,7 +239,7 @@
         },
         "45586257": {
           "status": "",
-          "proj": 29.22,
+          "proj": 29.64,
           "minutes": 30.0,
           "name": "Daniel Jacobsen",
           "team": "PUR",
@@ -266,7 +266,7 @@
         },
         "45586571": {
           "status": "QUESTIONABLE",
-          "proj": 24.49,
+          "proj": 24.4,
           "minutes": 25.3,
           "name": "Lino Mark",
           "team": "RU",
@@ -320,7 +320,7 @@
         },
         "45586265": {
           "status": "",
-          "proj": 21.94,
+          "proj": 21.82,
           "minutes": 25.8,
           "name": "Jamichael Stillwell",
           "team": "TTU",
@@ -329,7 +329,7 @@
         },
         "45586267": {
           "status": "",
-          "proj": 23.55,
+          "proj": 24.34,
           "minutes": 23.8,
           "name": "Christian Gurdak",
           "team": "RU",
@@ -365,7 +365,7 @@
         },
         "45586583": {
           "status": "",
-          "proj": 24.85,
+          "proj": 23.95,
           "minutes": 33.2,
           "name": "Preston Edmead",
           "team": "NCST",
@@ -608,7 +608,7 @@
         },
         "45586615": {
           "status": "",
-          "proj": 22.0,
+          "proj": 21.68,
           "minutes": 27.4,
           "name": "Luke Ertel",
           "team": "PUR",
@@ -698,7 +698,7 @@
         },
         "45586623": {
           "status": "",
-          "proj": 21.24,
+          "proj": 21.37,
           "minutes": 22.3,
           "name": "Antione West Jr.",
           "team": "PUR",
@@ -707,7 +707,7 @@
         },
         "45586842": {
           "status": "",
-          "proj": 20.93,
+          "proj": 21.08,
           "minutes": 35.2,
           "name": "Liutauras Lelevicius",
           "team": "CLEM",
@@ -725,7 +725,7 @@
         },
         "45586627": {
           "status": "",
-          "proj": 19.69,
+          "proj": 19.65,
           "minutes": 26.7,
           "name": "C.J. Cox",
           "team": "PUR",
@@ -842,7 +842,7 @@
         },
         "45586647": {
           "status": "QUESTIONABLE",
-          "proj": 17.01,
+          "proj": 17.1,
           "minutes": 28.0,
           "name": "Donovan Atwell",
           "team": "TTU",
@@ -851,7 +851,7 @@
         },
         "45586649": {
           "status": "",
-          "proj": 17.93,
+          "proj": 16.74,
           "minutes": 23.8,
           "name": "Jamichael Davis",
           "team": "RU",
@@ -1094,7 +1094,7 @@
         },
         "45586337": {
           "status": "",
-          "proj": 17.5,
+          "proj": 17.4,
           "minutes": 25.9,
           "name": "Caden Pierce",
           "team": "PUR",
@@ -1112,7 +1112,7 @@
         },
         "45586677": {
           "status": "",
-          "proj": 17.54,
+          "proj": 17.58,
           "minutes": 27.6,
           "name": "Jack Benter",
           "team": "PUR",
@@ -6694,7 +6694,7 @@
         },
         "45587755": {
           "status": "",
-          "proj": 33.2,
+          "proj": 33.67,
           "minutes": 26.8,
           "name": "Quentin Coleman",
           "team": "IL",
@@ -6730,7 +6730,7 @@
         },
         "45587759": {
           "status": "QUESTIONABLE",
-          "proj": 32.17,
+          "proj": 31.15,
           "minutes": 27.7,
           "name": "Andrej Stojakovic",
           "team": "IL",
@@ -7009,7 +7009,7 @@
         },
         "45587793": {
           "status": "",
-          "proj": 23.75,
+          "proj": 24.01,
           "minutes": 24.2,
           "name": "Stefan Vaaks",
           "team": "IL",
@@ -7018,7 +7018,7 @@
         },
         "45587511": {
           "status": "",
-          "proj": 22.58,
+          "proj": 22.75,
           "minutes": 24.5,
           "name": "Tomislav Ivisic",
           "team": "IL",
@@ -7090,7 +7090,7 @@
         },
         "45587519": {
           "status": "",
-          "proj": 19.35,
+          "proj": 20.6,
           "minutes": 19.8,
           "name": "David Mirkovic",
           "team": "IL",
@@ -7135,7 +7135,7 @@
         },
         "45587807": {
           "status": "",
-          "proj": 21.77,
+          "proj": 21.37,
           "minutes": 25.3,
           "name": "Ethan Brown",
           "team": "IL",
@@ -11223,5 +11223,5 @@
       ]
     }
   ],
-  "updated": "2027-01-02T06:37:15Z"
+  "updated": "2027-01-02T06:52:33Z"
 }

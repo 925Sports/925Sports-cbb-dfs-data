@@ -59,7 +59,7 @@
         },
         "45586541": {
           "status": "",
-          "proj": 31.02,
+          "proj": 31.1,
           "minutes": 29.4,
           "name": "Tyran Stokes",
           "team": "KU",
@@ -3318,7 +3318,7 @@
         },
         "45589845": {
           "status": "",
-          "proj": 32.04,
+          "proj": 32.12,
           "minutes": 29.4,
           "name": "Tyran Stokes",
           "team": "KU",
@@ -3363,7 +3363,7 @@
         },
         "45589813": {
           "status": "",
-          "proj": 32.04,
+          "proj": 32.12,
           "minutes": 29.4,
           "name": "Tyran Stokes",
           "team": "KU",
@@ -13132,5 +13132,5 @@
       ]
     }
   ],
-  "updated": "2027-01-02T11:07:22Z"
+  "updated": "2027-01-02T11:23:28Z"
 }

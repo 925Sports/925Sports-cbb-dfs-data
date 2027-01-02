@@ -10537,6 +10537,1370 @@
           "salary": 1000
         }
       }
+    },
+    "Classic 01/03 1:00PM, 5 Games": {
+      "first_seen": "2027-01-02T07:23:34Z",
+      "players": {
+        "45595436": {
+          "status": "",
+          "proj": 37.36,
+          "minutes": 31.5,
+          "name": "Jayden Reid",
+          "team": "MEM",
+          "pos": "G",
+          "salary": 10000
+        },
+        "45595438": {
+          "status": "",
+          "proj": 34.95,
+          "minutes": 35.9,
+          "name": "Keyshawn Hall",
+          "team": "STJN",
+          "pos": "F",
+          "salary": 9500
+        },
+        "45595440": {
+          "status": "",
+          "proj": 33.4,
+          "minutes": 38.0,
+          "name": "Jaland Lowe",
+          "team": "GU",
+          "pos": "G",
+          "salary": 9300
+        },
+        "45595442": {
+          "status": "OUT",
+          "proj": 0.0,
+          "minutes": 0.0,
+          "name": "Silas Demary Jr.",
+          "team": "UCONN",
+          "pos": "G",
+          "salary": 9200
+        },
+        "45595444": {
+          "status": "",
+          "proj": 34.57,
+          "minutes": 35.8,
+          "name": "Tyler Perkins",
+          "team": "VU",
+          "pos": "G",
+          "salary": 9000
+        },
+        "45595446": {
+          "status": "",
+          "proj": 31.64,
+          "minutes": 33.1,
+          "name": "Colben Landrew",
+          "team": "UCONN",
+          "pos": "F",
+          "salary": 8900
+        },
+        "45595448": {
+          "status": "",
+          "proj": 29.44,
+          "minutes": 36.2,
+          "name": "Quinn Ellis",
+          "team": "STJN",
+          "pos": "G",
+          "salary": 8800
+        },
+        "45595450": {
+          "status": "",
+          "proj": 31.47,
+          "minutes": 38.0,
+          "name": "Sonny Wilson",
+          "team": "USF",
+          "pos": "G",
+          "salary": 8700
+        },
+        "45595452": {
+          "status": "",
+          "proj": 32.49,
+          "minutes": 30.9,
+          "name": "Luigi Suigo",
+          "team": "VU",
+          "pos": "F",
+          "salary": 8600
+        },
+        "45595454": {
+          "status": "",
+          "proj": 35.0,
+          "minutes": 31.6,
+          "name": "Zayden High",
+          "team": "USF",
+          "pos": "F",
+          "salary": 8500
+        },
+        "45595456": {
+          "status": "",
+          "proj": 29.49,
+          "minutes": 34.5,
+          "name": "Braylon Mullins",
+          "team": "UCONN",
+          "pos": "G",
+          "salary": 8300
+        },
+        "45595458": {
+          "status": "",
+          "proj": 29.37,
+          "minutes": 30.2,
+          "name": "BJ Davis",
+          "team": "CRE",
+          "pos": "G",
+          "salary": 8200
+        },
+        "45595460": {
+          "status": "",
+          "proj": 29.45,
+          "minutes": 32.8,
+          "name": "Tounde Yessoufou",
+          "team": "STJN",
+          "pos": "G",
+          "salary": 8100
+        },
+        "45595462": {
+          "status": "",
+          "proj": 27.77,
+          "minutes": 34.6,
+          "name": "Wes Enis",
+          "team": "CRE",
+          "pos": "G",
+          "salary": 8000
+        },
+        "45595464": {
+          "status": "",
+          "proj": 26.57,
+          "minutes": 29.2,
+          "name": "Isaac Asuma",
+          "team": "MINN",
+          "pos": "G",
+          "salary": 7900
+        },
+        "45595466": {
+          "status": "",
+          "proj": 29.18,
+          "minutes": 35.9,
+          "name": "Jake West",
+          "team": "NW",
+          "pos": "G",
+          "salary": 7700
+        },
+        "45595468": {
+          "status": "",
+          "proj": 29.1,
+          "minutes": 28.2,
+          "name": "Jaylen Crocker-Johnson",
+          "team": "MINN",
+          "pos": "F",
+          "salary": 7600
+        },
+        "45595470": {
+          "status": "",
+          "proj": 27.47,
+          "minutes": 36.1,
+          "name": "Eduardo Klafke",
+          "team": "BUTLE",
+          "pos": "G",
+          "salary": 7500
+        },
+        "45595472": {
+          "status": "QUESTIONABLE",
+          "proj": 26.08,
+          "minutes": 27.8,
+          "name": "Na'jai Hines",
+          "team": "UCONN",
+          "pos": "F",
+          "salary": 7400
+        },
+        "45595474": {
+          "status": "OUT",
+          "proj": 0.0,
+          "minutes": 0.0,
+          "name": "Elmarko Jackson",
+          "team": "GU",
+          "pos": "G",
+          "salary": 7300
+        },
+        "45595476": {
+          "status": "",
+          "proj": 24.04,
+          "minutes": 38.0,
+          "name": "Kayvaun Mulready",
+          "team": "GU",
+          "pos": "G",
+          "salary": 7200
+        },
+        "45595478": {
+          "status": "OUT",
+          "proj": 0.0,
+          "minutes": 0.0,
+          "name": "Nik Khamenia",
+          "team": "UCONN",
+          "pos": "F",
+          "salary": 7100
+        },
+        "45595480": {
+          "status": "",
+          "proj": 26.71,
+          "minutes": 28.7,
+          "name": "Kyan Evans",
+          "team": "MINN",
+          "pos": "G",
+          "salary": 7000
+        },
+        "45595482": {
+          "status": "",
+          "proj": 29.58,
+          "minutes": 35.6,
+          "name": "Chris Davis Jr.",
+          "team": "USF",
+          "pos": "G",
+          "salary": 6900
+        },
+        "45595484": {
+          "status": "QUESTIONABLE",
+          "proj": 26.88,
+          "minutes": 26.9,
+          "name": "Jalen Jackson",
+          "team": "BUTLE",
+          "pos": "G",
+          "salary": 6800
+        },
+        "45595486": {
+          "status": "",
+          "proj": 24.04,
+          "minutes": 24.6,
+          "name": "Vince Iwuchukwu",
+          "team": "GU",
+          "pos": "F",
+          "salary": 6700
+        },
+        "45595488": {
+          "status": "",
+          "proj": 24.17,
+          "minutes": 29.2,
+          "name": "Luke Almodovar",
+          "team": "MEM",
+          "pos": "G",
+          "salary": 6600
+        },
+        "45595490": {
+          "status": "OUT",
+          "proj": 0.0,
+          "minutes": 0.0,
+          "name": "Devin Royal",
+          "team": "VU",
+          "pos": "F",
+          "salary": 6500
+        },
+        "45595492": {
+          "status": "",
+          "proj": 21.13,
+          "minutes": 34.9,
+          "name": "Jayden Ross",
+          "team": "UCONN",
+          "pos": "F",
+          "salary": 6400
+        },
+        "45595494": {
+          "status": "",
+          "proj": 19.72,
+          "minutes": 26.7,
+          "name": "Angelo Ciaravino",
+          "team": "NW",
+          "pos": "G",
+          "salary": 6300
+        },
+        "45595496": {
+          "status": "",
+          "proj": 24.89,
+          "minutes": 28.8,
+          "name": "Tylik Weeks",
+          "team": "MEM",
+          "pos": "F",
+          "salary": 6200
+        },
+        "45595498": {
+          "status": "",
+          "proj": 22.21,
+          "minutes": 30.0,
+          "name": "Jack Karasinski",
+          "team": "NW",
+          "pos": "F",
+          "salary": 6100
+        },
+        "45595500": {
+          "status": "",
+          "proj": 23.71,
+          "minutes": 31.0,
+          "name": "Kwame Evans Jr.",
+          "team": "VU",
+          "pos": "F",
+          "salary": 6000
+        },
+        "45595502": {
+          "status": "",
+          "proj": 22.29,
+          "minutes": 34.6,
+          "name": "Elijah Crawford",
+          "team": "VU",
+          "pos": "G",
+          "salary": 5900
+        },
+        "45595504": {
+          "status": "",
+          "proj": 24.01,
+          "minutes": 28.1,
+          "name": "Cade Tyson",
+          "team": "MINN",
+          "pos": "G/F",
+          "salary": 5800
+        },
+        "45595507": {
+          "status": "",
+          "proj": 19.52,
+          "minutes": 29.0,
+          "name": "Asim Djulovic",
+          "team": "BUTLE",
+          "pos": "F",
+          "salary": 5700
+        },
+        "45595509": {
+          "status": "",
+          "proj": 24.2,
+          "minutes": 32.7,
+          "name": "LA Pratt",
+          "team": "NW",
+          "pos": "G",
+          "salary": 5600
+        },
+        "45595511": {
+          "status": "",
+          "proj": 20.49,
+          "minutes": 28.6,
+          "name": "Rihards Vavers",
+          "team": "MEM",
+          "pos": "F",
+          "salary": 5500
+        },
+        "45595513": {
+          "status": "",
+          "proj": 16.97,
+          "minutes": 33.7,
+          "name": "Mike James",
+          "team": "USF",
+          "pos": "G",
+          "salary": 5400
+        },
+        "45595515": {
+          "status": "",
+          "proj": 20.88,
+          "minutes": 29.4,
+          "name": "Ruben Prey",
+          "team": "STJN",
+          "pos": "F",
+          "salary": 5300
+        },
+        "45595517": {
+          "status": "",
+          "proj": 15.09,
+          "minutes": 28.6,
+          "name": "Junior County",
+          "team": "UCONN",
+          "pos": "G",
+          "salary": 5200
+        },
+        "45595519": {
+          "status": "",
+          "proj": 19.31,
+          "minutes": 28.4,
+          "name": "Jackson McAndrew",
+          "team": "CRE",
+          "pos": "F",
+          "salary": 5100
+        },
+        "45595521": {
+          "status": "",
+          "proj": 13.83,
+          "minutes": 19.3,
+          "name": "Garrett Johnson",
+          "team": "USF",
+          "pos": "F",
+          "salary": 5000
+        },
+        "45595523": {
+          "status": "",
+          "proj": 8.21,
+          "minutes": 5.1,
+          "name": "Christian Moore",
+          "team": "BUTLE",
+          "pos": "F",
+          "salary": 5000
+        },
+        "45595525": {
+          "status": "",
+          "proj": 17.44,
+          "minutes": 36.4,
+          "name": "Jake Fiegen",
+          "team": "VU",
+          "pos": "G",
+          "salary": 4900
+        },
+        "45595527": {
+          "status": "",
+          "proj": 19.12,
+          "minutes": 26.9,
+          "name": "Josiah Parker",
+          "team": "GU",
+          "pos": "F",
+          "salary": 4900
+        },
+        "45595529": {
+          "status": "",
+          "proj": 18.3,
+          "minutes": 24.1,
+          "name": "Ian Jackson",
+          "team": "STJN",
+          "pos": "G",
+          "salary": 4800
+        },
+        "45595531": {
+          "status": "",
+          "proj": 17.06,
+          "minutes": 24.8,
+          "name": "Katrelle Harmon",
+          "team": "CRE",
+          "pos": "G",
+          "salary": 4800
+        },
+        "45595533": {
+          "status": "",
+          "proj": 18.37,
+          "minutes": 24.3,
+          "name": "Drayton Jones",
+          "team": "BUTLE",
+          "pos": "F",
+          "salary": 4700
+        },
+        "45595535": {
+          "status": "",
+          "proj": 14.69,
+          "minutes": 16.3,
+          "name": "Treyson Anderson",
+          "team": "BUTLE",
+          "pos": "F",
+          "salary": 4700
+        },
+        "45595537": {
+          "status": "",
+          "proj": 19.25,
+          "minutes": 19.2,
+          "name": "Malick Kordel",
+          "team": "MINN",
+          "pos": "F",
+          "salary": 4600
+        },
+        "45595539": {
+          "status": "QUESTIONABLE",
+          "proj": 16.37,
+          "minutes": 23.2,
+          "name": "Caleb Williams",
+          "team": "GU",
+          "pos": "F",
+          "salary": 4600
+        },
+        "45595541": {
+          "status": "",
+          "proj": 18.64,
+          "minutes": 16.8,
+          "name": "Oswin Erhunmwunse",
+          "team": "CRE",
+          "pos": "F",
+          "salary": 4500
+        },
+        "45595543": {
+          "status": "OUT",
+          "proj": 0.0,
+          "minutes": 0.0,
+          "name": "Nemanja Popovic",
+          "team": "MEM",
+          "pos": "F",
+          "salary": 4500
+        },
+        "45595545": {
+          "status": "OUT",
+          "proj": 0.0,
+          "minutes": 0.0,
+          "name": "Vyctorius Miller",
+          "team": "GU",
+          "pos": "G",
+          "salary": 4400
+        },
+        "45595547": {
+          "status": "",
+          "proj": 16.51,
+          "minutes": 23.5,
+          "name": "Okku Federiko",
+          "team": "NW",
+          "pos": "F",
+          "salary": 4400
+        },
+        "45595549": {
+          "status": "",
+          "proj": 13.03,
+          "minutes": 21.7,
+          "name": "Kai Shinholster",
+          "team": "MINN",
+          "pos": "G",
+          "salary": 4400
+        },
+        "45595551": {
+          "status": "",
+          "proj": 16.37,
+          "minutes": 17.6,
+          "name": "Fredrick King",
+          "team": "CRE",
+          "pos": "F",
+          "salary": 4300
+        },
+        "45595553": {
+          "status": "",
+          "proj": 12.65,
+          "minutes": 19.1,
+          "name": "Corneilous Williams",
+          "team": "MEM",
+          "pos": "F",
+          "salary": 4300
+        },
+        "45595555": {
+          "status": "",
+          "proj": 15.56,
+          "minutes": 20.4,
+          "name": "Austin Swartz",
+          "team": "CRE",
+          "pos": "G",
+          "salary": 4300
+        },
+        "45595557": {
+          "status": "",
+          "proj": 14.78,
+          "minutes": 22.6,
+          "name": "Josh Omojafo",
+          "team": "USF",
+          "pos": "G",
+          "salary": 4200
+        },
+        "45595559": {
+          "status": "",
+          "proj": 16.57,
+          "minutes": 16.4,
+          "name": "Bobby Durkin",
+          "team": "MINN",
+          "pos": "F",
+          "salary": 4200
+        },
+        "45595561": {
+          "status": "",
+          "proj": 14.45,
+          "minutes": 20.2,
+          "name": "Samu Adler",
+          "team": "BUTLE",
+          "pos": "G",
+          "salary": 4200
+        },
+        "45595563": {
+          "status": "",
+          "proj": 13.53,
+          "minutes": 11.9,
+          "name": "Chol Machot",
+          "team": "GU",
+          "pos": "F",
+          "salary": 4100
+        },
+        "45595565": {
+          "status": "",
+          "proj": 15.0,
+          "minutes": 27.2,
+          "name": "Phoenix Gill",
+          "team": "NW",
+          "pos": "G",
+          "salary": 4100
+        },
+        "45595567": {
+          "status": "QUESTIONABLE",
+          "proj": 10.43,
+          "minutes": 10.7,
+          "name": "Grayson Grove",
+          "team": "MINN",
+          "pos": "F",
+          "salary": 4100
+        },
+        "45595569": {
+          "status": "",
+          "proj": 12.0,
+          "minutes": 17.3,
+          "name": "Hudson Greer",
+          "team": "CRE",
+          "pos": "G",
+          "salary": 4000
+        },
+        "45595571": {
+          "status": "",
+          "proj": 11.76,
+          "minutes": 23.5,
+          "name": "Samis Calderon",
+          "team": "BUTLE",
+          "pos": "F",
+          "salary": 4000
+        },
+        "45595573": {
+          "status": "",
+          "proj": 10.63,
+          "minutes": 15.0,
+          "name": "Reed Bailey",
+          "team": "STJN",
+          "pos": "F",
+          "salary": 4000
+        },
+        "45595575": {
+          "status": "",
+          "proj": 10.83,
+          "minutes": 13.0,
+          "name": "Adam Oumiddoch",
+          "team": "VU",
+          "pos": "G",
+          "salary": 3900
+        },
+        "45595577": {
+          "status": "",
+          "proj": 12.05,
+          "minutes": 18.5,
+          "name": "Maxim Logue",
+          "team": "MEM",
+          "pos": "F",
+          "salary": 3900
+        },
+        "45595579": {
+          "status": "",
+          "proj": 9.46,
+          "minutes": 12.8,
+          "name": "Josh Holloway",
+          "team": "MEM",
+          "pos": "G",
+          "salary": 3900
+        },
+        "45595581": {
+          "status": "",
+          "proj": 9.8,
+          "minutes": 10.8,
+          "name": "Babacar Sane",
+          "team": "STJN",
+          "pos": "F",
+          "salary": 3800
+        },
+        "45595583": {
+          "status": "",
+          "proj": 8.88,
+          "minutes": 14.5,
+          "name": "Lefteris Liotopoulos",
+          "team": "STJN",
+          "pos": "G",
+          "salary": 3800
+        },
+        "45595585": {
+          "status": "",
+          "proj": 11.13,
+          "minutes": 12.7,
+          "name": "Oskar Giltay",
+          "team": "UCONN",
+          "pos": "F",
+          "salary": 3800
+        },
+        "45595587": {
+          "status": "",
+          "proj": 14.9,
+          "minutes": 12.5,
+          "name": "Jasen Green",
+          "team": "CRE",
+          "pos": "F",
+          "salary": 3700
+        },
+        "45595589": {
+          "status": "",
+          "proj": 9.5,
+          "minutes": 5.1,
+          "name": "Lazar Stojkovic",
+          "team": "STJN",
+          "pos": "F",
+          "salary": 3700
+        },
+        "45595591": {
+          "status": "",
+          "proj": 8.11,
+          "minutes": 8.4,
+          "name": "Tiefing Diawara",
+          "team": "USF",
+          "pos": "F",
+          "salary": 3700
+        },
+        "45595593": {
+          "status": "OUT",
+          "proj": 0.0,
+          "minutes": 0.0,
+          "name": "Jayden Hodge",
+          "team": "NW",
+          "pos": "G",
+          "salary": 3600
+        },
+        "45595595": {
+          "status": "",
+          "proj": 9.45,
+          "minutes": 11.2,
+          "name": "Chadrack Mpoyi",
+          "team": "MINN",
+          "pos": "F",
+          "salary": 3600
+        },
+        "45595597": {
+          "status": "",
+          "proj": 7.94,
+          "minutes": 16.1,
+          "name": "Nils Machowski",
+          "team": "UCONN",
+          "pos": "G",
+          "salary": 3600
+        },
+        "45595599": {
+          "status": "OUT",
+          "proj": 0.0,
+          "minutes": 0.0,
+          "name": "Zsombor Maronka",
+          "team": "STJN",
+          "pos": "F",
+          "salary": 3500
+        },
+        "45595601": {
+          "status": "",
+          "proj": 9.33,
+          "minutes": 11.5,
+          "name": "Julius Thedford",
+          "team": "MEM",
+          "pos": "G",
+          "salary": 3500
+        },
+        "45595603": {
+          "status": "",
+          "proj": 9.6,
+          "minutes": 9.5,
+          "name": "William Whorton",
+          "team": "MEM",
+          "pos": "F",
+          "salary": 3500
+        },
+        "45595605": {
+          "status": "",
+          "proj": 9.16,
+          "minutes": 16.3,
+          "name": "Baron Walker",
+          "team": "BUTLE",
+          "pos": "G",
+          "salary": 3500
+        },
+        "45595607": {
+          "status": "",
+          "proj": 6.8,
+          "minutes": 16.1,
+          "name": "Yohan Traore",
+          "team": "NW",
+          "pos": "F",
+          "salary": 3500
+        },
+        "45595609": {
+          "status": "OUT",
+          "proj": 0.0,
+          "minutes": 0.0,
+          "name": "Solo Ball",
+          "team": "UCONN",
+          "pos": "G",
+          "salary": 3400
+        },
+        "45595611": {
+          "status": "",
+          "proj": 10.26,
+          "minutes": 10.5,
+          "name": "Andrej Shoshkikj",
+          "team": "USF",
+          "pos": "G",
+          "salary": 3400
+        },
+        "45595613": {
+          "status": "",
+          "proj": 5.78,
+          "minutes": 10.3,
+          "name": "Egor Amosov",
+          "team": "UCONN",
+          "pos": "F",
+          "salary": 3400
+        },
+        "45595615": {
+          "status": "",
+          "proj": 6.63,
+          "minutes": 4.5,
+          "name": "Nico Onyekwere",
+          "team": "VU",
+          "pos": "F",
+          "salary": 3400
+        },
+        "45595617": {
+          "status": "",
+          "proj": 11.0,
+          "minutes": 11.6,
+          "name": "Jordan Ellerbee",
+          "team": "BUTLE",
+          "pos": "G",
+          "salary": 3400
+        },
+        "45595619": {
+          "status": "",
+          "proj": 6.73,
+          "minutes": 13.0,
+          "name": "Gabriel Landeira",
+          "team": "GU",
+          "pos": "G",
+          "salary": 3300
+        },
+        "45595621": {
+          "status": "",
+          "proj": 9.03,
+          "minutes": 6.9,
+          "name": "Nolen Anderson",
+          "team": "MINN",
+          "pos": "F",
+          "salary": 3300
+        },
+        "45595623": {
+          "status": "",
+          "proj": 6.99,
+          "minutes": 6.5,
+          "name": "Jerry Deng",
+          "team": "MEM",
+          "pos": "F",
+          "salary": 3300
+        },
+        "45595625": {
+          "status": "",
+          "proj": 7.27,
+          "minutes": 9.4,
+          "name": "Cello Jackson Jr.",
+          "team": "MEM",
+          "pos": "G",
+          "salary": 3300
+        },
+        "45595627": {
+          "status": "",
+          "proj": 6.26,
+          "minutes": 5.9,
+          "name": "Brody Robinson",
+          "team": "CRE",
+          "pos": "G",
+          "salary": 3200
+        },
+        "45595629": {
+          "status": "",
+          "proj": 4.29,
+          "minutes": 9.8,
+          "name": "Avery Brown",
+          "team": "STJN",
+          "pos": "G",
+          "salary": 3200
+        },
+        "45595631": {
+          "status": "",
+          "proj": 6.51,
+          "minutes": 11.2,
+          "name": "Nolan Groves",
+          "team": "MINN",
+          "pos": "G",
+          "salary": 3200
+        },
+        "45595633": {
+          "status": "",
+          "proj": 6.09,
+          "minutes": 14.4,
+          "name": "Colin Smith",
+          "team": "NW",
+          "pos": "F",
+          "salary": 3200
+        },
+        "45595635": {
+          "status": "OUT",
+          "proj": 0.0,
+          "minutes": 0.0,
+          "name": "Joshua Lewis",
+          "team": "USF",
+          "pos": "F",
+          "salary": 3100
+        },
+        "45595637": {
+          "status": "",
+          "proj": 5.87,
+          "minutes": 4.7,
+          "name": "Trevon Carter-Givens",
+          "team": "CRE",
+          "pos": "F",
+          "salary": 3100
+        },
+        "45595639": {
+          "status": "",
+          "proj": 4.19,
+          "minutes": 3.6,
+          "name": "Kyle Cuffe Jr.",
+          "team": "STJN",
+          "pos": "G",
+          "salary": 3100
+        },
+        "45595641": {
+          "status": "",
+          "proj": 5.62,
+          "minutes": 6.9,
+          "name": "Malachi Palmer",
+          "team": "MINN",
+          "pos": "G",
+          "salary": 3100
+        },
+        "45595643": {
+          "status": "",
+          "proj": 7.36,
+          "minutes": 12.1,
+          "name": "Brandin Cummings",
+          "team": "MEM",
+          "pos": "G",
+          "salary": 3100
+        },
+        "45595645": {
+          "status": "",
+          "proj": 3.6,
+          "minutes": 7.5,
+          "name": "Darryl Simmons II",
+          "team": "VU",
+          "pos": "G",
+          "salary": 3000
+        },
+        "45595647": {
+          "status": "",
+          "proj": 6.25,
+          "minutes": 7.0,
+          "name": "Bryson Cardinal",
+          "team": "BUTLE",
+          "pos": "F",
+          "salary": 3000
+        },
+        "45595649": {
+          "status": "",
+          "proj": 2.01,
+          "minutes": 2.2,
+          "name": "Abdou Samb",
+          "team": "VU",
+          "pos": "F",
+          "salary": 3000
+        },
+        "45595651": {
+          "status": "",
+          "proj": 4.19,
+          "minutes": 6.1,
+          "name": "Jake Feldhaus",
+          "team": "USF",
+          "pos": "F",
+          "salary": 3000
+        },
+        "45595653": {
+          "status": "",
+          "proj": 6.05,
+          "minutes": 6.0,
+          "name": "Elijah Eschmeyer",
+          "team": "NW",
+          "pos": "F",
+          "salary": 3000
+        },
+        "45595655": {
+          "status": "",
+          "proj": 2.09,
+          "minutes": 2.0,
+          "name": "Wesly Rosa",
+          "team": "CRE",
+          "pos": "F",
+          "salary": 3000
+        },
+        "45595657": {
+          "status": "OUT",
+          "proj": 0.0,
+          "minutes": 0.0,
+          "name": "Ryan Soulis",
+          "team": "NW",
+          "pos": "F",
+          "salary": 3000
+        },
+        "45595659": {
+          "status": "",
+          "proj": 1.88,
+          "minutes": 2.0,
+          "name": "Elmir Dzafic",
+          "team": "UCONN",
+          "pos": "F",
+          "salary": 3000
+        },
+        "45595661": {
+          "status": "",
+          "proj": 5.01,
+          "minutes": 5.3,
+          "name": "Herly Brutus",
+          "team": "BUTLE",
+          "pos": "F",
+          "salary": 3000
+        },
+        "45595663": {
+          "status": "",
+          "proj": 3.15,
+          "minutes": 4.2,
+          "name": "Marko Maric",
+          "team": "BUTLE",
+          "pos": "F",
+          "salary": 3000
+        },
+        "45595665": {
+          "status": "",
+          "proj": 2.65,
+          "minutes": 3.1,
+          "name": "Kevin Ndzie",
+          "team": "BUTLE",
+          "pos": "F",
+          "salary": 3000
+        },
+        "45595667": {
+          "status": "",
+          "proj": 2.9,
+          "minutes": 2.0,
+          "name": "Reph Stevenson",
+          "team": "USF",
+          "pos": "F",
+          "salary": 3000
+        },
+        "45595669": {
+          "status": "",
+          "proj": 2.33,
+          "minutes": 3.1,
+          "name": "Richard Goods",
+          "team": "USF",
+          "pos": "F",
+          "salary": 3000
+        },
+        "45595671": {
+          "status": "",
+          "proj": 6.05,
+          "minutes": 2.0,
+          "name": "Isaiah Shaw",
+          "team": "UCONN",
+          "pos": "F",
+          "salary": 3000
+        },
+        "45595673": {
+          "status": "",
+          "proj": 4.86,
+          "minutes": 5.3,
+          "name": "Isaac Traudt",
+          "team": "CRE",
+          "pos": "F",
+          "salary": 3000
+        },
+        "45595675": {
+          "status": "QUESTIONABLE",
+          "proj": 3.63,
+          "minutes": 4.0,
+          "name": "Justin Caldwell",
+          "team": "GU",
+          "pos": "F",
+          "salary": 3000
+        },
+        "45595677": {
+          "status": "",
+          "proj": 4.92,
+          "minutes": 2.0,
+          "name": "Jacob Ross",
+          "team": "UCONN",
+          "pos": "F",
+          "salary": 3000
+        },
+        "45595679": {
+          "status": "",
+          "proj": 4.09,
+          "minutes": 5.3,
+          "name": "Pedro Pastre",
+          "team": "GU",
+          "pos": "F",
+          "salary": 3000
+        },
+        "45595681": {
+          "status": "",
+          "proj": 3.83,
+          "minutes": 6.2,
+          "name": "Theo Edema",
+          "team": "STJN",
+          "pos": "F",
+          "salary": 3000
+        },
+        "45595683": {
+          "status": "",
+          "proj": 3.74,
+          "minutes": 3.2,
+          "name": "Seal Diouf",
+          "team": "GU",
+          "pos": "F",
+          "salary": 3000
+        },
+        "45595685": {
+          "status": "",
+          "proj": 6.37,
+          "minutes": 8.4,
+          "name": "Symon Ghai",
+          "team": "NW",
+          "pos": "F",
+          "salary": 3000
+        },
+        "45595687": {
+          "status": "OUT",
+          "proj": 0.0,
+          "minutes": 0.0,
+          "name": "Fred Smith Jr.",
+          "team": "MEM",
+          "pos": "F",
+          "salary": 3000
+        },
+        "45595689": {
+          "status": "OUT",
+          "proj": 0.0,
+          "minutes": 0.0,
+          "name": "Matt Hodge",
+          "team": "VU",
+          "pos": "F",
+          "salary": 3000
+        },
+        "45595691": {
+          "status": "OUT",
+          "proj": 0.0,
+          "minutes": 0.0,
+          "name": "Donnie Freeman",
+          "team": "STJN",
+          "pos": "F",
+          "salary": 3000
+        },
+        "45595693": {
+          "status": "",
+          "proj": 2.31,
+          "minutes": 2.0,
+          "name": "Michael Van Raaphorst",
+          "team": "GU",
+          "pos": "G",
+          "salary": 3000
+        },
+        "45595695": {
+          "status": "",
+          "proj": 3.43,
+          "minutes": 2.0,
+          "name": "Shane Thomas",
+          "team": "CRE",
+          "pos": "G",
+          "salary": 3000
+        },
+        "45595697": {
+          "status": "",
+          "proj": 3.26,
+          "minutes": 4.0,
+          "name": "Ethan McComb",
+          "team": "BUTLE",
+          "pos": "G",
+          "salary": 3000
+        },
+        "45595699": {
+          "status": "",
+          "proj": 2.73,
+          "minutes": 2.6,
+          "name": "Parker Pounds",
+          "team": "MEM",
+          "pos": "G",
+          "salary": 3000
+        },
+        "45595701": {
+          "status": "",
+          "proj": 2.15,
+          "minutes": 2.1,
+          "name": "Wade Chiddick",
+          "team": "VU",
+          "pos": "G",
+          "salary": 3000
+        },
+        "45595703": {
+          "status": "",
+          "proj": 1.9,
+          "minutes": 2.0,
+          "name": "Max Lorenson",
+          "team": "MINN",
+          "pos": "G",
+          "salary": 3000
+        },
+        "45595705": {
+          "status": "",
+          "proj": 2.86,
+          "minutes": 2.0,
+          "name": "Donovan Waleskowski",
+          "team": "USF",
+          "pos": "G",
+          "salary": 3000
+        },
+        "45595707": {
+          "status": "",
+          "proj": 6.05,
+          "minutes": 2.0,
+          "name": "Brady Muller",
+          "team": "VU",
+          "pos": "G",
+          "salary": 3000
+        },
+        "45595709": {
+          "status": "",
+          "proj": 1.71,
+          "minutes": 2.0,
+          "name": "Blake Nixon Jr.",
+          "team": "MINN",
+          "pos": "G",
+          "salary": 3000
+        },
+        "45595711": {
+          "status": "",
+          "proj": 1.64,
+          "minutes": 2.0,
+          "name": "Fotis Konstantinidis",
+          "team": "STJN",
+          "pos": "G",
+          "salary": 3000
+        },
+        "45595713": {
+          "status": "",
+          "proj": 2.68,
+          "minutes": 3.4,
+          "name": "Jayden Johnson",
+          "team": "USF",
+          "pos": "G",
+          "salary": 3000
+        },
+        "45595715": {
+          "status": "OUT",
+          "proj": 0.0,
+          "minutes": 0.0,
+          "name": "Athan Olivier IV",
+          "team": "GU",
+          "pos": "G",
+          "salary": 3000
+        },
+        "45595717": {
+          "status": "",
+          "proj": 2.52,
+          "minutes": 2.9,
+          "name": "Mason Moses",
+          "team": "GU",
+          "pos": "G",
+          "salary": 3000
+        },
+        "45595719": {
+          "status": "",
+          "proj": 4.05,
+          "minutes": 4.8,
+          "name": "Kayden Edwards",
+          "team": "CRE",
+          "pos": "G",
+          "salary": 3000
+        },
+        "45595721": {
+          "status": "",
+          "proj": 3.55,
+          "minutes": 3.9,
+          "name": "Cedric Tomes",
+          "team": "MINN",
+          "pos": "G",
+          "salary": 3000
+        },
+        "45595723": {
+          "status": "",
+          "proj": 2.88,
+          "minutes": 3.9,
+          "name": "Casper Pohto",
+          "team": "STJN",
+          "pos": "G",
+          "salary": 3000
+        },
+        "45595725": {
+          "status": "",
+          "proj": 4.39,
+          "minutes": 5.9,
+          "name": "Dylan Williams",
+          "team": "NW",
+          "pos": "G",
+          "salary": 3000
+        },
+        "45595727": {
+          "status": "",
+          "proj": 2.86,
+          "minutes": 2.0,
+          "name": "Carter Fisk",
+          "team": "VU",
+          "pos": "G",
+          "salary": 3000
+        },
+        "45595729": {
+          "status": "",
+          "proj": 3.82,
+          "minutes": 5.9,
+          "name": "Darren Moore",
+          "team": "USF",
+          "pos": "G",
+          "salary": 3000
+        },
+        "45595731": {
+          "status": "",
+          "proj": 1.54,
+          "minutes": 2.0,
+          "name": "Jaye Nash",
+          "team": "UCONN",
+          "pos": "G",
+          "salary": 3000
+        },
+        "45595733": {
+          "status": "",
+          "proj": 4.3,
+          "minutes": 3.7,
+          "name": "Aleksej Kostic",
+          "team": "NW",
+          "pos": "G",
+          "salary": 3000
+        },
+        "45595735": {
+          "status": "OUT",
+          "proj": 0.0,
+          "minutes": 0.0,
+          "name": "AJ Dancler",
+          "team": "USF",
+          "pos": "G",
+          "salary": 3000
+        },
+        "45595737": {
+          "status": "",
+          "proj": 6.92,
+          "minutes": 2.7,
+          "name": "Winters Grady",
+          "team": "MINN",
+          "pos": "G/F",
+          "salary": 3000
+        }
+      }
     }
   },
   "alerts": [
@@ -11223,5 +12587,5 @@
       ]
     }
   ],
-  "updated": "2027-01-02T07:14:41Z"
+  "updated": "2027-01-02T07:23:34Z"
 }

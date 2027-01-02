@@ -18,7 +18,7 @@ event_id,commence_time,home_team,away_team,home_abbr,away_abbr,spread_home,sprea
 401921898,2027-01-02T17:00Z,Purdue Boilermakers,Rutgers Scarlet Knights,PUR,RUTG,-8.5,8.5,151.5,80.0,71.5,,,Draft Kings
 401921893,2027-01-02T17:00Z,Iowa Hawkeyes,Ohio State Buckeyes,IOWA,OSU,-3.5,3.5,140.5,72.0,68.5,,,Draft Kings
 401920585,2027-01-02T17:00Z,Xavier Musketeers,Seton Hall Pirates,XAV,HALL,-7.5,7.5,140.5,74.0,66.5,,,Draft Kings
-401918105,2027-01-02T17:00Z,Syracuse Orange,Georgia Tech Yellow Jackets,SYR,GT,-16.5,16.5,149.5,83.0,66.5,,,Draft Kings
+401918105,2027-01-02T17:00Z,Syracuse Orange,Georgia Tech Yellow Jackets,SYR,GT,-16.5,16.5,148.5,82.5,66.0,,,Draft Kings
 401913273,2027-01-02T17:00Z,UMass Lowell River Hawks,New Hampshire Wildcats,UML,UNH,,,,,,,,
 401905219,2027-01-02T17:00Z,Campbell Fighting Camels,Towson Tigers,CAM,TOW,-1.5,1.5,139.5,70.5,69.0,,,Draft Kings
 401927217,2027-01-02T17:30Z,VCU Rams,Duquesne Dukes,VCU,DUQ,-14.5,14.5,143.5,79.0,64.5,,,Draft Kings
@@ -37,7 +37,7 @@ event_id,commence_time,home_team,away_team,home_abbr,away_abbr,spread_home,sprea
 401921782,2027-01-02T19:00Z,Indiana Hoosiers,USC Trojans,IU,USC,-6.5,6.5,154.5,80.5,74.0,,,Draft Kings
 401918103,2027-01-02T19:00Z,Pittsburgh Panthers,Miami Hurricanes,PITT,MIA,6.5,-6.5,151.5,72.5,79.0,,,Draft Kings
 401927638,2027-01-02T19:00Z,Temple Owls,UTSA Roadrunners,TEM,UTSA,-11.5,11.5,151.5,81.5,70.0,,,Draft Kings
-401927637,2027-01-02T19:00Z,UAB Blazers,East Carolina Pirates,UAB,ECU,-6.5,6.5,150.5,78.5,72.0,,,Draft Kings
+401927637,2027-01-02T19:00Z,UAB Blazers,East Carolina Pirates,UAB,ECU,-7.5,7.5,150.5,79.0,71.5,,,Draft Kings
 401925904,2027-01-02T19:00Z,Norfolk State Spartans,North Carolina Central Eagles,NORF,NCCU,,,,,,,,
 401923405,2027-01-02T19:00Z,Lehigh Mountain Hawks,Boston University Terriers,LEH,BU,,,,,,,,
 401922528,2027-01-02T19:00Z,Northern Iowa Panthers,Evansville Purple Aces,UNI,EVAN,-5.5,5.5,148.5,77.0,71.5,,,Draft Kings
@@ -47,7 +47,7 @@ event_id,commence_time,home_team,away_team,home_abbr,away_abbr,spread_home,sprea
 401921895,2027-01-02T19:00Z,Michigan Wolverines,Washington Huskies,MICH,WASH,-11.5,11.5,161.5,86.5,75.0,,,Draft Kings
 401921292,2027-01-02T19:00Z,American University Eagles,Holy Cross Crusaders,AMER,HC,,,,,,,,
 401921249,2027-01-02T19:00Z,Navy Midshipmen,Bucknell Bison,NAVY,BUCK,,,,,,,,
-401920584,2027-01-02T19:00Z,DePaul Blue Demons,Providence Friars,DEP,PROV,-1.5,1.5,141.5,71.5,70.0,,,Draft Kings
+401920584,2027-01-02T19:00Z,DePaul Blue Demons,Providence Friars,DEP,PROV,-1.5,1.5,140.5,71.0,69.5,,,Draft Kings
 401919856,2027-01-02T19:00Z,Stonehill Skyhawks,Wagner Seahawks,STO,WAG,,,,,,,,
 401919596,2027-01-02T19:00Z,Chicago State Cougars,Central Connecticut Blue Devils,CHST,CCSU,,,,,,,,
 401917961,2027-01-02T19:00Z,West Florida Argonauts,Austin Peay Governors,UWF,APSU,,,,,,,,
@@ -67,7 +67,7 @@ event_id,commence_time,home_team,away_team,home_abbr,away_abbr,spread_home,sprea
 401905217,2027-01-02T19:00Z,Hofstra Pride,Stony Brook Seawolves,HOF,STBK,3.5,-3.5,129.5,63.0,66.5,,,Draft Kings
 401918100,2027-01-02T19:15Z,Duke Blue Devils,California Golden Bears,DUKE,CAL,-16.5,16.5,145.5,81.0,64.5,,,Draft Kings
 401927216,2027-01-02T19:30Z,Davidson Wildcats,Dayton Flyers,DAV,DAY,-5.5,5.5,139.5,72.5,67.0,,,Draft Kings
-401922530,2027-01-02T20:00Z,Valparaiso Beacons,Southern Illinois Salukis,VAL,SIU,-5.5,5.5,156.5,81.0,75.5,,,Draft Kings
+401922530,2027-01-02T20:00Z,Valparaiso Beacons,Southern Illinois Salukis,VAL,SIU,-5.5,5.5,155.5,80.5,75.0,,,Draft Kings
 401921018,2027-01-02T20:00Z,Kansas City Roos,Spurgeon Knights,KC,SPGN,,,,,,,,
 401920855,2027-01-02T20:00Z,St. Thomas Tommies,St. Olaf Oles,STMN,OLAF,,,,,,,,
 401911966,2027-01-02T20:00Z,Georgia Southern Eagles,Southern Miss Golden Eagles,GASO,USM,-3.5,3.5,159.5,81.5,78.0,,,Draft Kings
@@ -94,7 +94,7 @@ event_id,commence_time,home_team,away_team,home_abbr,away_abbr,spread_home,sprea
 401911969,2027-01-02T21:00Z,Marshall Thundering Herd,Arkansas State Red Wolves,MRSH,ARST,1.5,-1.5,169.5,84.0,85.5,,,Draft Kings
 401911841,2027-01-02T21:00Z,Furman Paladins,Tennessee Tech Golden Eagles,FUR,TNTC,1.5,-1.5,172.5,85.5,87.0,,,Draft Kings
 401905611,2027-01-02T21:00Z,New Mexico State Aggies,Missouri State Bears,NMSU,MOST,-10.5,10.5,137.5,74.0,63.5,,,Draft Kings
-401905220,2027-01-02T21:00Z,Charleston Cougars,North Carolina A&T Aggies,COFC,NCAT,-11.5,11.5,157.5,84.5,73.0,,,Draft Kings
+401905220,2027-01-02T21:00Z,Charleston Cougars,North Carolina A&T Aggies,COFC,NCAT,-12.5,12.5,157.5,85.0,72.5,,,Draft Kings
 401902303,2027-01-02T21:00Z,Arkansas Razorbacks,Missouri Tigers,ARK,MIZ,-7.5,7.5,152.5,80.0,72.5,,,Draft Kings
 401927219,2027-01-02T21:30Z,Rhode Island Rams,George Mason Patriots,URI,GMU,3.5,-3.5,138.5,67.5,71.0,,,Draft Kings
 401925929,2027-01-02T21:30Z,Howard Bison,South Carolina State Bulldogs,HOW,SCST,,,,,,,,
@@ -104,7 +104,7 @@ event_id,commence_time,home_team,away_team,home_abbr,away_abbr,spread_home,sprea
 401911699,2027-01-02T21:30Z,Southeast Missouri State Redhawks,Southern Indiana Screaming Eagles,SEMO,USI,-8.5,8.5,147.5,78.0,69.5,,,Draft Kings
 401911689,2027-01-02T21:30Z,Western Illinois Leathernecks,SIU Edwardsville Cougars,WIU,SIUE,5.5,-5.5,133.5,64.0,69.5,,,Draft Kings
 401911564,2027-01-02T21:30Z,Lindenwood Lions,UT Martin Skyhawks,LIN,UTM,7.5,-7.5,145.5,69.0,76.5,,,Draft Kings
-401911548,2027-01-02T21:30Z,Eastern Illinois Panthers,Tennessee State Tigers,EIU,TNST,11.5,-11.5,147.5,68.0,79.5,,,Draft Kings
+401911548,2027-01-02T21:30Z,Eastern Illinois Panthers,Tennessee State Tigers,EIU,TNST,12.5,-12.5,147.5,67.5,80.0,,,Draft Kings
 401929408,2027-01-02T22:00Z,South Dakota Coyotes,Ozark Christian Ambassadors,SDAK,OCC,,,,,,,,
 401928364,2027-01-02T22:00Z,Texas Southern Tigers,Southern Jaguars,TXSO,SOU,,,,,,,,
 401925645,2027-01-02T22:00Z,Alabama A&M Bulldogs,Arkansas-Pine Bluff Golden Lions,AAMU,UAPB,,,,,,,,
@@ -112,7 +112,7 @@ event_id,commence_time,home_team,away_team,home_abbr,away_abbr,spread_home,sprea
 401922229,2027-01-02T22:00Z,Tarleton State Texans,North Florida Ospreys,TAR,UNF,,,,,,,,
 401921272,2027-01-02T22:00Z,Loyola Maryland Greyhounds,Army Black Knights,L-MD,ARMY,,,,,,,,
 401920715,2027-01-02T22:00Z,Lipscomb Bisons,North Alabama Lions,LIP,UNA,,,,,,,,
-401913432,2027-01-02T22:00Z,Idaho Vandals,Southern Utah Thunderbirds,IDHO,SUU,-8.5,8.5,150.5,79.5,71.0,,,Draft Kings
+401913432,2027-01-02T22:00Z,Idaho Vandals,Southern Utah Thunderbirds,IDHO,SUU,-8.5,8.5,151.5,80.0,71.5,,,Draft Kings
 401913431,2027-01-02T22:00Z,Eastern Washington Eagles,Utah Tech Trailblazers,EWU,UTU,-4.5,4.5,161.5,83.0,78.5,,,Draft Kings
 401911840,2027-01-02T22:00Z,Samford Bulldogs,East Tennessee State Buccaneers,SAM,ETSU,1.5,-1.5,147.5,73.0,74.5,,,Draft Kings
 401911422,2027-01-02T22:00Z,San José State Spartans,Hawai'i Rainbow Warriors,SJSU,HAW,-2.5,2.5,144.5,73.5,71.0,,,Draft Kings
@@ -121,7 +121,7 @@ event_id,commence_time,home_team,away_team,home_abbr,away_abbr,spread_home,sprea
 401926122,2027-01-02T22:30Z,Prairie View A&M Panthers,Grambling Tigers,PV,GRAM,,,,,,,,
 401925103,2027-01-02T22:30Z,UT Rio Grande Valley Vaqueros,Texas A&M-Corpus Christi Islanders,RGV,AMCC,,,,,,,,
 401920824,2027-01-02T22:30Z,Stephen F. Austin Lumberjacks,SE Louisiana Lions,SFA,SELA,,,,,,,,
-401902310,2027-01-02T23:00Z,Texas Longhorns,Florida Gators,TEX,FLA,-2.5,2.5,153.5,78.0,75.5,,,Draft Kings
+401902310,2027-01-02T23:00Z,Texas Longhorns,Florida Gators,TEX,FLA,-1.5,1.5,153.5,77.5,76.0,,,Draft Kings
 401918102,2027-01-02T23:00Z,Virginia Cavaliers,SMU Mustangs,UVA,SMU,-13.5,13.5,148.5,81.0,67.5,,,Draft Kings
 401921894,2027-01-02T23:00Z,Maryland Terrapins,UCLA Bruins,MD,UCLA,4.5,-4.5,146.5,71.0,75.5,,,Draft Kings
 401927220,2027-01-02T23:00Z,Richmond Spiders,Loyola Chicago Ramblers,RICH,LUC,1.5,-1.5,147.5,73.0,74.5,,,Draft Kings

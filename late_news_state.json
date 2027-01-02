@@ -266,7 +266,7 @@
         },
         "45586571": {
           "status": "QUESTIONABLE",
-          "proj": 24.4,
+          "proj": 24.39,
           "minutes": 25.3,
           "name": "Lino Mark",
           "team": "RU",
@@ -10588,7 +10588,7 @@
         },
         "45595446": {
           "status": "",
-          "proj": 31.64,
+          "proj": 28.06,
           "minutes": 33.1,
           "name": "Colben Landrew",
           "team": "UCONN",
@@ -10597,7 +10597,7 @@
         },
         "45595448": {
           "status": "",
-          "proj": 29.44,
+          "proj": 29.45,
           "minutes": 36.2,
           "name": "Quinn Ellis",
           "team": "STJN",
@@ -10633,7 +10633,7 @@
         },
         "45595456": {
           "status": "",
-          "proj": 29.49,
+          "proj": 26.0,
           "minutes": 34.5,
           "name": "Braylon Mullins",
           "team": "UCONN",
@@ -10795,7 +10795,7 @@
         },
         "45595492": {
           "status": "",
-          "proj": 21.13,
+          "proj": 18.51,
           "minutes": 34.9,
           "name": "Jayden Ross",
           "team": "UCONN",
@@ -10867,7 +10867,7 @@
         },
         "45595509": {
           "status": "",
-          "proj": 24.2,
+          "proj": 20.61,
           "minutes": 32.7,
           "name": "LA Pratt",
           "team": "NW",
@@ -10984,7 +10984,7 @@
         },
         "45595535": {
           "status": "",
-          "proj": 14.69,
+          "proj": 15.57,
           "minutes": 16.3,
           "name": "Treyson Anderson",
           "team": "BUTLE",
@@ -11209,7 +11209,7 @@
         },
         "45595585": {
           "status": "",
-          "proj": 11.13,
+          "proj": 9.82,
           "minutes": 12.7,
           "name": "Oskar Giltay",
           "team": "UCONN",
@@ -11362,7 +11362,7 @@
         },
         "45595619": {
           "status": "",
-          "proj": 6.73,
+          "proj": 5.75,
           "minutes": 13.0,
           "name": "Gabriel Landeira",
           "team": "GU",
@@ -11614,7 +11614,7 @@
         },
         "45595675": {
           "status": "QUESTIONABLE",
-          "proj": 3.63,
+          "proj": 3.17,
           "minutes": 4.0,
           "name": "Justin Caldwell",
           "team": "GU",
@@ -11632,7 +11632,7 @@
         },
         "45595679": {
           "status": "",
-          "proj": 4.09,
+          "proj": 3.54,
           "minutes": 5.3,
           "name": "Pedro Pastre",
           "team": "GU",
@@ -11650,7 +11650,7 @@
         },
         "45595683": {
           "status": "",
-          "proj": 3.74,
+          "proj": 3.26,
           "minutes": 3.2,
           "name": "Seal Diouf",
           "team": "GU",
@@ -11695,7 +11695,7 @@
         },
         "45595693": {
           "status": "",
-          "proj": 2.31,
+          "proj": 2.16,
           "minutes": 2.0,
           "name": "Michael Van Raaphorst",
           "team": "GU",
@@ -11803,7 +11803,7 @@
         },
         "45595717": {
           "status": "",
-          "proj": 2.52,
+          "proj": 2.29,
           "minutes": 2.9,
           "name": "Mason Moses",
           "team": "GU",
@@ -11875,7 +11875,7 @@
         },
         "45595733": {
           "status": "",
-          "proj": 4.3,
+          "proj": 4.31,
           "minutes": 3.7,
           "name": "Aleksej Kostic",
           "team": "NW",
@@ -11916,7 +11916,7 @@
         },
         "45595940": {
           "status": "",
-          "proj": 33.15,
+          "proj": 29.57,
           "minutes": 33.1,
           "name": "Colben Landrew",
           "team": "UCONN",
@@ -11988,7 +11988,7 @@
         },
         "45595910": {
           "status": "",
-          "proj": 33.15,
+          "proj": 29.57,
           "minutes": 33.1,
           "name": "Colben Landrew",
           "team": "UCONN",
@@ -13132,5 +13132,5 @@
       ]
     }
   ],
-  "updated": "2027-01-02T08:08:14Z"
+  "updated": "2027-01-02T08:22:32Z"
 }

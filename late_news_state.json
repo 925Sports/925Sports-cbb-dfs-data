@@ -842,7 +842,7 @@
         },
         "45586647": {
           "status": "QUESTIONABLE",
-          "proj": 17.09,
+          "proj": 17.04,
           "minutes": 28.0,
           "name": "Donovan Atwell",
           "team": "TTU",
@@ -4061,7 +4061,7 @@
         },
         "45586872": {
           "status": "",
-          "proj": 30.08,
+          "proj": 30.02,
           "minutes": 25.7,
           "name": "Mo Dioubate",
           "team": "LSU",
@@ -4196,7 +4196,7 @@
         },
         "45586886": {
           "status": "",
-          "proj": 22.25,
+          "proj": 22.24,
           "minutes": 25.8,
           "name": "Jordan Scott",
           "team": "MSU",
@@ -13132,5 +13132,5 @@
       ]
     }
   ],
-  "updated": "2027-01-02T10:38:03Z"
+  "updated": "2027-01-02T10:53:29Z"
 }

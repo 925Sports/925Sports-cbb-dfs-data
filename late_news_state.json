@@ -6230,7 +6230,7 @@
         },
         "45587487": {
           "status": "",
-          "proj": 30.52,
+          "proj": 30.56,
           "minutes": 27.4,
           "name": "Rueben Chinyelu",
           "team": "UF",
@@ -6284,7 +6284,7 @@
         },
         "45587495": {
           "status": "",
-          "proj": 25.92,
+          "proj": 25.96,
           "minutes": 29.5,
           "name": "Thomas Haugh",
           "team": "UF",
@@ -6347,7 +6347,7 @@
         },
         "45587781": {
           "status": "",
-          "proj": 24.65,
+          "proj": 24.57,
           "minutes": 21.5,
           "name": "Tahaad Pettiford",
           "team": "AUB",
@@ -6383,7 +6383,7 @@
         },
         "45587783": {
           "status": "",
-          "proj": 28.69,
+          "proj": 28.72,
           "minutes": 34.8,
           "name": "Aden Holloway",
           "team": "BAMA",
@@ -8890,7 +8890,7 @@
         },
         "45589908": {
           "status": "",
-          "proj": 30.98,
+          "proj": 31.01,
           "minutes": 27.4,
           "name": "Rueben Chinyelu",
           "team": "UF",
@@ -8908,7 +8908,7 @@
         },
         "45589910": {
           "status": "",
-          "proj": 26.11,
+          "proj": 26.16,
           "minutes": 29.5,
           "name": "Thomas Haugh",
           "team": "UF",
@@ -8962,7 +8962,7 @@
         },
         "45589878": {
           "status": "",
-          "proj": 30.98,
+          "proj": 31.01,
           "minutes": 27.4,
           "name": "Rueben Chinyelu",
           "team": "UF",
@@ -8989,7 +8989,7 @@
         },
         "45589880": {
           "status": "",
-          "proj": 26.11,
+          "proj": 26.16,
           "minutes": 29.5,
           "name": "Thomas Haugh",
           "team": "UF",
@@ -13337,5 +13337,5 @@
       ]
     }
   ],
-  "updated": "2027-01-02T19:22:45Z"
+  "updated": "2027-01-02T19:37:27Z"
 }

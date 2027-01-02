@@ -151,7 +151,11 @@ def model_score(fp, sal, is_cpt=False):
         return 0.0
     val = fp / (sal_eff / 1000.0)
     z = 0.22 * fp + 0.30 * val + 0.30 * (sal_eff / 1000.0)
-    return math.exp(max(-8.0, min(8.0, z)))
+    if z < -8.0:
+        z = -8.0
+    if z <= 8.0:
+        return math.exp(z)
+    return math.exp(8.0) * (1.0 + 0.10 * (z - 8.0))
 
 
 def old_score(fp, sal, is_cpt=False):

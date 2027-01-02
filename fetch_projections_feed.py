@@ -838,7 +838,7 @@ def main():
         per_id[did] = {
             "draftable_id": did, "name": name, "pos": pos, "team_dk": team_dk, "team": team,
             "log_team": log_team, "opp_dk": opp_dk, "opp": opp, "salary": salary, "is_cpt": is_cpt, "gt": gt,
-            "slate_type": slate_type, "slate": r.get("Role") or "", "date": ds,
+            "slate_type": slate_type, "slate": r.get("Role") or "", "date": ds, "game": r.get("Game") or "", "start": r.get("Game Start Time") or "",
             "fp": round(fp, 2), "fd_fp": round(fd_fp, 2), "source": src,
             "minutes": round(minutes, 1), "pre_out_minutes": round(pre_out_minutes, 1), "minutes_source": msrc,
             "floor": round(floor, 2), "ceiling": round(ceiling, 2),
@@ -928,7 +928,7 @@ def main():
             if not group:
                 continue
             target = {"classic": 800.0, "cpt": 100.0, "flex": 500.0}[seat]
-            cap = 70.0
+            cap = 100.0 if seat == "flex" else 70.0
             scores = []
             for x in group:
                 sal = x["salary"] / 1.5 if x["is_cpt"] else x["salary"]
@@ -941,7 +941,15 @@ def main():
                 # the previous value-heavy score put 70% on cheap inflated projections.
                 val = fpv / (sal / 1000.0)
                 z = 0.22 * fpv + 0.30 * val + 0.30 * (sal / 1000.0)
-                scores.append((x, math.exp(max(-8.0, min(8.0, z)))))
+                # The old upper clamp at z=8 made every high-projection player identical.
+                # Keep that ceiling's scale, but let scores keep rising slowly above it.
+                if z < -8.0:
+                    z = -8.0
+                if z <= 8.0:
+                    score = math.exp(z)
+                else:
+                    score = math.exp(8.0) * (1.0 + 0.10 * (z - 8.0))
+                scores.append((x, score))
             # Allocate the seat target, and give any mass lost to the cap back to uncapped players
             # so classic sums to 800, showdown CPT to 100, and showdown UTIL/FLEX to 500.
             own_vals = [0.0] * len(scores)
@@ -960,9 +968,35 @@ def main():
                     own_vals[i] = cap
                     remaining -= cap
                     free.remove(i)
+            gpp_vals = []
+            cash_raw = []
             for (x, v), g_raw in zip(scores, own_vals):
-                g = round(g_raw, 2) if v > 0 else 0.0
-                csh = round(min(85.0, g * (1.25 if g >= 15 else 0.8)), 2)
+                g = g_raw if v > 0 else 0.0
+                gpp_vals.append(g)
+                cash_raw.append(0.0 if g <= 0 else g * (1.25 if g >= 15 else 0.8))
+            # Cash keeps the chalk/value shape (1.25x at 15%+ GPP, 0.8x below),
+            # then is renormalized to the same seat target. A hard 85% cash cap
+            # without redistribution left showdown flex cash short of 500.
+            cash_cap = 100.0
+            cash_vals = [0.0] * len(cash_raw)
+            free_c = [i for i, c in enumerate(cash_raw) if c > 0]
+            remaining_c = float(target)
+            while free_c and remaining_c > 1e-9:
+                tot_c = sum(cash_raw[i] for i in free_c)
+                if tot_c <= 0:
+                    break
+                newly_c = [i for i in free_c if remaining_c * cash_raw[i] / tot_c > cash_cap + 1e-9]
+                if not newly_c:
+                    for i in free_c:
+                        cash_vals[i] = remaining_c * cash_raw[i] / tot_c
+                    break
+                for i in newly_c:
+                    cash_vals[i] = cash_cap
+                    remaining_c -= cash_cap
+                    free_c.remove(i)
+            for (x, v), g, csh in zip(scores, gpp_vals, cash_vals):
+                g = round(g, 2) if v > 0 else 0.0
+                csh = round(csh, 2) if v > 0 else 0.0
                 x.setdefault("own", {})[seat] = (g, csh)
 
     # ---- build feed keyed by date|base name (keep the classic row when a player is on several)
@@ -1036,10 +1070,82 @@ def main():
         index[rec["base"]].append(key)
         legacy[rec["key"]] = rec
 
+    # Per-slate ownership. The site-level classic/showdown blocks keep one value per
+    # player and date, so a player on two slates would otherwise show the other slate.
+    slate_meta = {}
+    for did, x in per_id.items():
+        role = x.get("slate") or ""
+        date = x.get("date") or today.isoformat()
+        sid = "%s|%s|%s" % ("showdown" if x["gt"] == "showdown" else "classic", date, role)
+        meta = slate_meta.setdefault(sid, {
+            "id": sid, "role": role, "date": date,
+            "game_type": "showdown" if x["gt"] == "showdown" else "classic",
+            "games": {}, "starts": [],
+        })
+        game = (x.get("game") or "").replace(" ", "")
+        if "@" in game:
+            away, home = game.split("@", 1)
+            meta["games"][away + "@" + home] = {"away": away, "home": home}
+        if x.get("start"):
+            meta["starts"].append(x.get("start"))
+        bk = base_key(x["name"])
+        key = "%s|%s" % (date, bk)
+        rec = players.get(key)
+        if not rec:
+            continue
+        own = x.get("own") or {}
+        for site in ("dk", "fd"):
+            site_sid = site + "|" + sid
+            blk = rec.setdefault("slates", {}).setdefault(site_sid, {})
+            if x["gt"] == "classic":
+                g, csh = own.get("classic", (0.0, 0.0))
+                blk.update({"salary": x["salary"], "export_id": did, "fantasy_pts": x["fp"], "own_gpp": g, "own_cash": csh})
+            elif x["is_cpt"]:
+                g, csh = own.get("cpt", (0.0, 0.0))
+                blk.update({"cpt_salary": x["salary"], "cpt_export_id": did, "own_cpt_gpp": g, "own_cpt_cash": csh})
+            else:
+                g, csh = own.get("flex", (0.0, 0.0))
+                blk.update({"salary": x["salary"], "export_id": did, "fantasy_pts": x["fp"], "own_flex_gpp": g, "own_flex_cash": csh})
+
+    def _iso_start(raw):
+        m = re.search(r"(\d{1,2})/(\d{1,2})/(\d{4})\s+(\d{1,2}):(\d{2})\s*([AP]M)", str(raw or ""), re.I)
+        if not m:
+            return ""
+        mo, dy, yr, hh, mm, ap = m.groups()
+        hh = int(hh) % 12
+        if ap.upper() == "PM":
+            hh += 12
+        return "%s-%02d-%02dT%02d:%s:00-05:00" % (yr, int(mo), int(dy), hh, mm)
+
+    slate_list = []
+    for sid, meta in slate_meta.items():
+        gm = re.search(r",\s*(\d+)\s+Games?", meta["role"], re.I)
+        # Use the lock clock in the slate name. Afternoon/night slates can include
+        # earlier games, so the earliest tip is not the clock the builder matches.
+        role_clock = re.search(r"(\d{1,2}:\d{2}\s*[AP]M)", meta["role"], re.I)
+        start_iso = ""
+        if role_clock and meta["date"]:
+            start_iso = _iso_start(meta["date"][5:7] + "/" + meta["date"][8:10] + "/" + meta["date"][:4] + " " + role_clock.group(1))
+        if not start_iso and meta["starts"]:
+            start_iso = _iso_start(sorted(meta["starts"], key=lambda raw: _iso_start(raw) or raw)[0])
+        games = list(meta["games"].values())
+        for site in ("dk", "fd"):
+            slate_list.append({
+                "id": site + "|" + sid,
+                "site": site,
+                "game_type": meta["game_type"],
+                "date": meta["date"],
+                "role": meta["role"],
+                "game_count": int(gm.group(1)) if gm else len(games),
+                "start_time": start_iso,
+                "games": games,
+                "main": False,
+            })
+
     feed = {
         "updated": now.isoformat(), "schema": 2, "sport": "CBB",
         "dates": slate_dates or [today.isoformat()],
-        "slates": [], "players": players, "index": dict(index),
+        "slates": slate_list, "players": players, "index": dict(index),
         "by_id": {did: {"fp": x["fp"], "minutes": x["minutes"], "source": x["source"],
                         "minutes_source": x["minutes_source"], "fd_fp": x["fd_fp"],
                         "floor": x["floor"], "ceiling": x["ceiling"],

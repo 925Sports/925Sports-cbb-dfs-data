@@ -12461,7 +12461,11 @@ function liveFeedSlateMissed(p, site, gt) {
 function liveFeedOwnBlock(p, site, gt) {
   const sid = liveFeedSlateFor(p, site, gt);
   const missed = liveFeedSlateMissed(p, site, gt);
-  for (const e of liveFeedEntries(p)) {
+  const idHit = liveFeedById.get(String((p && p.id) || "").trim());
+  const entries = [];
+  if (idHit && idHit.entry) entries.push(idHit.entry);
+  liveFeedEntries(p).forEach((e) => { if (!entries.includes(e)) entries.push(e); });
+  for (const e of entries) {
     const slates = e.slates || {};
     if (sid) {
       if (slates[sid]) return slates[sid];

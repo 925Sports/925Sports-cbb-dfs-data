@@ -82,6 +82,9 @@ jobs:
         continue-on-error: true
         run: python3 build_late_news.py
 
+      - name: Ownership distribution
+        run: python3 check_ownership.py
+
       - name: Commit and push updated data
         if: always()
         run: |

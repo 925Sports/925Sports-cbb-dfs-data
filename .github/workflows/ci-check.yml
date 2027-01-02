@@ -43,6 +43,9 @@ jobs:
       - name: Python syntax
         run: python3 -m py_compile *.py
 
+      - name: Ownership distribution
+        run: python3 check_ownership.py
+
       - name: Data files are valid
         run: |
           python3 - <<'EOF'

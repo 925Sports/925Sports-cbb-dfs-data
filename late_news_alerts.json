@@ -1,8 +1,8 @@
 {
-  "updated": "2027-01-02T02:23:06Z",
-  "count": 7,
-  "latest_id": "Classic 01/02 12:00PM, 10 Games|45586827|OUT",
-  "latest_detected": "2027-01-02T02:23:06Z",
+  "updated": "2027-01-02T02:37:35Z",
+  "count": 11,
+  "latest_id": "Classic 01/02 4:00PM, 10 Games (Afternoon)|45586964|OUT",
+  "latest_detected": "2027-01-02T02:37:35Z",
   "alerts": [
     {
       "id": "Classic 01/02 12:00PM, 10 Games|45586303|OUT",
@@ -435,6 +435,254 @@
           "proj": 10.32,
           "value": 3.44,
           "own": 0.27
+        }
+      ]
+    },
+    {
+      "id": "Classic 01/02 4:00PM, 10 Games (Afternoon)|45586964|OUT",
+      "slate": "Classic 01/02 4:00PM, 10 Games (Afternoon)",
+      "lock": "2027-01-02 02:00 PM ET",
+      "player": "Robert Miller III",
+      "team": "MIA",
+      "pos": "F",
+      "salary": 4500,
+      "old_status": "QUESTIONABLE",
+      "new_status": "OUT",
+      "source": "covers+draftkings",
+      "note": "Miller III is dealing with an upper-body injury and is uncertain to take the court for the Hurricanes.",
+      "detected": "2027-01-02T02:37:35Z",
+      "proj_before": 13.11,
+      "pivots": [
+        {
+          "player": "Egor Ryzhov",
+          "team": "MIA",
+          "pos": "F",
+          "salary": 3000,
+          "proj": 5.42,
+          "value": 1.81,
+          "own": 0.05
+        },
+        {
+          "player": "Gallagher Placide",
+          "team": "WAKE",
+          "pos": "F",
+          "salary": 5200,
+          "proj": 20.49,
+          "value": 3.94,
+          "own": 5.4
+        },
+        {
+          "player": "Somto Cyril",
+          "team": "MIA",
+          "pos": "F",
+          "salary": 5200,
+          "proj": 20.22,
+          "value": 3.89,
+          "own": 5.01
+        },
+        {
+          "player": "Jarin Stevenson",
+          "team": "UNC",
+          "pos": "F",
+          "salary": 5000,
+          "proj": 17.4,
+          "value": 3.48,
+          "own": 2.24
+        },
+        {
+          "player": "Caleb Gaskins",
+          "team": "MIA",
+          "pos": "F",
+          "salary": 4700,
+          "proj": 16.56,
+          "value": 3.52,
+          "own": 1.73
+        }
+      ]
+    },
+    {
+      "id": "Classic 01/02 4:00PM, 10 Games (Afternoon)|45587140|OUT",
+      "slate": "Classic 01/02 4:00PM, 10 Games (Afternoon)",
+      "lock": "2027-01-02 02:00 PM ET",
+      "player": "Jajuan Nelson",
+      "team": "PITT",
+      "pos": "F",
+      "salary": 3000,
+      "old_status": "",
+      "new_status": "OUT",
+      "source": "draftkings",
+      "note": "Listed OUT on DraftKings slate",
+      "detected": "2027-01-02T02:37:35Z",
+      "proj_before": 5.97,
+      "pivots": [
+        {
+          "player": "Franck Kepnang",
+          "team": "UK",
+          "pos": "F",
+          "salary": 3700,
+          "proj": 12.0,
+          "value": 3.24,
+          "own": 0.43
+        },
+        {
+          "player": "Theo Pierre-Justin",
+          "team": "DPU",
+          "pos": "F",
+          "salary": 3500,
+          "proj": 11.66,
+          "value": 3.33,
+          "own": 0.39
+        },
+        {
+          "player": "Samson Aletan",
+          "team": "PROV",
+          "pos": "F",
+          "salary": 3200,
+          "proj": 11.37,
+          "value": 3.55,
+          "own": 0.35
+        },
+        {
+          "player": "Dominykas Daubaris",
+          "team": "CAL",
+          "pos": "F",
+          "salary": 3700,
+          "proj": 11.27,
+          "value": 3.05,
+          "own": 0.35
+        },
+        {
+          "player": "Ethan Taylor",
+          "team": "MSU",
+          "pos": "F",
+          "salary": 3600,
+          "proj": 11.08,
+          "value": 3.08,
+          "own": 0.33
+        }
+      ]
+    },
+    {
+      "id": "Classic 01/02 4:00PM, 10 Games (Afternoon)|45587432|OUT",
+      "slate": "Classic 01/02 4:00PM, 10 Games (Afternoon)",
+      "lock": "2027-01-02 03:30 PM ET",
+      "player": "Will Underwood",
+      "team": "WAKE",
+      "pos": "G",
+      "salary": 3000,
+      "old_status": "",
+      "new_status": "OUT",
+      "source": "draftkings",
+      "note": "Listed OUT on DraftKings slate",
+      "detected": "2027-01-02T02:37:35Z",
+      "proj_before": 6.21,
+      "pivots": [
+        {
+          "player": "Brandon Maclin",
+          "team": "DPU",
+          "pos": "G",
+          "salary": 3500,
+          "proj": 15.75,
+          "value": 4.5,
+          "own": 1.35
+        },
+        {
+          "player": "Kennard Davis Jr.",
+          "team": "MIZZ",
+          "pos": "G",
+          "salary": 3500,
+          "proj": 13.36,
+          "value": 3.82,
+          "own": 0.65
+        },
+        {
+          "player": "Jalil Bethea",
+          "team": "PITT",
+          "pos": "G",
+          "salary": 3500,
+          "proj": 12.71,
+          "value": 3.63,
+          "own": 0.53
+        },
+        {
+          "player": "Connor Essegian",
+          "team": "NEB",
+          "pos": "G",
+          "salary": 3700,
+          "proj": 12.04,
+          "value": 3.25,
+          "own": 0.44
+        },
+        {
+          "player": "Carlos Medlock Jr.",
+          "team": "MSU",
+          "pos": "G",
+          "salary": 3600,
+          "proj": 11.8,
+          "value": 3.28,
+          "own": 0.4
+        }
+      ]
+    },
+    {
+      "id": "Classic 01/02 10:00PM, 10 Games (Night)|45588051|OUT",
+      "slate": "Classic 01/02 10:00PM, 10 Games (Night)",
+      "lock": "2027-01-02 06:00 PM ET",
+      "player": "Desmond Roberts",
+      "team": "UVA",
+      "pos": "G",
+      "salary": 3000,
+      "old_status": "QUESTIONABLE",
+      "new_status": "OUT",
+      "source": "covers+draftkings",
+      "note": "Roberts is dealing with a back injury and is uncertain to take the court for the Cavaliers.",
+      "detected": "2027-01-02T02:37:35Z",
+      "proj_before": 7.04,
+      "pivots": [
+        {
+          "player": "Eian Elmer",
+          "team": "WISC",
+          "pos": "G",
+          "salary": 3700,
+          "proj": 16.21,
+          "value": 4.38,
+          "own": 1.53
+        },
+        {
+          "player": "Tyshawn Archie",
+          "team": "TA&M",
+          "pos": "G",
+          "salary": 3500,
+          "proj": 14.79,
+          "value": 4.23,
+          "own": 1.0
+        },
+        {
+          "player": "T.O. Barrett",
+          "team": "VAND",
+          "pos": "G",
+          "salary": 3500,
+          "proj": 13.97,
+          "value": 3.99,
+          "own": 0.78
+        },
+        {
+          "player": "Tajuan Simpkins",
+          "team": "MSST",
+          "pos": "G",
+          "salary": 3700,
+          "proj": 13.69,
+          "value": 3.7,
+          "own": 0.72
+        },
+        {
+          "player": "Jan Vide",
+          "team": "UVA",
+          "pos": "G",
+          "salary": 3600,
+          "proj": 10.88,
+          "value": 3.02,
+          "own": 0.31
         }
       ]
     }

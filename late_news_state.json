@@ -6784,7 +6784,7 @@
         },
         "45587485": {
           "status": "",
-          "proj": 27.05,
+          "proj": 27.16,
           "minutes": 31.0,
           "name": "Nick Townsend",
           "team": "STAN",
@@ -6964,7 +6964,7 @@
         },
         "45587787": {
           "status": "",
-          "proj": 21.49,
+          "proj": 21.57,
           "minutes": 31.4,
           "name": "Julius Price",
           "team": "STAN",
@@ -7144,7 +7144,7 @@
         },
         "45587809": {
           "status": "",
-          "proj": 21.35,
+          "proj": 21.19,
           "minutes": 25.1,
           "name": "Ace Glass",
           "team": "VAND",
@@ -7306,7 +7306,7 @@
         },
         "45587823": {
           "status": "",
-          "proj": 20.57,
+          "proj": 20.64,
           "minutes": 24.4,
           "name": "Christian Bliss",
           "team": "STAN",
@@ -7477,7 +7477,7 @@
         },
         "45588084": {
           "status": "",
-          "proj": 14.97,
+          "proj": 15.04,
           "minutes": 23.9,
           "name": "Aziz Olajuwon",
           "team": "STAN",
@@ -7549,7 +7549,7 @@
         },
         "45587565": {
           "status": "QUESTIONABLE",
-          "proj": 17.8,
+          "proj": 17.88,
           "minutes": 26.4,
           "name": "Austin Maurer",
           "team": "STAN",
@@ -7729,7 +7729,7 @@
         },
         "45587591": {
           "status": "",
-          "proj": 12.5,
+          "proj": 12.55,
           "minutes": 20.6,
           "name": "Aidan Cammann",
           "team": "STAN",
@@ -8080,7 +8080,7 @@
         },
         "45587623": {
           "status": "",
-          "proj": 9.95,
+          "proj": 9.99,
           "minutes": 15.9,
           "name": "Donavin Young",
           "team": "STAN",
@@ -8143,7 +8143,7 @@
         },
         "45587909": {
           "status": "",
-          "proj": 8.05,
+          "proj": 8.09,
           "minutes": 14.2,
           "name": "Elias Obenyah",
           "team": "STAN",
@@ -8305,7 +8305,7 @@
         },
         "45587931": {
           "status": "",
-          "proj": 5.43,
+          "proj": 5.45,
           "minutes": 10.7,
           "name": "Isaiah Rogers",
           "team": "STAN",
@@ -8395,7 +8395,7 @@
         },
         "45587651": {
           "status": "",
-          "proj": 5.19,
+          "proj": 5.21,
           "minutes": 5.9,
           "name": "Kristers Skrinda",
           "team": "STAN",
@@ -8566,7 +8566,7 @@
         },
         "45587683": {
           "status": "",
-          "proj": 5.18,
+          "proj": 5.21,
           "minutes": 5.4,
           "name": "Drew Anderson",
           "team": "STAN",
@@ -8638,7 +8638,7 @@
         },
         "45587699": {
           "status": "",
-          "proj": 1.74,
+          "proj": 1.75,
           "minutes": 2.0,
           "name": "Tallis Toure",
           "team": "STAN",
@@ -8827,7 +8827,7 @@
         },
         "45587741": {
           "status": "",
-          "proj": 8.29,
+          "proj": 8.34,
           "minutes": 16.5,
           "name": "Evan Stinson",
           "team": "STAN",
@@ -10016,7 +10016,7 @@
         },
         "45589970": {
           "status": "",
-          "proj": 21.62,
+          "proj": 21.47,
           "minutes": 24.3,
           "name": "Ace Glass",
           "team": "VAND",
@@ -10106,7 +10106,7 @@
         },
         "45589939": {
           "status": "",
-          "proj": 21.62,
+          "proj": 21.47,
           "minutes": 24.3,
           "name": "Ace Glass",
           "team": "VAND",
@@ -11223,5 +11223,5 @@
       ]
     }
   ],
-  "updated": "2027-01-02T06:52:33Z"
+  "updated": "2027-01-02T07:07:24Z"
 }

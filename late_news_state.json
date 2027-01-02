@@ -6829,7 +6829,7 @@
         },
         "45587493": {
           "status": "",
-          "proj": 28.23,
+          "proj": 28.34,
           "minutes": 31.5,
           "name": "Flory Bidunga",
           "team": "UL",
@@ -7108,7 +7108,7 @@
         },
         "45587805": {
           "status": "",
-          "proj": 21.85,
+          "proj": 21.93,
           "minutes": 31.0,
           "name": "Karter Knox",
           "team": "UL",
@@ -7162,7 +7162,7 @@
         },
         "45587811": {
           "status": "",
-          "proj": 22.68,
+          "proj": 22.77,
           "minutes": 33.7,
           "name": "Adrian Wooley",
           "team": "UL",
@@ -7243,7 +7243,7 @@
         },
         "45587815": {
           "status": "",
-          "proj": 19.02,
+          "proj": 19.1,
           "minutes": 20.7,
           "name": "De'Shayne Montgomery",
           "team": "UL",
@@ -7351,7 +7351,7 @@
         },
         "45587829": {
           "status": "",
-          "proj": 19.45,
+          "proj": 19.52,
           "minutes": 37.8,
           "name": "Jackson Shelstad",
           "team": "UL",
@@ -7576,7 +7576,7 @@
         },
         "45587569": {
           "status": "",
-          "proj": 15.41,
+          "proj": 15.47,
           "minutes": 27.2,
           "name": "Alvaro Folgueiras",
           "team": "UL",
@@ -8188,7 +8188,7 @@
         },
         "45587637": {
           "status": "",
-          "proj": 8.0,
+          "proj": 8.05,
           "minutes": 14.0,
           "name": "Obinna Ekezie Jr.",
           "team": "UL",
@@ -8413,7 +8413,7 @@
         },
         "45587655": {
           "status": "",
-          "proj": 3.02,
+          "proj": 3.03,
           "minutes": 4.1,
           "name": "Boyuan Zhang",
           "team": "UL",
@@ -13132,5 +13132,5 @@
       ]
     }
   ],
-  "updated": "2027-01-02T08:52:44Z"
+  "updated": "2027-01-02T09:07:15Z"
 }

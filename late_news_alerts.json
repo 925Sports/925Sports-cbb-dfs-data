@@ -1,8 +1,8 @@
 {
-  "updated": "2027-01-02T16:08:09Z",
-  "count": 22,
-  "latest_id": "Classic 01/02 12:00PM, 10 Games|45586703|OUT",
-  "latest_detected": "2027-01-02T15:22:55Z",
+  "updated": "2027-01-02T16:22:34Z",
+  "count": 23,
+  "latest_id": "Classic 01/02 12:00PM, 10 Games|45586749|OUT",
+  "latest_detected": "2027-01-02T16:22:34Z",
   "alerts": [
     {
       "id": "Classic 01/02 12:00PM, 10 Games|45586303|OUT",
@@ -1409,6 +1409,70 @@
           "proj": 15.73,
           "value": 4.14,
           "own": 1.38
+        }
+      ]
+    },
+    {
+      "id": "Classic 01/02 12:00PM, 10 Games|45586749|OUT",
+      "slate": "Classic 01/02 12:00PM, 10 Games",
+      "lock": "2027-01-02 12:00 PM ET",
+      "tip": "2027-01-02 12:00 PM ET",
+      "slate_lock": "2027-01-02 12:00 PM ET",
+      "player": "Curtis Givens III",
+      "team": "OSU",
+      "pos": "G",
+      "salary": 3100,
+      "old_status": "",
+      "new_status": "OUT",
+      "source": "draftkings",
+      "note": "Listed OUT on DraftKings slate",
+      "detected": "2027-01-02T16:22:34Z",
+      "proj_before": 8.56,
+      "pivots": [
+        {
+          "player": "Freddie Dilione V",
+          "team": "UGA",
+          "pos": "G",
+          "salary": 3800,
+          "proj": 15.73,
+          "value": 4.14,
+          "own": 1.27
+        },
+        {
+          "player": "Mihailo Petrovic",
+          "team": "SHU",
+          "pos": "G",
+          "salary": 3800,
+          "proj": 13.7,
+          "value": 3.61,
+          "own": 0.69
+        },
+        {
+          "player": "Gicarri Harris",
+          "team": "PUR",
+          "pos": "G",
+          "salary": 3800,
+          "proj": 12.97,
+          "value": 3.41,
+          "own": 0.55
+        },
+        {
+          "player": "Darin Smith Jr.",
+          "team": "RU",
+          "pos": "G",
+          "salary": 3700,
+          "proj": 11.64,
+          "value": 3.15,
+          "own": 0.37
+        },
+        {
+          "player": "DaKari Spear",
+          "team": "TTU",
+          "pos": "G",
+          "salary": 3300,
+          "proj": 11.47,
+          "value": 3.48,
+          "own": 0.35
         }
       ]
     }

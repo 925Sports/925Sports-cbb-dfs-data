@@ -11,7 +11,7 @@ event_id,commence_time,home_team,away_team,home_abbr,away_abbr,spread_home,sprea
 401927217,2027-01-02T17:30Z,VCU Rams,Duquesne Dukes,VCU,DUQ,-14.5,14.5,144.5,79.5,65.0,,,DraftKings
 401902308,2027-01-02T18:00Z,Ole Miss Rebels,Georgia Bulldogs,MISS,UGA,-9.5,9.5,150.5,80.0,70.5,,,DraftKings
 401920781,2027-01-02T18:00Z,Lafayette Leopards,Colgate Raiders,LAF,COLG,3.5,-3.5,141.5,69.0,72.5,,,DraftKings
-401919835,2027-01-02T18:00Z,New Haven Chargers,Mercyhurst Lakers,NHVN,MERC,5.5,-5.5,129.5,62.0,67.5,,,DraftKings
+401919835,2027-01-02T18:00Z,New Haven Chargers,Mercyhurst Lakers,NHVN,MERC,5.5,-5.5,127.5,61.0,66.5,,,DraftKings
 401919793,2027-01-02T18:00Z,Long Island University Sharks,Le Moyne Dolphins,LIU,LEM,-1.5,1.5,140.5,71.0,69.5,,,DraftKings
 401918104,2027-01-02T18:00Z,NC State Wolfpack,Clemson Tigers,NCSU,CLEM,-7.5,7.5,138.5,73.0,65.5,,,DraftKings
 401913274,2027-01-02T18:00Z,UMBC Retrievers,NJIT Highlanders,UMBC,NJIT,-3.5,3.5,141.5,72.5,69.0,,,DraftKings
@@ -39,7 +39,7 @@ event_id,commence_time,home_team,away_team,home_abbr,away_abbr,spread_home,sprea
 401919596,2027-01-02T19:00Z,Chicago State Cougars,Central Connecticut Blue Devils,CHST,CCSU,-1.5,1.5,127.5,64.5,63.0,,,DraftKings
 401917961,2027-01-02T19:00Z,West Florida Argonauts,Austin Peay Governors,UWF,APSU,2.5,-2.5,147.5,72.5,75.0,,,DraftKings
 401917912,2027-01-02T19:00Z,Bellarmine Knights,West Georgia Wolves,BELL,WGA,,,,,,,,
-401913272,2027-01-02T19:00Z,Binghamton Bearcats,Vermont Catamounts,BING,UVM,7.5,-7.5,135.5,64.0,71.5,,,DraftKings
+401913272,2027-01-02T19:00Z,Binghamton Bearcats,Vermont Catamounts,BING,UVM,8.5,-8.5,135.5,63.5,72.0,,,DraftKings
 401911970,2027-01-02T19:00Z,Old Dominion Monarchs,Louisiana Tech Bulldogs,ODU,LT,-2.5,2.5,132.5,67.5,65.0,,,DraftKings
 401911968,2027-01-02T19:00Z,James Madison Dukes,Troy Trojans,JMU,TROY,-9.5,9.5,145.5,77.5,68.0,,,DraftKings
 401911842,2027-01-02T19:00Z,UNC Greensboro Spartans,Wofford Terriers,UNCG,WOF,-1.5,1.5,150.5,76.0,74.5,,,DraftKings
@@ -79,7 +79,7 @@ event_id,commence_time,home_team,away_team,home_abbr,away_abbr,spread_home,sprea
 401913271,2027-01-02T21:00Z,Bryant Bulldogs,Maine Black Bears,BRY,ME,-7.5,7.5,130.5,69.0,61.5,,,DraftKings
 401911969,2027-01-02T21:00Z,Marshall Thundering Herd,Arkansas State Red Wolves,MRSH,ARST,1.5,-1.5,169.5,84.0,85.5,,,DraftKings
 401911841,2027-01-02T21:00Z,Furman Paladins,Tennessee Tech Golden Eagles,FUR,TNTC,1.5,-1.5,171.5,85.0,86.5,,,DraftKings
-401905611,2027-01-02T21:00Z,New Mexico State Aggies,Missouri State Bears,NMSU,MOST,-10.5,10.5,135.5,73.0,62.5,,,DraftKings
+401905611,2027-01-02T21:00Z,New Mexico State Aggies,Missouri State Bears,NMSU,MOST,-10.5,10.5,136.5,73.5,63.0,,,DraftKings
 401905220,2027-01-02T21:00Z,Charleston Cougars,North Carolina A&T Aggies,COFC,NCAT,-11.5,11.5,158.5,85.0,73.5,,,DraftKings
 401902303,2027-01-02T21:00Z,Arkansas Razorbacks,Missouri Tigers,ARK,MIZ,-7.5,7.5,151.5,79.5,72.0,,,DraftKings
 401927219,2027-01-02T21:30Z,Rhode Island Rams,George Mason Patriots,URI,GMU,4.5,-4.5,138.5,67.0,71.5,,,DraftKings
@@ -105,7 +105,7 @@ event_id,commence_time,home_team,away_team,home_abbr,away_abbr,spread_home,sprea
 401905609,2027-01-02T22:00Z,Jacksonville State Gamecocks,Western Kentucky Hilltoppers,JXST,WKU,6.5,-6.5,144.5,69.0,75.5,,,DraftKings
 401929436,2027-01-02T22:30Z,South Dakota State Jackrabbits,Dakota Wesleyan Tigers,SDST,DWU,,,,,,,,
 401926122,2027-01-02T22:30Z,Prairie View A&M Panthers,Grambling Tigers,PV,GRAM,3.5,-3.5,143.5,70.0,73.5,,,DraftKings
-401925103,2027-01-02T22:30Z,UT Rio Grande Valley Vaqueros,Texas A&M-Corpus Christi Islanders,RGV,AMCC,-2.5,2.5,143.5,73.0,70.5,,,DraftKings
+401925103,2027-01-02T22:30Z,UT Rio Grande Valley Vaqueros,Texas A&M-Corpus Christi Islanders,RGV,AMCC,-2.5,2.5,142.5,72.5,70.0,,,DraftKings
 401920824,2027-01-02T22:30Z,Stephen F. Austin Lumberjacks,SE Louisiana Lions,SFA,SELA,-11.5,11.5,146.5,79.0,67.5,,,DraftKings
 401902310,2027-01-02T23:00Z,Texas Longhorns,Florida Gators,TEX,FLA,-1.5,1.5,152.5,77.0,75.5,,,DraftKings
 401918102,2027-01-02T23:00Z,Virginia Cavaliers,SMU Mustangs,UVA,SMU,-13.5,13.5,148.5,81.0,67.5,,,DraftKings

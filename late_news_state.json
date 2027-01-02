@@ -14,7 +14,7 @@
         },
         "45586533": {
           "status": "",
-          "proj": 30.34,
+          "proj": 30.37,
           "minutes": 25.4,
           "name": "Caleb Holt",
           "team": "ARIZ",
@@ -23,7 +23,7 @@
         },
         "45586535": {
           "status": "",
-          "proj": 34.54,
+          "proj": 34.56,
           "minutes": 31.9,
           "name": "Miles Sadler",
           "team": "WVU",
@@ -50,7 +50,7 @@
         },
         "45586243": {
           "status": "",
-          "proj": 32.13,
+          "proj": 32.1,
           "minutes": 27.0,
           "name": "Ivan Kharchenkov",
           "team": "ARIZ",
@@ -176,7 +176,7 @@
         },
         "45586559": {
           "status": "",
-          "proj": 28.12,
+          "proj": 28.09,
           "minutes": 32.9,
           "name": "Tre White",
           "team": "KU",
@@ -185,7 +185,7 @@
         },
         "45586561": {
           "status": "",
-          "proj": 28.77,
+          "proj": 28.7,
           "minutes": 33.7,
           "name": "Tamin Lipsey",
           "team": "ISU",
@@ -446,7 +446,7 @@
         },
         "45586275": {
           "status": "",
-          "proj": 19.97,
+          "proj": 20.0,
           "minutes": 28.6,
           "name": "Tyler Tejada",
           "team": "CINCY",
@@ -2755,7 +2755,7 @@
         },
         "45589782": {
           "status": "",
-          "proj": 30.41,
+          "proj": 30.44,
           "minutes": 25.4,
           "name": "Caleb Holt",
           "team": "ARIZ",
@@ -2773,7 +2773,7 @@
         },
         "45589783": {
           "status": "",
-          "proj": 31.59,
+          "proj": 31.55,
           "minutes": 27.0,
           "name": "Ivan Kharchenkov",
           "team": "ARIZ",
@@ -2782,7 +2782,7 @@
         },
         "45589785": {
           "status": "",
-          "proj": 28.32,
+          "proj": 28.25,
           "minutes": 32.9,
           "name": "Tamin Lipsey",
           "team": "ISU",
@@ -2809,7 +2809,7 @@
         },
         "45589751": {
           "status": "",
-          "proj": 30.41,
+          "proj": 30.44,
           "minutes": 25.4,
           "name": "Caleb Holt",
           "team": "ARIZ",
@@ -2845,7 +2845,7 @@
         },
         "45589752": {
           "status": "",
-          "proj": 31.59,
+          "proj": 31.55,
           "minutes": 27.0,
           "name": "Ivan Kharchenkov",
           "team": "ARIZ",
@@ -2872,7 +2872,7 @@
         },
         "45589754": {
           "status": "",
-          "proj": 28.32,
+          "proj": 28.25,
           "minutes": 32.9,
           "name": "Tamin Lipsey",
           "team": "ISU",
@@ -3309,7 +3309,7 @@
       "players": {
         "45589844": {
           "status": "",
-          "proj": 35.16,
+          "proj": 35.19,
           "minutes": 31.3,
           "name": "Miles Sadler",
           "team": "WVU",
@@ -3327,7 +3327,7 @@
         },
         "45589846": {
           "status": "",
-          "proj": 28.73,
+          "proj": 28.7,
           "minutes": 32.9,
           "name": "Tre White",
           "team": "KU",
@@ -3345,7 +3345,7 @@
         },
         "45589812": {
           "status": "",
-          "proj": 35.16,
+          "proj": 35.19,
           "minutes": 31.3,
           "name": "Miles Sadler",
           "team": "WVU",
@@ -3399,7 +3399,7 @@
         },
         "45589814": {
           "status": "",
-          "proj": 28.73,
+          "proj": 28.7,
           "minutes": 32.9,
           "name": "Tre White",
           "team": "KU",
@@ -3926,7 +3926,7 @@
         },
         "45586856": {
           "status": "",
-          "proj": 34.3,
+          "proj": 34.43,
           "minutes": 27.3,
           "name": "Baye Ndongo",
           "team": "PITT",
@@ -3953,7 +3953,7 @@
         },
         "45586860": {
           "status": "",
-          "proj": 31.34,
+          "proj": 31.23,
           "minutes": 28.8,
           "name": "Braden Frager",
           "team": "NEB",
@@ -4115,7 +4115,7 @@
         },
         "45586878": {
           "status": "",
-          "proj": 28.62,
+          "proj": 28.59,
           "minutes": 24.8,
           "name": "Joaquim Boumtje Boumtje",
           "team": "DUKE",
@@ -4394,7 +4394,7 @@
         },
         "45586906": {
           "status": "",
-          "proj": 21.64,
+          "proj": 21.57,
           "minutes": 20.7,
           "name": "Boden Kapke",
           "team": "NEB",
@@ -13132,5 +13132,5 @@
       ]
     }
   ],
-  "updated": "2027-01-02T10:53:29Z"
+  "updated": "2027-01-02T11:07:22Z"
 }

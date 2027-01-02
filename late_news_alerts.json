@@ -1,8 +1,8 @@
 {
-  "updated": "2027-01-02T14:38:14Z",
-  "count": 11,
-  "latest_id": "Classic 01/02 4:00PM, 10 Games (Afternoon)|45586964|OUT",
-  "latest_detected": "2027-01-02T02:37:35Z",
+  "updated": "2027-01-02T14:49:58Z",
+  "count": 20,
+  "latest_id": "Classic 01/02 12:00PM, 10 Games|45586277|OUT",
+  "latest_detected": "2027-01-02T14:49:58Z",
   "alerts": [
     {
       "id": "Classic 01/02 12:00PM, 10 Games|45586303|OUT",
@@ -707,6 +707,582 @@
       ],
       "tip": "2027-01-02 06:00 PM ET",
       "slate_lock": "2027-01-02 06:00 PM ET"
+    },
+    {
+      "id": "Classic 01/02 12:00PM, 10 Games|45586277|OUT",
+      "slate": "Classic 01/02 12:00PM, 10 Games",
+      "lock": "2027-01-02 01:30 PM ET",
+      "tip": "2027-01-02 01:30 PM ET",
+      "slate_lock": "2027-01-02 12:00 PM ET",
+      "player": "Brenen Lorient",
+      "team": "WVU",
+      "pos": "F",
+      "salary": 6300,
+      "old_status": "QUESTIONABLE",
+      "new_status": "OUT",
+      "source": "draftkings",
+      "note": "Listed OUT on DraftKings slate",
+      "detected": "2027-01-02T14:49:58Z",
+      "proj_before": 23.3,
+      "pivots": [
+        {
+          "player": "Mouhamed Sylla",
+          "team": "WVU",
+          "pos": "F",
+          "salary": 5600,
+          "proj": 19.02,
+          "value": 3.4,
+          "own": 3.93
+        },
+        {
+          "player": "Seydou Traore",
+          "team": "WVU",
+          "pos": "G/F",
+          "salary": 4200,
+          "proj": 15.77,
+          "value": 3.75,
+          "own": 1.41
+        },
+        {
+          "player": "Amadou Seini",
+          "team": "WVU",
+          "pos": "F",
+          "salary": 3500,
+          "proj": 10.85,
+          "value": 3.1,
+          "own": 0.32
+        },
+        {
+          "player": "Amarri Monroe",
+          "team": "SYR",
+          "pos": "F",
+          "salary": 6500,
+          "proj": 28.06,
+          "value": 4.32,
+          "own": 12.01
+        },
+        {
+          "player": "Christian Gurdak",
+          "team": "RU",
+          "pos": "F",
+          "salary": 7000,
+          "proj": 24.34,
+          "value": 3.48,
+          "own": 12.01
+        }
+      ]
+    },
+    {
+      "id": "Classic 01/02 12:00PM, 10 Games|45586625|OUT",
+      "slate": "Classic 01/02 12:00PM, 10 Games",
+      "lock": "2027-01-02 01:30 PM ET",
+      "tip": "2027-01-02 01:30 PM ET",
+      "slate_lock": "2027-01-02 12:00 PM ET",
+      "player": "Finley Bizjack",
+      "team": "WVU",
+      "pos": "G",
+      "salary": 5400,
+      "old_status": "QUESTIONABLE",
+      "new_status": "OUT",
+      "source": "covers+draftkings",
+      "note": "Bizjack is dealing with a knee injury and is uncertain to take the court for the Mountaineers.",
+      "detected": "2027-01-02T14:49:58Z",
+      "proj_before": 19.51,
+      "pivots": [
+        {
+          "player": "Martin Somerville",
+          "team": "WVU",
+          "pos": "G",
+          "salary": 4400,
+          "proj": 16.67,
+          "value": 3.79,
+          "own": 1.84
+        },
+        {
+          "player": "Seydou Traore",
+          "team": "WVU",
+          "pos": "G/F",
+          "salary": 4200,
+          "proj": 15.77,
+          "value": 3.75,
+          "own": 1.41
+        },
+        {
+          "player": "Joson Sanon",
+          "team": "WVU",
+          "pos": "G",
+          "salary": 4100,
+          "proj": 15.33,
+          "value": 3.74,
+          "own": 1.23
+        },
+        {
+          "player": "Isaac Williams IV",
+          "team": "BAY",
+          "pos": "G",
+          "salary": 5700,
+          "proj": 25.19,
+          "value": 4.42,
+          "own": 12.01
+        },
+        {
+          "player": "MJ Collins Jr.",
+          "team": "CINCY",
+          "pos": "G",
+          "salary": 6100,
+          "proj": 24.97,
+          "value": 4.09,
+          "own": 12.01
+        }
+      ]
+    },
+    {
+      "id": "Classic 01/02 12:00PM, 10 Games|45586349|OUT",
+      "slate": "Classic 01/02 12:00PM, 10 Games",
+      "lock": "2027-01-02 01:30 PM ET",
+      "tip": "2027-01-02 01:30 PM ET",
+      "slate_lock": "2027-01-02 12:00 PM ET",
+      "player": "Javan Buchanan",
+      "team": "WVU",
+      "pos": "F",
+      "salary": 4100,
+      "old_status": "QUESTIONABLE",
+      "new_status": "OUT",
+      "source": "draftkings",
+      "note": "Listed OUT on DraftKings slate",
+      "detected": "2027-01-02T14:49:58Z",
+      "proj_before": 14.54,
+      "pivots": [
+        {
+          "player": "Amadou Seini",
+          "team": "WVU",
+          "pos": "F",
+          "salary": 3500,
+          "proj": 10.85,
+          "value": 3.1,
+          "own": 0.32
+        },
+        {
+          "player": "Luke Wilson",
+          "team": "SYR",
+          "pos": "F",
+          "salary": 4600,
+          "proj": 19.64,
+          "value": 4.27,
+          "own": 4.34
+        },
+        {
+          "player": "Caden Pierce",
+          "team": "PUR",
+          "pos": "F",
+          "salary": 4300,
+          "proj": 17.4,
+          "value": 4.05,
+          "own": 2.27
+        },
+        {
+          "player": "Caden Powell",
+          "team": "BAY",
+          "pos": "F",
+          "salary": 4300,
+          "proj": 17.29,
+          "value": 4.02,
+          "own": 2.19
+        },
+        {
+          "player": "Timo Malovec",
+          "team": "KSU",
+          "pos": "F",
+          "salary": 4500,
+          "proj": 17.04,
+          "value": 3.79,
+          "own": 2.06
+        }
+      ]
+    },
+    {
+      "id": "Showdown Captain Mode WVU@KU 01/02 1:30PM|45589848|OUT",
+      "slate": "Showdown Captain Mode WVU@KU 01/02 1:30PM",
+      "lock": "2027-01-02 01:30 PM ET",
+      "tip": "2027-01-02 01:30 PM ET",
+      "slate_lock": "2027-01-02 01:30 PM ET",
+      "player": "Brenen Lorient",
+      "team": "WVU",
+      "pos": "CPT",
+      "salary": 10500,
+      "old_status": "QUESTIONABLE",
+      "new_status": "OUT",
+      "source": "draftkings",
+      "note": "Listed OUT on DraftKings slate",
+      "detected": "2027-01-02T14:49:58Z",
+      "proj_before": 23.76,
+      "pivots": [
+        {
+          "player": "Mouhamed Sylla",
+          "team": "WVU",
+          "pos": "CPT",
+          "salary": 8400,
+          "proj": 19.02,
+          "value": 2.26,
+          "own": 5.37
+        },
+        {
+          "player": "Martin Somerville",
+          "team": "WVU",
+          "pos": "CPT",
+          "salary": 6300,
+          "proj": 16.28,
+          "value": 2.58,
+          "own": 2.23
+        },
+        {
+          "player": "Seydou Traore",
+          "team": "WVU",
+          "pos": "CPT",
+          "salary": 5700,
+          "proj": 15.25,
+          "value": 2.68,
+          "own": 1.64
+        },
+        {
+          "player": "Joson Sanon",
+          "team": "WVU",
+          "pos": "CPT",
+          "salary": 4500,
+          "proj": 14.39,
+          "value": 3.2,
+          "own": 1.35
+        },
+        {
+          "player": "Amadou Seini",
+          "team": "WVU",
+          "pos": "CPT",
+          "salary": 2700,
+          "proj": 9.26,
+          "value": 3.43,
+          "own": 0.34
+        }
+      ]
+    },
+    {
+      "id": "Showdown Captain Mode WVU@KU 01/02 1:30PM|45589853|OUT",
+      "slate": "Showdown Captain Mode WVU@KU 01/02 1:30PM",
+      "lock": "2027-01-02 01:30 PM ET",
+      "tip": "2027-01-02 01:30 PM ET",
+      "slate_lock": "2027-01-02 01:30 PM ET",
+      "player": "Finley Bizjack",
+      "team": "WVU",
+      "pos": "CPT",
+      "salary": 8100,
+      "old_status": "QUESTIONABLE",
+      "new_status": "OUT",
+      "source": "covers+draftkings",
+      "note": "Bizjack is dealing with a knee injury and is uncertain to take the court for the Mountaineers.",
+      "detected": "2027-01-02T14:49:58Z",
+      "proj_before": 19.26,
+      "pivots": [
+        {
+          "player": "Martin Somerville",
+          "team": "WVU",
+          "pos": "CPT",
+          "salary": 6300,
+          "proj": 16.28,
+          "value": 2.58,
+          "own": 2.23
+        },
+        {
+          "player": "Seydou Traore",
+          "team": "WVU",
+          "pos": "CPT",
+          "salary": 5700,
+          "proj": 15.25,
+          "value": 2.68,
+          "own": 1.64
+        },
+        {
+          "player": "Joson Sanon",
+          "team": "WVU",
+          "pos": "CPT",
+          "salary": 4500,
+          "proj": 14.39,
+          "value": 3.2,
+          "own": 1.35
+        },
+        {
+          "player": "Amadou Seini",
+          "team": "WVU",
+          "pos": "CPT",
+          "salary": 2700,
+          "proj": 9.26,
+          "value": 3.43,
+          "own": 0.34
+        },
+        {
+          "player": "Mouhamed Sylla",
+          "team": "WVU",
+          "pos": "CPT",
+          "salary": 8400,
+          "proj": 19.02,
+          "value": 2.26,
+          "own": 5.37
+        }
+      ]
+    },
+    {
+      "id": "Showdown Captain Mode WVU@KU 01/02 1:30PM|45589816|OUT",
+      "slate": "Showdown Captain Mode WVU@KU 01/02 1:30PM",
+      "lock": "2027-01-02 01:30 PM ET",
+      "tip": "2027-01-02 01:30 PM ET",
+      "slate_lock": "2027-01-02 01:30 PM ET",
+      "player": "Brenen Lorient",
+      "team": "WVU",
+      "pos": "UTIL",
+      "salary": 7000,
+      "old_status": "QUESTIONABLE",
+      "new_status": "OUT",
+      "source": "draftkings",
+      "note": "Listed OUT on DraftKings slate",
+      "detected": "2027-01-02T14:49:58Z",
+      "proj_before": 23.76,
+      "pivots": [
+        {
+          "player": "Mouhamed Sylla",
+          "team": "WVU",
+          "pos": "UTIL",
+          "salary": 5600,
+          "proj": 19.02,
+          "value": 3.4,
+          "own": 34.33
+        },
+        {
+          "player": "Martin Somerville",
+          "team": "WVU",
+          "pos": "UTIL",
+          "salary": 4200,
+          "proj": 16.28,
+          "value": 3.88,
+          "own": 14.26
+        },
+        {
+          "player": "Seydou Traore",
+          "team": "WVU",
+          "pos": "UTIL",
+          "salary": 3800,
+          "proj": 15.25,
+          "value": 4.01,
+          "own": 10.5
+        },
+        {
+          "player": "Joson Sanon",
+          "team": "WVU",
+          "pos": "UTIL",
+          "salary": 3000,
+          "proj": 14.39,
+          "value": 4.8,
+          "own": 8.65
+        },
+        {
+          "player": "Amadou Seini",
+          "team": "WVU",
+          "pos": "UTIL",
+          "salary": 1800,
+          "proj": 9.26,
+          "value": 5.14,
+          "own": 2.17
+        }
+      ]
+    },
+    {
+      "id": "Showdown Captain Mode WVU@KU 01/02 1:30PM|45589821|OUT",
+      "slate": "Showdown Captain Mode WVU@KU 01/02 1:30PM",
+      "lock": "2027-01-02 01:30 PM ET",
+      "tip": "2027-01-02 01:30 PM ET",
+      "slate_lock": "2027-01-02 01:30 PM ET",
+      "player": "Finley Bizjack",
+      "team": "WVU",
+      "pos": "UTIL",
+      "salary": 5400,
+      "old_status": "QUESTIONABLE",
+      "new_status": "OUT",
+      "source": "covers+draftkings",
+      "note": "Bizjack is dealing with a knee injury and is uncertain to take the court for the Mountaineers.",
+      "detected": "2027-01-02T14:49:58Z",
+      "proj_before": 19.26,
+      "pivots": [
+        {
+          "player": "Martin Somerville",
+          "team": "WVU",
+          "pos": "UTIL",
+          "salary": 4200,
+          "proj": 16.28,
+          "value": 3.88,
+          "own": 14.26
+        },
+        {
+          "player": "Seydou Traore",
+          "team": "WVU",
+          "pos": "UTIL",
+          "salary": 3800,
+          "proj": 15.25,
+          "value": 4.01,
+          "own": 10.5
+        },
+        {
+          "player": "Joson Sanon",
+          "team": "WVU",
+          "pos": "UTIL",
+          "salary": 3000,
+          "proj": 14.39,
+          "value": 4.8,
+          "own": 8.65
+        },
+        {
+          "player": "Amadou Seini",
+          "team": "WVU",
+          "pos": "UTIL",
+          "salary": 1800,
+          "proj": 9.26,
+          "value": 5.14,
+          "own": 2.17
+        },
+        {
+          "player": "Keanu Dawes",
+          "team": "KU",
+          "pos": "UTIL",
+          "salary": 6000,
+          "proj": 20.19,
+          "value": 3.37,
+          "own": 49.6
+        }
+      ]
+    },
+    {
+      "id": "Showdown Captain Mode WVU@KU 01/02 1:30PM|45589857|OUT",
+      "slate": "Showdown Captain Mode WVU@KU 01/02 1:30PM",
+      "lock": "2027-01-02 01:30 PM ET",
+      "tip": "2027-01-02 01:30 PM ET",
+      "slate_lock": "2027-01-02 01:30 PM ET",
+      "player": "Javan Buchanan",
+      "team": "WVU",
+      "pos": "CPT",
+      "salary": 5100,
+      "old_status": "QUESTIONABLE",
+      "new_status": "OUT",
+      "source": "draftkings",
+      "note": "Listed OUT on DraftKings slate",
+      "detected": "2027-01-02T14:49:58Z",
+      "proj_before": 14.08,
+      "pivots": [
+        {
+          "player": "Joson Sanon",
+          "team": "WVU",
+          "pos": "CPT",
+          "salary": 4500,
+          "proj": 14.39,
+          "value": 3.2,
+          "own": 1.35
+        },
+        {
+          "player": "Amadou Seini",
+          "team": "WVU",
+          "pos": "CPT",
+          "salary": 2700,
+          "proj": 9.26,
+          "value": 3.43,
+          "own": 0.34
+        },
+        {
+          "player": "Seydou Traore",
+          "team": "WVU",
+          "pos": "CPT",
+          "salary": 5700,
+          "proj": 15.25,
+          "value": 2.68,
+          "own": 1.64
+        },
+        {
+          "player": "Trent Perry",
+          "team": "KU",
+          "pos": "CPT",
+          "salary": 2400,
+          "proj": 9.51,
+          "value": 3.96,
+          "own": 0.43
+        },
+        {
+          "player": "Christian Reeves",
+          "team": "KU",
+          "pos": "CPT",
+          "salary": 3300,
+          "proj": 8.5,
+          "value": 2.58,
+          "own": 0.22
+        }
+      ]
+    },
+    {
+      "id": "Showdown Captain Mode WVU@KU 01/02 1:30PM|45589825|OUT",
+      "slate": "Showdown Captain Mode WVU@KU 01/02 1:30PM",
+      "lock": "2027-01-02 01:30 PM ET",
+      "tip": "2027-01-02 01:30 PM ET",
+      "slate_lock": "2027-01-02 01:30 PM ET",
+      "player": "Javan Buchanan",
+      "team": "WVU",
+      "pos": "UTIL",
+      "salary": 3400,
+      "old_status": "QUESTIONABLE",
+      "new_status": "OUT",
+      "source": "draftkings",
+      "note": "Listed OUT on DraftKings slate",
+      "detected": "2027-01-02T14:49:58Z",
+      "proj_before": 14.08,
+      "pivots": [
+        {
+          "player": "Joson Sanon",
+          "team": "WVU",
+          "pos": "UTIL",
+          "salary": 3000,
+          "proj": 14.39,
+          "value": 4.8,
+          "own": 8.65
+        },
+        {
+          "player": "Amadou Seini",
+          "team": "WVU",
+          "pos": "UTIL",
+          "salary": 1800,
+          "proj": 9.26,
+          "value": 5.14,
+          "own": 2.17
+        },
+        {
+          "player": "Seydou Traore",
+          "team": "WVU",
+          "pos": "UTIL",
+          "salary": 3800,
+          "proj": 15.25,
+          "value": 4.01,
+          "own": 10.5
+        },
+        {
+          "player": "Trent Perry",
+          "team": "KU",
+          "pos": "UTIL",
+          "salary": 1600,
+          "proj": 9.51,
+          "value": 5.94,
+          "own": 2.74
+        },
+        {
+          "player": "Christian Reeves",
+          "team": "KU",
+          "pos": "UTIL",
+          "salary": 2200,
+          "proj": 8.5,
+          "value": 3.86,
+          "own": 1.41
+        }
+      ]
     }
   ]
 }

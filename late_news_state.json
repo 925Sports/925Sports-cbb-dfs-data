@@ -32,7 +32,7 @@
         },
         "45586537": {
           "status": "",
-          "proj": 29.62,
+          "proj": 29.94,
           "minutes": 34.8,
           "name": "John Mobley Jr.",
           "team": "OSU",
@@ -338,7 +338,7 @@
         },
         "45586269": {
           "status": "",
-          "proj": 23.22,
+          "proj": 23.15,
           "minutes": 29.9,
           "name": "Cooper Koch",
           "team": "IOWA",
@@ -356,7 +356,7 @@
         },
         "45586581": {
           "status": "QUESTIONABLE",
-          "proj": 25.48,
+          "proj": 25.57,
           "minutes": 30.8,
           "name": "Justin Pippen",
           "team": "OSU",
@@ -3899,7 +3899,7 @@
         },
         "45587146": {
           "status": "",
-          "proj": 35.56,
+          "proj": 35.09,
           "minutes": 29.4,
           "name": "Jeremy Fears Jr.",
           "team": "MSU",
@@ -4403,7 +4403,7 @@
         },
         "45586908": {
           "status": "",
-          "proj": 22.55,
+          "proj": 22.4,
           "minutes": 30.1,
           "name": "Derrion Reid",
           "team": "OU",
@@ -4772,7 +4772,7 @@
         },
         "45587242": {
           "status": "",
-          "proj": 18.69,
+          "proj": 18.91,
           "minutes": 27.5,
           "name": "Kory Mincy",
           "team": "SCAR",
@@ -7504,7 +7504,7 @@
         },
         "45587559": {
           "status": "",
-          "proj": 15.15,
+          "proj": 15.14,
           "minutes": 22.9,
           "name": "Adam Olsen",
           "team": "AUB",
@@ -13132,5 +13132,5 @@
       ]
     }
   ],
-  "updated": "2027-01-02T13:08:16Z"
+  "updated": "2027-01-02T13:22:36Z"
 }

@@ -32,7 +32,7 @@
         },
         "45586537": {
           "status": "",
-          "proj": 29.44,
+          "proj": 29.62,
           "minutes": 34.8,
           "name": "John Mobley Jr.",
           "team": "OSU",
@@ -95,7 +95,7 @@
         },
         "45586247": {
           "status": "",
-          "proj": 23.83,
+          "proj": 24.17,
           "minutes": 32.1,
           "name": "Amare Bynum",
           "team": "OSU",
@@ -284,7 +284,7 @@
         },
         "45586261": {
           "status": "",
-          "proj": 24.59,
+          "proj": 24.55,
           "minutes": 26.5,
           "name": "Trevin Jirak",
           "team": "IOWA",
@@ -320,7 +320,7 @@
         },
         "45586265": {
           "status": "",
-          "proj": 21.82,
+          "proj": 21.84,
           "minutes": 25.8,
           "name": "Jamichael Stillwell",
           "team": "TTU",
@@ -338,7 +338,7 @@
         },
         "45586269": {
           "status": "",
-          "proj": 23.45,
+          "proj": 23.22,
           "minutes": 29.9,
           "name": "Cooper Koch",
           "team": "IOWA",
@@ -356,7 +356,7 @@
         },
         "45586581": {
           "status": "QUESTIONABLE",
-          "proj": 25.37,
+          "proj": 25.48,
           "minutes": 30.8,
           "name": "Justin Pippen",
           "team": "OSU",
@@ -518,7 +518,7 @@
         },
         "45586283": {
           "status": "",
-          "proj": 21.26,
+          "proj": 21.32,
           "minutes": 26.8,
           "name": "Andrija Jelavic",
           "team": "OSU",
@@ -842,7 +842,7 @@
         },
         "45586647": {
           "status": "QUESTIONABLE",
-          "proj": 17.18,
+          "proj": 17.09,
           "minutes": 28.0,
           "name": "Donovan Atwell",
           "team": "TTU",
@@ -887,7 +887,7 @@
         },
         "45586653": {
           "status": "",
-          "proj": 15.51,
+          "proj": 15.6,
           "minutes": 23.3,
           "name": "Jaylen Alexander",
           "team": "KSU",
@@ -4061,7 +4061,7 @@
         },
         "45586872": {
           "status": "",
-          "proj": 29.96,
+          "proj": 30.08,
           "minutes": 25.7,
           "name": "Mo Dioubate",
           "team": "LSU",
@@ -13132,5 +13132,5 @@
       ]
     }
   ],
-  "updated": "2027-01-02T10:07:24Z"
+  "updated": "2027-01-02T10:22:38Z"
 }

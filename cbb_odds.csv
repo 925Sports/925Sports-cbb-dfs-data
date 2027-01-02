@@ -114,7 +114,7 @@ event_id,commence_time,home_team,away_team,home_abbr,away_abbr,spread_home,sprea
 401920988,2027-01-02T23:00Z,East Texas A&M Lions,Nicholls Colonels,ETAM,NICH,-5.5,5.5,147.5,76.5,71.0,,,DraftKings
 401918101,2027-01-02T23:00Z,Louisville Cardinals,Stanford Cardinal,LOU,STAN,-13.5,13.5,142.5,78.0,64.5,,,DraftKings
 401913433,2027-01-02T23:00Z,Idaho State Bengals,Northern Arizona Lumberjacks,IDST,NAU,1.5,-1.5,143.5,71.0,72.5,,,DraftKings
-401905607,2027-01-02T23:00Z,Liberty Flames,Delaware Blue Hens,LIB,DEL,-10.5,10.5,143.5,77.0,66.5,,,DraftKings
+401905607,2027-01-02T23:00Z,Liberty Flames,Delaware Blue Hens,LIB,DEL,-9.5,9.5,143.5,76.5,67.0,,,DraftKings
 401902305,2027-01-02T23:00Z,Mississippi State Bulldogs,Alabama Crimson Tide,MSST,ALA,1.5,-1.5,167.5,83.0,84.5,,,DraftKings
 401929178,2027-01-02T23:30Z,Colorado State Rams,CSU Pueblo Thunderwolves,CSU,CSUP,,,,,,,,
 401917976,2027-01-03T00:00Z,Abilene Christian Wildcats,Jacksonville Dolphins,ACU,JAX,-5.5,5.5,142.5,74.0,68.5,,,DraftKings

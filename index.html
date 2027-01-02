@@ -1489,6 +1489,27 @@ body.setup-open { overflow:hidden; }
 .late-news button.ln-name { background:none; border:0; color:var(--aqua); font-weight:700; cursor:pointer; padding:0; }
 .late-news .ln-pivots { display:flex; flex-wrap:wrap; gap:0.3rem; margin-top:0.25rem; }
 .late-news .ln-pivots button { background:var(--card2); color:var(--text); border:1px solid var(--border); border-radius:999px; padding:0.15rem 0.5rem; cursor:pointer; font-size:0.78rem; }
+.late-news[hidden] { display:none !important; }
+.late-news.ln-banner { margin:0.55rem 0.85rem 0.2rem; position:static; }
+.late-news .ln-head { display:flex; align-items:center; gap:0.4rem; min-height:34px; }
+.late-news .ln-head h3 { margin:0; font-size:0.92rem; flex:none; }
+.late-news .ln-toggle { flex:1 1 auto; min-width:0; display:flex; align-items:center; gap:0.4rem; background:none; border:0; color:var(--text); font:inherit; font-weight:700; cursor:pointer; padding:0.2rem 0; text-align:left; }
+.late-news .ln-toggle .ln-sum { color:var(--muted); font-weight:600; font-size:0.8rem; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+.late-news .ln-caret { flex:none; font-size:0.72rem; color:#e0a44a; transition:transform .15s ease; }
+.late-news.ln-open .ln-caret { transform:rotate(90deg); }
+.late-news .ln-count { flex:none; font-size:0.7rem; font-weight:800; border-radius:999px; padding:0.05rem 0.45rem; background:rgba(201,132,42,0.25); color:#f3c27a; }
+.late-news .ln-btn { flex:none; background:var(--card2); color:var(--text); border:1px solid var(--border); border-radius:8px; padding:0.2rem 0.55rem; font-size:0.76rem; font-weight:700; cursor:pointer; min-height:30px; }
+.late-news .ln-x { flex:none; width:34px; height:34px; display:grid; place-items:center; background:rgba(201,132,42,0.18); color:var(--text); border:1px solid rgba(201,132,42,0.55); border-radius:8px; font-size:1.15rem; line-height:1; cursor:pointer; }
+.late-news .ln-body { margin-top:0.3rem; max-height:min(46vh, 420px); overflow-y:auto; overscroll-behavior:contain; -webkit-overflow-scrolling:touch; padding-right:0.2rem; }
+.late-news .ln-body[hidden] { display:none !important; }
+.late-news .ln-slate { font-size:0.74rem; font-weight:800; color:#e0a44a; margin:0.45rem 0 0.1rem; text-transform:uppercase; letter-spacing:0.03em; }
+.late-news .ln-status { font-weight:700; white-space:nowrap; }
+.late-news .ln-item .ln-name { white-space:nowrap; }
+@media (max-width:768px) {
+  .late-news.ln-banner { margin:0.45rem 0.6rem 0.1rem; padding:0.3rem 0.55rem; }
+  .late-news .ln-body { max-height:42vh; }
+  .late-news .ln-pivots button { font-size:0.76rem; padding:0.25rem 0.55rem; }
+}
 </style>
 </head>
 <body>
@@ -1578,8 +1599,8 @@ body.setup-open { overflow:hidden; }
   <button class="tab" type="button" data-tab="howto">How to Use</button>
 </div></div>
 <div class="status-strip"><div id="status" class="status-line" role="status" aria-live="polite">Loading player pool…</div></div>
-<div id="lateNewsBanner" class="late-news" hidden></div>
 </div>
+<div id="lateNewsBanner" class="late-news ln-banner" hidden></div>
 <div id="actFlash"></div>
 <div class="main">
   <div id="tab-builder">
@@ -13343,35 +13364,144 @@ function toast(msg, kind) {
 })();
 
 // ---------- Late news alerts ----------
+let lateNewsData = null;
+let lateNewsOpen = { banner: false, injuries: false };
+const LN_DISMISS_KEY = "cbb-late-news-dismissed-v1";
 function lateNewsUrl() {
   return (location.hostname === "localhost" || location.hostname === "127.0.0.1")
     ? "./late_news_alerts.json"
     : "https://raw.githubusercontent.com/925Sports/925Sports-cbb-dfs-data/main/late_news_alerts.json";
 }
-function renderLateNews(data) {
-  const alerts = (data && Array.isArray(data.alerts)) ? data.alerts : [];
-  const hosts = [document.getElementById("lateNewsBanner"), document.getElementById("lateNewsInjuries")].filter(Boolean);
-  hosts.forEach((host) => {
-    if (!alerts.length) {
-      host.hidden = true;
-      host.innerHTML = "";
-      return;
-    }
-    const items = alerts.slice().reverse().map((a) => {
-      const piv = (a.pivots || []).map((p) => {
-        return '<button type="button" data-player="' + esc(p.player) + '">' + esc(p.player) + ' · ' + esc(p.team || "") + ' · $' + Number(p.salary || 0).toLocaleString() + ' · ' + Number(p.proj || 0).toFixed(1) + '</button>';
-      }).join("");
-      const oldS = a.old_status ? esc(a.old_status) : "active";
-      return '<div class="ln-item"><button type="button" class="ln-name" data-player="' + esc(a.player) + '">' + esc(a.player) + '</button>'
-        + ' <span>' + esc(a.team || "") + ' ' + esc(a.pos || "") + ' · ' + oldS + ' → ' + esc(a.new_status || "") + '</span>'
-        + '<div class="note">' + esc(a.slate || "") + (a.lock ? " · lock " + esc(a.lock) : "") + (a.proj_before ? " · was " + Number(a.proj_before).toFixed(1) + " FP" : "") + '</div>'
-        + (piv ? '<div class="ln-pivots">' + piv + '</div>' : "")
-        + '</div>';
-    }).join("");
-    host.hidden = false;
-    host.innerHTML = '<h3>Late News</h3>' + items;
-    bindNames(host);
+function lnDismissed() {
+  try { const v = JSON.parse(localStorage.getItem(LN_DISMISS_KEY) || "[]"); return new Set(Array.isArray(v) ? v : []); } catch (e) { return new Set(); }
+}
+function lnSaveDismissed(set) {
+  try { localStorage.setItem(LN_DISMISS_KEY, JSON.stringify([...set].slice(-400))); } catch (e) {}
+}
+function lnKey(a) { return a.id || [a.slate, a.player, a.new_status].join("|"); }
+// Showdown lists each player twice (CPT and UTIL). Keep one row per player per slate, preferring the UTIL row.
+function lnDedupe(alerts) {
+  const out = [];
+  const idx = new Map();
+  alerts.forEach((a) => {
+    const k = String(a.slate || "") + "|" + String(a.player || "").toLowerCase() + "|" + String(a.team || "");
+    if (!idx.has(k)) { idx.set(k, out.length); out.push(a); return; }
+    const i = idx.get(k);
+    if (String(out[i].pos || "").toUpperCase() === "CPT" && String(a.pos || "").toUpperCase() !== "CPT") out[i] = a;
   });
+  return out;
+}
+function lnPos(a) {
+  const pos = String(a.pos || "");
+  if (!/^(CPT|UTIL|MVP|STAR|PRO)$/i.test(pos)) return pos;
+  try {
+    const hit = (typeof allRows !== "undefined" ? allRows : []).find((x) => x.name === a.player && x.team === a.team && x.pos && !/^(CPT|UTIL|MVP|STAR|PRO)$/i.test(x.pos));
+    if (hit) return hit.pos;
+  } catch (e) {}
+  return "";
+}
+function lnCurrentSlate() {
+  const sel = document.getElementById("slateSelect");
+  return (sel && sel.value) || "";
+}
+// "2027-01-02 12:00 PM ET" -> "Sat, 1/2, 11:00 AM CT" (standard time in January: ET is one hour ahead of CT).
+function lnTimeCT(raw) {
+  const m = String(raw || "").match(/(\d{4})-(\d{2})-(\d{2})[ T](\d{1,2}):(\d{2})\s*(AM|PM)\s*(ET|CT)?/i);
+  if (!m) return "";
+  let h = (+m[4]) % 12 + (/pm/i.test(m[6]) ? 12 : 0);
+  if ((m[7] || "ET").toUpperCase() === "ET") h -= 1;
+  let dayShift = 0;
+  if (h < 0) { h += 24; dayShift = -1; }
+  const ap = h >= 12 ? "PM" : "AM";
+  let h12 = h % 12; if (!h12) h12 = 12;
+  const d = new Date(Date.UTC(+m[1], +m[2] - 1, +m[3] + dayShift));
+  const label = d.toLocaleDateString("en-US", { weekday: "short", month: "numeric", day: "numeric", timeZone: "UTC" });
+  return label + ", " + h12 + ":" + m[5] + " " + ap + " CT";
+}
+function lnSlateLabel(slate) {
+  try { if (typeof slateChoiceCopy === "function") { const c = slateChoiceCopy(slate); if (c && c.title) return c.title + (c.detail && String(slate).startsWith("Showdown") ? " · " + c.detail : ""); } } catch (e) {}
+  return slate || "";
+}
+function lnItemsHtml(alerts, showSlate) {
+  let lastSlate = null;
+  return alerts.map((a) => {
+    let head = "";
+    if (showSlate && a.slate !== lastSlate) head = '<div class="ln-slate">' + esc(lnSlateLabel(a.slate)) + "</div>";
+    lastSlate = a.slate;
+    const piv = (a.pivots || []).slice(0, 3).map((p) => {
+      return '<button type="button" data-player="' + esc(p.player) + '">' + esc(p.player) + " · " + esc(p.team || "") + " · $" + Number(p.salary || 0).toLocaleString() + " · " + Number(p.proj || 0).toFixed(1) + "</button>";
+    }).join("");
+    const oldS = a.old_status ? esc(a.old_status) : "active";
+    const lockTxt = lnTimeCT(a.slate_lock || a.lock);
+    const tipTxt = a.tip && a.slate_lock && a.tip !== a.slate_lock ? lnTimeCT(a.tip) : "";
+    const pos = lnPos(a);
+    const meta = [lockTxt ? "slate locks " + esc(lockTxt) : "", tipTxt ? "tips " + esc(tipTxt) : "", a.proj_before ? "was " + Number(a.proj_before).toFixed(1) + " FP" : ""].filter(Boolean).join(" · ");
+    return head + '<div class="ln-item"><button type="button" class="ln-name" data-player="' + esc(a.player) + '">' + esc(a.player) + "</button>"
+      + ' <span class="ln-status">' + esc(a.team || "") + (pos ? " " + esc(pos) : "") + " · " + oldS + " → " + esc(a.new_status || "") + "</span>"
+      + (meta ? '<div class="note">' + meta + "</div>" : "")
+      + (piv ? '<div class="ln-pivots">' + piv + "</div>" : "")
+      + "</div>";
+  }).join("");
+}
+function lnHeadHtml(count, sum, open, dismissable) {
+  return '<div class="ln-head">'
+    + '<button type="button" class="ln-toggle" aria-expanded="' + open + '">'
+    + '<span class="ln-caret" aria-hidden="true">▶</span><h3>Late News</h3><span class="ln-count">' + count + "</span>"
+    + '<span class="ln-sum">' + sum + "</span></button>"
+    + '<button type="button" class="ln-btn ln-expand">' + (open ? "Hide" : "Show") + "</button>"
+    + (dismissable ? '<button type="button" class="ln-x" aria-label="Dismiss late news" title="Dismiss">×</button>' : "")
+    + "</div>";
+}
+function renderLateNews(data) {
+  if (data !== undefined) lateNewsData = data;
+  const raw = (lateNewsData && Array.isArray(lateNewsData.alerts)) ? lateNewsData.alerts : [];
+  const all = lnDedupe(raw);
+  const banner = document.getElementById("lateNewsBanner");
+  const inj = document.getElementById("lateNewsInjuries");
+  if (banner) {
+    const slate = lnCurrentSlate();
+    const dismissed = lnDismissed();
+    const items = all.filter((a) => (!slate || a.slate === slate) && !dismissed.has(lnKey(a)));
+    if (!items.length) {
+      banner.hidden = true;
+      banner.innerHTML = "";
+      banner.classList.remove("ln-open");
+    } else {
+      const open = !!lateNewsOpen.banner;
+      const names = items.slice().reverse().map((a) => a.player);
+      const sum = esc(names.slice(0, 2).join(", ")) + (names.length > 2 ? " +" + (names.length - 2) : "") + " · tap to " + (open ? "hide" : "view");
+      banner.hidden = false;
+      banner.classList.toggle("ln-open", open);
+      banner.innerHTML = lnHeadHtml(items.length, sum, open, true)
+        + '<div class="ln-body"' + (open ? "" : " hidden") + ">" + lnItemsHtml(items.slice().reverse(), false) + "</div>";
+      const toggle = () => { lateNewsOpen.banner = !lateNewsOpen.banner; renderLateNews(); };
+      banner.querySelector(".ln-toggle").onclick = toggle;
+      banner.querySelector(".ln-expand").onclick = toggle;
+      banner.querySelector(".ln-x").onclick = () => {
+        const set = lnDismissed();
+        raw.forEach((b) => { if (items.some((a) => a.player === b.player && a.slate === b.slate)) set.add(lnKey(b)); });
+        items.forEach((a) => set.add(lnKey(a)));
+        lnSaveDismissed(set);
+        lateNewsOpen.banner = false;
+        renderLateNews();
+      };
+      bindNames(banner);
+    }
+  }
+  if (inj) {
+    if (!all.length) { inj.hidden = true; inj.innerHTML = ""; }
+    else {
+      const open = !!lateNewsOpen.injuries;
+      inj.hidden = false;
+      inj.classList.toggle("ln-open", open);
+      inj.innerHTML = lnHeadHtml(all.length, "all slates · tap to " + (open ? "hide" : "view"), open, false)
+        + '<div class="ln-body"' + (open ? "" : " hidden") + ">" + lnItemsHtml(all.slice().reverse(), true) + "</div>";
+      const toggle = () => { lateNewsOpen.injuries = !lateNewsOpen.injuries; renderLateNews(); };
+      inj.querySelector(".ln-toggle").onclick = toggle;
+      inj.querySelector(".ln-expand").onclick = toggle;
+      bindNames(inj);
+    }
+  }
 }
 async function loadLateNews() {
   try {
@@ -13383,6 +13513,16 @@ async function loadLateNews() {
   }
 }
 loadLateNews();
+// Re-filter the banner whenever the selected slate changes.
+(function () {
+  if (typeof loadSlate !== "function") return;
+  const orig = loadSlate;
+  loadSlate = function () {
+    const r = orig.apply(this, arguments);
+    try { if (lateNewsData) renderLateNews(); } catch (e) { console.warn("late news", e); }
+    return r;
+  };
+})();
 </script>
 </body>
 </html>

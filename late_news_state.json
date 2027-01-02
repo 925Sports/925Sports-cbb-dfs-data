@@ -32,7 +32,7 @@
         },
         "45586537": {
           "status": "",
-          "proj": 29.54,
+          "proj": 29.63,
           "minutes": 34.8,
           "name": "John Mobley Jr.",
           "team": "OSU",
@@ -95,7 +95,7 @@
         },
         "45586247": {
           "status": "",
-          "proj": 24.12,
+          "proj": 24.02,
           "minutes": 32.1,
           "name": "Amare Bynum",
           "team": "OSU",
@@ -338,7 +338,7 @@
         },
         "45586269": {
           "status": "",
-          "proj": 23.52,
+          "proj": 23.74,
           "minutes": 29.9,
           "name": "Cooper Koch",
           "team": "IOWA",
@@ -356,7 +356,7 @@
         },
         "45586581": {
           "status": "QUESTIONABLE",
-          "proj": 25.86,
+          "proj": 25.8,
           "minutes": 30.8,
           "name": "Justin Pippen",
           "team": "OSU",
@@ -518,7 +518,7 @@
         },
         "45586283": {
           "status": "",
-          "proj": 21.34,
+          "proj": 21.63,
           "minutes": 26.8,
           "name": "Andrija Jelavic",
           "team": "OSU",
@@ -563,7 +563,7 @@
         },
         "45586609": {
           "status": "",
-          "proj": 20.59,
+          "proj": 20.71,
           "minutes": 26.7,
           "name": "Tate Sage",
           "team": "IOWA",
@@ -905,7 +905,7 @@
         },
         "45586657": {
           "status": "",
-          "proj": 14.86,
+          "proj": 14.9,
           "minutes": 22.9,
           "name": "Kael Combs",
           "team": "IOWA",
@@ -4358,7 +4358,7 @@
         },
         "45586902": {
           "status": "",
-          "proj": 19.96,
+          "proj": 19.9,
           "minutes": 23.8,
           "name": "Aleksas Bieliauskas",
           "team": "SCAR",
@@ -4637,7 +4637,7 @@
         },
         "45587226": {
           "status": "",
-          "proj": 22.16,
+          "proj": 22.22,
           "minutes": 26.5,
           "name": "Marcus Johnson",
           "team": "SCAR",
@@ -4772,7 +4772,7 @@
         },
         "45587242": {
           "status": "",
-          "proj": 18.64,
+          "proj": 18.69,
           "minutes": 27.5,
           "name": "Kory Mincy",
           "team": "SCAR",
@@ -13132,5 +13132,5 @@
       ]
     }
   ],
-  "updated": "2027-01-02T09:07:15Z"
+  "updated": "2027-01-02T09:22:25Z"
 }

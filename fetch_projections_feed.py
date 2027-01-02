@@ -928,7 +928,7 @@ def main():
             if not group:
                 continue
             target = {"classic": 800.0, "cpt": 100.0, "flex": 500.0}[seat]
-            cap = 100.0 if seat == "flex" else 70.0
+            cap = 80.0 if seat == "flex" else 70.0
             scores = []
             for x in group:
                 sal = x["salary"] / 1.5 if x["is_cpt"] else x["salary"]
@@ -942,13 +942,17 @@ def main():
                 val = fpv / (sal / 1000.0)
                 z = 0.22 * fpv + 0.30 * val + 0.30 * (sal / 1000.0)
                 # The old upper clamp at z=8 made every high-projection player identical.
-                # Keep that ceiling's scale, but let scores keep rising slowly above it.
+                # Classic keeps rising above z=8 so chalk separates. Showdown uses a
+                # flatter curve because its small pool otherwise pushed UTIL toward 100%.
                 if z < -8.0:
                     z = -8.0
+                alpha = 0.25 if seat == "classic" else 0.10
                 if z <= 8.0:
                     score = math.exp(z)
                 else:
-                    score = math.exp(8.0) * (1.0 + 0.10 * (z - 8.0))
+                    score = math.exp(8.0 + alpha * (z - 8.0))
+                if seat != "classic" and score > 0:
+                    score = score ** 0.45
                 scores.append((x, score))
             # Allocate the seat target, and give any mass lost to the cap back to uncapped players
             # so classic sums to 800, showdown CPT to 100, and showdown UTIL/FLEX to 500.
@@ -973,11 +977,16 @@ def main():
             for (x, v), g_raw in zip(scores, own_vals):
                 g = g_raw if v > 0 else 0.0
                 gpp_vals.append(g)
-                cash_raw.append(0.0 if g <= 0 else g * (1.25 if g >= 15 else 0.8))
+                if g <= 0:
+                    cash_raw.append(0.0)
+                else:
+                    # Smooth transition from 0.8x to 1.25x around 15% GPP ownership.
+                    mult = 0.8 + 0.45 / (1.0 + math.exp(-(g - 15.0) / 3.0))
+                    cash_raw.append(g * mult)
             # Cash keeps the chalk/value shape (1.25x at 15%+ GPP, 0.8x below),
             # then is renormalized to the same seat target. A hard 85% cash cap
             # without redistribution left showdown flex cash short of 500.
-            cash_cap = 100.0
+            cash_cap = 80.0 if seat == "flex" else 70.0
             cash_vals = [0.0] * len(cash_raw)
             free_c = [i for i, c in enumerate(cash_raw) if c > 0]
             remaining_c = float(target)

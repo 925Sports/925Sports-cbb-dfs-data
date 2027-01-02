@@ -39,6 +39,13 @@ def main():
         for r in rs:
             if (r.get('Injury Status') or '').upper() == 'OUT' and num(r.get('Ownership')) > 0.01:
                 errors.append('%s OUT player %s has ownership %s' % (key, r.get('Player Name'), r.get('Ownership')))
+        for r in rs:
+            own = num(r.get('Ownership'))
+            cash = num(r.get('Cash Ownership'))
+            if own >= 99.0 or cash >= 99.0:
+                errors.append('%s %s ownership is %.2f / cash %.2f, which is not realistic' % (key, r.get('Player Name'), own, cash))
+            if seat == 'flex' and (own >= 85.0 or cash >= 90.0):
+                errors.append('%s %s showdown UTIL ownership %.2f / cash %.2f is too high' % (key, r.get('Player Name'), own, cash))
         owns = [round(num(r.get('Ownership')), 2) for r in rs if num(r.get('Ownership')) > 1.0]
         if not owns:
             continue
@@ -51,7 +58,7 @@ def main():
                     key, len(tied), top, len(fps)))
         counts = Counter(round(num(r.get('Ownership')), 2) for r in rs if num(r.get('Ownership')) >= 5)
         for own, n in counts.items():
-            if n >= 8:
+            if n >= 6:
                 fps = {round(num(r.get('Projected FP')), 2) for r in rs if abs(num(r.get('Ownership')) - own) < 0.001}
                 if len(fps) >= 4:
                     errors.append('%s has %d players tied at %.2f%% with differing projections' % (key, n, own))

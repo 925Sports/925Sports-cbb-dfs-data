@@ -155,7 +155,7 @@ def model_score(fp, sal, is_cpt=False):
         z = -8.0
     if z <= 8.0:
         return math.exp(z)
-    return math.exp(8.0) * (1.0 + 0.10 * (z - 8.0))
+    return math.exp(8.0 + 0.25 * (z - 8.0))
 
 
 def old_score(fp, sal, is_cpt=False):

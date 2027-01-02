@@ -2741,569 +2741,6 @@
         }
       }
     },
-    "Showdown Captain Mode ARIZ@ISU 01/02 12:00PM": {
-      "first_seen": "2027-01-01T22:12:19Z",
-      "players": {
-        "45589781": {
-          "status": "",
-          "proj": 42.61,
-          "minutes": 28.9,
-          "name": "Motiejus Krivas",
-          "team": "ARIZ",
-          "pos": "CPT",
-          "salary": 16800
-        },
-        "45589782": {
-          "status": "",
-          "proj": 30.41,
-          "minutes": 25.4,
-          "name": "Caleb Holt",
-          "team": "ARIZ",
-          "pos": "CPT",
-          "salary": 14700
-        },
-        "45589784": {
-          "status": "",
-          "proj": 28.49,
-          "minutes": 27.9,
-          "name": "Tre Singleton",
-          "team": "ISU",
-          "pos": "CPT",
-          "salary": 12900
-        },
-        "45589783": {
-          "status": "",
-          "proj": 31.62,
-          "minutes": 27.0,
-          "name": "Ivan Kharchenkov",
-          "team": "ARIZ",
-          "pos": "CPT",
-          "salary": 12300
-        },
-        "45589785": {
-          "status": "",
-          "proj": 28.15,
-          "minutes": 32.9,
-          "name": "Tamin Lipsey",
-          "team": "ISU",
-          "pos": "CPT",
-          "salary": 11400
-        },
-        "45589750": {
-          "status": "",
-          "proj": 42.61,
-          "minutes": 28.9,
-          "name": "Motiejus Krivas",
-          "team": "ARIZ",
-          "pos": "UTIL",
-          "salary": 11200
-        },
-        "45589786": {
-          "status": "",
-          "proj": 23.76,
-          "minutes": 31.1,
-          "name": "Ryan Prather Jr.",
-          "team": "ISU",
-          "pos": "CPT",
-          "salary": 10200
-        },
-        "45589751": {
-          "status": "",
-          "proj": 30.41,
-          "minutes": 25.4,
-          "name": "Caleb Holt",
-          "team": "ARIZ",
-          "pos": "UTIL",
-          "salary": 9800
-        },
-        "45589787": {
-          "status": "OUT",
-          "proj": 0.0,
-          "minutes": 0.0,
-          "name": "Killyan Toure",
-          "team": "ISU",
-          "pos": "CPT",
-          "salary": 9600
-        },
-        "45589753": {
-          "status": "",
-          "proj": 28.49,
-          "minutes": 27.9,
-          "name": "Tre Singleton",
-          "team": "ISU",
-          "pos": "UTIL",
-          "salary": 8600
-        },
-        "45589788": {
-          "status": "OUT",
-          "proj": 0.0,
-          "minutes": 0.0,
-          "name": "RJ Godfrey",
-          "team": "ARIZ",
-          "pos": "CPT",
-          "salary": 8400
-        },
-        "45589752": {
-          "status": "",
-          "proj": 31.62,
-          "minutes": 27.0,
-          "name": "Ivan Kharchenkov",
-          "team": "ARIZ",
-          "pos": "UTIL",
-          "salary": 8200
-        },
-        "45589789": {
-          "status": "",
-          "proj": 18.43,
-          "minutes": 25.6,
-          "name": "Jamarion Batemon",
-          "team": "ISU",
-          "pos": "CPT",
-          "salary": 8100
-        },
-        "45589790": {
-          "status": "",
-          "proj": 17.33,
-          "minutes": 28.7,
-          "name": "JJ Mandaquit",
-          "team": "ARIZ",
-          "pos": "CPT",
-          "salary": 7800
-        },
-        "45589754": {
-          "status": "",
-          "proj": 28.15,
-          "minutes": 32.9,
-          "name": "Tamin Lipsey",
-          "team": "ISU",
-          "pos": "UTIL",
-          "salary": 7600
-        },
-        "45589791": {
-          "status": "",
-          "proj": 18.04,
-          "minutes": 30.2,
-          "name": "Derek Dixon",
-          "team": "ARIZ",
-          "pos": "CPT",
-          "salary": 7500
-        },
-        "45589792": {
-          "status": "",
-          "proj": 22.58,
-          "minutes": 28.4,
-          "name": "Blake Buchanan",
-          "team": "ISU",
-          "pos": "CPT",
-          "salary": 6900
-        },
-        "45589755": {
-          "status": "",
-          "proj": 23.76,
-          "minutes": 31.1,
-          "name": "Ryan Prather Jr.",
-          "team": "ISU",
-          "pos": "UTIL",
-          "salary": 6800
-        },
-        "45589756": {
-          "status": "OUT",
-          "proj": 0.0,
-          "minutes": 0.0,
-          "name": "Killyan Toure",
-          "team": "ISU",
-          "pos": "UTIL",
-          "salary": 6400
-        },
-        "45589757": {
-          "status": "OUT",
-          "proj": 0.0,
-          "minutes": 0.0,
-          "name": "RJ Godfrey",
-          "team": "ARIZ",
-          "pos": "UTIL",
-          "salary": 5600
-        },
-        "45589758": {
-          "status": "",
-          "proj": 18.43,
-          "minutes": 25.6,
-          "name": "Jamarion Batemon",
-          "team": "ISU",
-          "pos": "UTIL",
-          "salary": 5400
-        },
-        "45589793": {
-          "status": "",
-          "proj": 14.62,
-          "minutes": 16.8,
-          "name": "Dominykas Pleta",
-          "team": "ISU",
-          "pos": "CPT",
-          "salary": 5400
-        },
-        "45589759": {
-          "status": "",
-          "proj": 17.33,
-          "minutes": 28.7,
-          "name": "JJ Mandaquit",
-          "team": "ARIZ",
-          "pos": "UTIL",
-          "salary": 5200
-        },
-        "45589760": {
-          "status": "",
-          "proj": 18.04,
-          "minutes": 30.2,
-          "name": "Derek Dixon",
-          "team": "ARIZ",
-          "pos": "UTIL",
-          "salary": 5000
-        },
-        "45589794": {
-          "status": "",
-          "proj": 10.89,
-          "minutes": 21.7,
-          "name": "Leon Bond III",
-          "team": "ISU",
-          "pos": "CPT",
-          "salary": 4800
-        },
-        "45589761": {
-          "status": "",
-          "proj": 22.58,
-          "minutes": 28.4,
-          "name": "Blake Buchanan",
-          "team": "ISU",
-          "pos": "UTIL",
-          "salary": 4600
-        },
-        "45589795": {
-          "status": "",
-          "proj": 8.59,
-          "minutes": 23.0,
-          "name": "Maksim Brnovic",
-          "team": "ARIZ",
-          "pos": "CPT",
-          "salary": 4500
-        },
-        "45589796": {
-          "status": "",
-          "proj": 15.23,
-          "minutes": 15.9,
-          "name": "Jaquan Johnson",
-          "team": "ISU",
-          "pos": "CPT",
-          "salary": 3900
-        },
-        "45589762": {
-          "status": "",
-          "proj": 14.62,
-          "minutes": 16.8,
-          "name": "Dominykas Pleta",
-          "team": "ISU",
-          "pos": "UTIL",
-          "salary": 3600
-        },
-        "45589797": {
-          "status": "",
-          "proj": 8.25,
-          "minutes": 20.5,
-          "name": "Cameron Holmes",
-          "team": "ARIZ",
-          "pos": "CPT",
-          "salary": 3300
-        },
-        "45589763": {
-          "status": "",
-          "proj": 10.89,
-          "minutes": 21.7,
-          "name": "Leon Bond III",
-          "team": "ISU",
-          "pos": "UTIL",
-          "salary": 3200
-        },
-        "45589764": {
-          "status": "",
-          "proj": 8.59,
-          "minutes": 23.0,
-          "name": "Maksim Brnovic",
-          "team": "ARIZ",
-          "pos": "UTIL",
-          "salary": 3000
-        },
-        "45589798": {
-          "status": "",
-          "proj": 6.47,
-          "minutes": 12.6,
-          "name": "Taj Manning",
-          "team": "ISU",
-          "pos": "CPT",
-          "salary": 2700
-        },
-        "45589765": {
-          "status": "",
-          "proj": 15.23,
-          "minutes": 15.9,
-          "name": "Jaquan Johnson",
-          "team": "ISU",
-          "pos": "UTIL",
-          "salary": 2600
-        },
-        "45589799": {
-          "status": "",
-          "proj": 5.81,
-          "minutes": 9.4,
-          "name": "Evan Otten",
-          "team": "ARIZ",
-          "pos": "CPT",
-          "salary": 2400
-        },
-        "45589766": {
-          "status": "",
-          "proj": 8.25,
-          "minutes": 20.5,
-          "name": "Cameron Holmes",
-          "team": "ARIZ",
-          "pos": "UTIL",
-          "salary": 2200
-        },
-        "45589800": {
-          "status": "",
-          "proj": 2.72,
-          "minutes": 7.2,
-          "name": "Ugnius Jarusevicius",
-          "team": "ARIZ",
-          "pos": "CPT",
-          "salary": 2100
-        },
-        "45589767": {
-          "status": "",
-          "proj": 6.47,
-          "minutes": 12.6,
-          "name": "Taj Manning",
-          "team": "ISU",
-          "pos": "UTIL",
-          "salary": 1800
-        },
-        "45589801": {
-          "status": "",
-          "proj": 4.23,
-          "minutes": 11.0,
-          "name": "Bryce James",
-          "team": "ARIZ",
-          "pos": "CPT",
-          "salary": 1800
-        },
-        "45589768": {
-          "status": "",
-          "proj": 5.81,
-          "minutes": 9.4,
-          "name": "Evan Otten",
-          "team": "ARIZ",
-          "pos": "UTIL",
-          "salary": 1600
-        },
-        "45589802": {
-          "status": "",
-          "proj": 2.35,
-          "minutes": 2.1,
-          "name": "Yusef Gray Jr.",
-          "team": "ISU",
-          "pos": "CPT",
-          "salary": 1500
-        },
-        "45589803": {
-          "status": "OUT",
-          "proj": 0.0,
-          "minutes": 0.0,
-          "name": "Christian Wiggins",
-          "team": "ISU",
-          "pos": "CPT",
-          "salary": 1500
-        },
-        "45589804": {
-          "status": "",
-          "proj": 1.42,
-          "minutes": 2.0,
-          "name": "Jackson Cook",
-          "team": "ARIZ",
-          "pos": "CPT",
-          "salary": 1500
-        },
-        "45589805": {
-          "status": "",
-          "proj": 1.29,
-          "minutes": 3.3,
-          "name": "Endurance Aiyamenkhue",
-          "team": "ARIZ",
-          "pos": "CPT",
-          "salary": 1500
-        },
-        "45589806": {
-          "status": "",
-          "proj": 0.8,
-          "minutes": 2.6,
-          "name": "Joaquin Rigdon",
-          "team": "ARIZ",
-          "pos": "CPT",
-          "salary": 1500
-        },
-        "45589807": {
-          "status": "",
-          "proj": 2.42,
-          "minutes": 3.4,
-          "name": "Xzavion Mitchell",
-          "team": "ISU",
-          "pos": "CPT",
-          "salary": 1500
-        },
-        "45589808": {
-          "status": "",
-          "proj": 1.14,
-          "minutes": 2.0,
-          "name": "Anthony Rise",
-          "team": "ISU",
-          "pos": "CPT",
-          "salary": 1500
-        },
-        "45589809": {
-          "status": "",
-          "proj": 2.04,
-          "minutes": 3.1,
-          "name": "Addison Arnold",
-          "team": "ARIZ",
-          "pos": "CPT",
-          "salary": 1500
-        },
-        "45589810": {
-          "status": "",
-          "proj": 1.15,
-          "minutes": 3.1,
-          "name": "Mabil Mawut",
-          "team": "ARIZ",
-          "pos": "CPT",
-          "salary": 1500
-        },
-        "45589811": {
-          "status": "",
-          "proj": 0.95,
-          "minutes": 2.1,
-          "name": "Dorian Rinaldo-Komlan",
-          "team": "ISU",
-          "pos": "CPT",
-          "salary": 1500
-        },
-        "45589769": {
-          "status": "",
-          "proj": 2.72,
-          "minutes": 7.2,
-          "name": "Ugnius Jarusevicius",
-          "team": "ARIZ",
-          "pos": "UTIL",
-          "salary": 1400
-        },
-        "45589770": {
-          "status": "",
-          "proj": 4.23,
-          "minutes": 11.0,
-          "name": "Bryce James",
-          "team": "ARIZ",
-          "pos": "UTIL",
-          "salary": 1200
-        },
-        "45589771": {
-          "status": "",
-          "proj": 2.35,
-          "minutes": 2.1,
-          "name": "Yusef Gray Jr.",
-          "team": "ISU",
-          "pos": "UTIL",
-          "salary": 1000
-        },
-        "45589772": {
-          "status": "OUT",
-          "proj": 0.0,
-          "minutes": 0.0,
-          "name": "Christian Wiggins",
-          "team": "ISU",
-          "pos": "UTIL",
-          "salary": 1000
-        },
-        "45589773": {
-          "status": "",
-          "proj": 1.42,
-          "minutes": 2.0,
-          "name": "Jackson Cook",
-          "team": "ARIZ",
-          "pos": "UTIL",
-          "salary": 1000
-        },
-        "45589774": {
-          "status": "",
-          "proj": 1.29,
-          "minutes": 3.3,
-          "name": "Endurance Aiyamenkhue",
-          "team": "ARIZ",
-          "pos": "UTIL",
-          "salary": 1000
-        },
-        "45589775": {
-          "status": "",
-          "proj": 0.8,
-          "minutes": 2.6,
-          "name": "Joaquin Rigdon",
-          "team": "ARIZ",
-          "pos": "UTIL",
-          "salary": 1000
-        },
-        "45589776": {
-          "status": "",
-          "proj": 2.42,
-          "minutes": 3.4,
-          "name": "Xzavion Mitchell",
-          "team": "ISU",
-          "pos": "UTIL",
-          "salary": 1000
-        },
-        "45589777": {
-          "status": "",
-          "proj": 1.14,
-          "minutes": 2.0,
-          "name": "Anthony Rise",
-          "team": "ISU",
-          "pos": "UTIL",
-          "salary": 1000
-        },
-        "45589778": {
-          "status": "",
-          "proj": 2.04,
-          "minutes": 3.1,
-          "name": "Addison Arnold",
-          "team": "ARIZ",
-          "pos": "UTIL",
-          "salary": 1000
-        },
-        "45589779": {
-          "status": "",
-          "proj": 1.15,
-          "minutes": 3.1,
-          "name": "Mabil Mawut",
-          "team": "ARIZ",
-          "pos": "UTIL",
-          "salary": 1000
-        },
-        "45589780": {
-          "status": "",
-          "proj": 0.95,
-          "minutes": 2.1,
-          "name": "Dorian Rinaldo-Komlan",
-          "team": "ISU",
-          "pos": "UTIL",
-          "salary": 1000
-        }
-      }
-    },
     "Showdown Captain Mode WVU@KU 01/02 1:30PM": {
       "first_seen": "2027-01-01T22:12:19Z",
       "players": {
@@ -3899,7 +3336,7 @@
         },
         "45587146": {
           "status": "",
-          "proj": 35.11,
+          "proj": 35.23,
           "minutes": 29.4,
           "name": "Jeremy Fears Jr.",
           "team": "MSU",
@@ -3953,7 +3390,7 @@
         },
         "45586860": {
           "status": "",
-          "proj": 31.07,
+          "proj": 31.34,
           "minutes": 28.8,
           "name": "Braden Frager",
           "team": "NEB",
@@ -3989,7 +3426,7 @@
         },
         "45587158": {
           "status": "",
-          "proj": 33.64,
+          "proj": 33.45,
           "minutes": 31.8,
           "name": "Jordan Smith Jr.",
           "team": "ARK",
@@ -4034,7 +3471,7 @@
         },
         "45586868": {
           "status": "",
-          "proj": 27.93,
+          "proj": 28.3,
           "minutes": 28.3,
           "name": "Pryce Sandfort",
           "team": "NEB",
@@ -4052,7 +3489,7 @@
         },
         "45587164": {
           "status": "QUESTIONABLE",
-          "proj": 28.54,
+          "proj": 28.51,
           "minutes": 32.0,
           "name": "Xzayvier Brown",
           "team": "OU",
@@ -4088,7 +3525,7 @@
         },
         "45587168": {
           "status": "",
-          "proj": 25.98,
+          "proj": 26.01,
           "minutes": 30.3,
           "name": "Jason Crowe Jr.",
           "team": "MIZZ",
@@ -4187,7 +3624,7 @@
         },
         "45587178": {
           "status": "",
-          "proj": 22.61,
+          "proj": 22.53,
           "minutes": 30.2,
           "name": "Zoom Diallo",
           "team": "UK",
@@ -4196,7 +3633,7 @@
         },
         "45586886": {
           "status": "",
-          "proj": 22.26,
+          "proj": 22.35,
           "minutes": 25.8,
           "name": "Jordan Scott",
           "team": "MSU",
@@ -4304,7 +3741,7 @@
         },
         "45586896": {
           "status": "",
-          "proj": 21.17,
+          "proj": 21.24,
           "minutes": 24.1,
           "name": "Coen Carr",
           "team": "MSU",
@@ -4394,7 +3831,7 @@
         },
         "45586906": {
           "status": "",
-          "proj": 21.52,
+          "proj": 21.59,
           "minutes": 20.7,
           "name": "Boden Kapke",
           "team": "NEB",
@@ -4619,7 +4056,7 @@
         },
         "45587224": {
           "status": "",
-          "proj": 16.4,
+          "proj": 16.51,
           "minutes": 24.0,
           "name": "Cale Jacobsen",
           "team": "NEB",
@@ -4727,7 +4164,7 @@
         },
         "45586940": {
           "status": "",
-          "proj": 16.15,
+          "proj": 16.2,
           "minutes": 19.9,
           "name": "Sam Orme",
           "team": "NEB",
@@ -4799,7 +4236,7 @@
         },
         "45586946": {
           "status": "",
-          "proj": 14.03,
+          "proj": 14.08,
           "minutes": 14.9,
           "name": "Damon Wilkinson",
           "team": "NEB",
@@ -4952,7 +4389,7 @@
         },
         "45587256": {
           "status": "",
-          "proj": 13.7,
+          "proj": 13.75,
           "minutes": 19.3,
           "name": "Taj DeGourville",
           "team": "NEB",
@@ -4961,7 +4398,7 @@
         },
         "45586972": {
           "status": "",
-          "proj": 13.82,
+          "proj": 13.88,
           "minutes": 17.5,
           "name": "Cam Ward",
           "team": "MSU",
@@ -5051,7 +4488,7 @@
         },
         "45587272": {
           "status": "",
-          "proj": 14.14,
+          "proj": 14.02,
           "minutes": 25.2,
           "name": "JJ Andrews",
           "team": "ARK",
@@ -5105,7 +4542,7 @@
         },
         "45587280": {
           "status": "",
-          "proj": 16.55,
+          "proj": 16.59,
           "minutes": 23.3,
           "name": "Jasiah Jervis",
           "team": "MSU",
@@ -5159,7 +4596,7 @@
         },
         "45587288": {
           "status": "",
-          "proj": 14.37,
+          "proj": 14.42,
           "minutes": 19.0,
           "name": "Trevan Leonhardt",
           "team": "NEB",
@@ -5186,7 +4623,7 @@
         },
         "45586984": {
           "status": "",
-          "proj": 13.87,
+          "proj": 13.93,
           "minutes": 14.5,
           "name": "Anton Bonke",
           "team": "MSU",
@@ -5276,7 +4713,7 @@
         },
         "45587300": {
           "status": "",
-          "proj": 12.04,
+          "proj": 12.08,
           "minutes": 16.1,
           "name": "Connor Essegian",
           "team": "NEB",
@@ -5285,7 +4722,7 @@
         },
         "45586996": {
           "status": "QUESTIONABLE",
-          "proj": 11.08,
+          "proj": 11.14,
           "minutes": 13.6,
           "name": "Ethan Taylor",
           "team": "MSU",
@@ -5303,7 +4740,7 @@
         },
         "45587304": {
           "status": "",
-          "proj": 11.8,
+          "proj": 11.86,
           "minutes": 15.5,
           "name": "Carlos Medlock Jr.",
           "team": "MSU",
@@ -5384,7 +4821,7 @@
         },
         "45587318": {
           "status": "",
-          "proj": 10.42,
+          "proj": 10.46,
           "minutes": 16.1,
           "name": "Kur Teng",
           "team": "MSU",
@@ -5447,7 +4884,7 @@
         },
         "45587008": {
           "status": "",
-          "proj": 8.03,
+          "proj": 8.07,
           "minutes": 12.0,
           "name": "Kaleb Glenn",
           "team": "MSU",
@@ -5537,7 +4974,7 @@
         },
         "45587018": {
           "status": "",
-          "proj": 4.59,
+          "proj": 4.61,
           "minutes": 4.1,
           "name": "Julius Avent",
           "team": "MSU",
@@ -5762,7 +5199,7 @@
         },
         "45587060": {
           "status": "",
-          "proj": 2.51,
+          "proj": 2.52,
           "minutes": 2.0,
           "name": "Henry Burt",
           "team": "NEB",
@@ -5825,7 +5262,7 @@
         },
         "45587074": {
           "status": "",
-          "proj": 2.16,
+          "proj": 2.17,
           "minutes": 2.0,
           "name": "Colin Walton",
           "team": "MSU",
@@ -5852,7 +5289,7 @@
         },
         "45587080": {
           "status": "",
-          "proj": 3.22,
+          "proj": 3.23,
           "minutes": 3.8,
           "name": "Will Cooper",
           "team": "NEB",
@@ -5978,7 +5415,7 @@
         },
         "45587108": {
           "status": "",
-          "proj": 3.69,
+          "proj": 3.7,
           "minutes": 5.3,
           "name": "Leo Curtis",
           "team": "NEB",
@@ -6455,7 +5892,7 @@
         },
         "45587408": {
           "status": "",
-          "proj": 2.84,
+          "proj": 2.85,
           "minutes": 2.0,
           "name": "Matthew Watkins",
           "team": "MSU",
@@ -6644,7 +6081,7 @@
         },
         "45587476": {
           "status": "",
-          "proj": 4.07,
+          "proj": 4.09,
           "minutes": 5.7,
           "name": "Colin Rice",
           "team": "NEB",
@@ -6703,7 +6140,7 @@
         },
         "45587483": {
           "status": "",
-          "proj": 31.25,
+          "proj": 31.36,
           "minutes": 26.6,
           "name": "Matas Vokietaitis",
           "team": "TEX",
@@ -6811,7 +6248,7 @@
         },
         "45587771": {
           "status": "",
-          "proj": 24.46,
+          "proj": 24.4,
           "minutes": 22.5,
           "name": "Mercy Miller",
           "team": "UH",
@@ -6847,7 +6284,7 @@
         },
         "45587495": {
           "status": "",
-          "proj": 25.87,
+          "proj": 25.92,
           "minutes": 29.5,
           "name": "Thomas Haugh",
           "team": "UF",
@@ -7036,7 +6473,7 @@
         },
         "45587795": {
           "status": "",
-          "proj": 22.28,
+          "proj": 22.19,
           "minutes": 30.2,
           "name": "Isaiah Johnson",
           "team": "TEX",
@@ -7081,7 +6518,7 @@
         },
         "45587801": {
           "status": "",
-          "proj": 26.17,
+          "proj": 26.53,
           "minutes": 29.2,
           "name": "Owen Foxwell",
           "team": "WISC",
@@ -7270,7 +6707,7 @@
         },
         "45587819": {
           "status": "QUESTIONABLE",
-          "proj": 21.91,
+          "proj": 21.92,
           "minutes": 29.5,
           "name": "Braeden Carrington",
           "team": "WISC",
@@ -7369,7 +6806,7 @@
         },
         "45587833": {
           "status": "",
-          "proj": 18.47,
+          "proj": 18.41,
           "minutes": 19.6,
           "name": "Juke Harris",
           "team": "TENN",
@@ -7441,7 +6878,7 @@
         },
         "45587841": {
           "status": "",
-          "proj": 16.92,
+          "proj": 16.83,
           "minutes": 21.2,
           "name": "Urban Klavzar",
           "team": "UF",
@@ -9444,7 +8881,7 @@
         },
         "45589907": {
           "status": "",
-          "proj": 34.04,
+          "proj": 34.16,
           "minutes": 29.4,
           "name": "Matas Vokietaitis",
           "team": "TEX",
@@ -9471,7 +8908,7 @@
         },
         "45589910": {
           "status": "",
-          "proj": 26.07,
+          "proj": 26.11,
           "minutes": 29.5,
           "name": "Thomas Haugh",
           "team": "UF",
@@ -9489,7 +8926,7 @@
         },
         "45589912": {
           "status": "",
-          "proj": 21.43,
+          "proj": 21.34,
           "minutes": 28.3,
           "name": "Isaiah Johnson",
           "team": "TEX",
@@ -9507,7 +8944,7 @@
         },
         "45589877": {
           "status": "",
-          "proj": 34.04,
+          "proj": 34.16,
           "minutes": 29.4,
           "name": "Matas Vokietaitis",
           "team": "TEX",
@@ -9552,7 +8989,7 @@
         },
         "45589880": {
           "status": "",
-          "proj": 26.07,
+          "proj": 26.11,
           "minutes": 29.5,
           "name": "Thomas Haugh",
           "team": "UF",
@@ -9588,7 +9025,7 @@
         },
         "45589882": {
           "status": "",
-          "proj": 21.43,
+          "proj": 21.34,
           "minutes": 28.3,
           "name": "Isaiah Johnson",
           "team": "TEX",
@@ -9597,7 +9034,7 @@
         },
         "45589917": {
           "status": "",
-          "proj": 16.52,
+          "proj": 16.43,
           "minutes": 21.2,
           "name": "Urban Klavzar",
           "team": "UF",
@@ -9651,7 +9088,7 @@
         },
         "45589887": {
           "status": "",
-          "proj": 16.52,
+          "proj": 16.43,
           "minutes": 21.2,
           "name": "Urban Klavzar",
           "team": "UF",
@@ -10052,7 +9489,7 @@
         },
         "45589973": {
           "status": "",
-          "proj": 18.93,
+          "proj": 18.86,
           "minutes": 19.6,
           "name": "Juke Harris",
           "team": "TENN",
@@ -10151,7 +9588,7 @@
         },
         "45589942": {
           "status": "",
-          "proj": 18.93,
+          "proj": 18.86,
           "minutes": 19.6,
           "name": "Juke Harris",
           "team": "TENN",
@@ -13900,5 +13337,5 @@
       ]
     }
   ],
-  "updated": "2027-01-02T16:53:37Z"
+  "updated": "2027-01-02T17:07:51Z"
 }

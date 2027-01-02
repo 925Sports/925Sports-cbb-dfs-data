@@ -338,7 +338,7 @@
         },
         "45586269": {
           "status": "",
-          "proj": 23.74,
+          "proj": 23.58,
           "minutes": 29.9,
           "name": "Cooper Koch",
           "team": "IOWA",
@@ -905,7 +905,7 @@
         },
         "45586657": {
           "status": "",
-          "proj": 14.9,
+          "proj": 14.86,
           "minutes": 22.9,
           "name": "Kael Combs",
           "team": "IOWA",
@@ -13132,5 +13132,5 @@
       ]
     }
   ],
-  "updated": "2027-01-02T09:22:25Z"
+  "updated": "2027-01-02T09:37:45Z"
 }

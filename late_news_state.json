@@ -3633,7 +3633,7 @@
         },
         "45586886": {
           "status": "",
-          "proj": 22.26,
+          "proj": 22.3,
           "minutes": 25.8,
           "name": "Jordan Scott",
           "team": "MSU",
@@ -6131,7 +6131,7 @@
         },
         "45587755": {
           "status": "",
-          "proj": 33.43,
+          "proj": 33.52,
           "minutes": 26.9,
           "name": "Quentin Coleman",
           "team": "IL",
@@ -6284,7 +6284,7 @@
         },
         "45587495": {
           "status": "",
-          "proj": 25.92,
+          "proj": 25.96,
           "minutes": 29.5,
           "name": "Thomas Haugh",
           "team": "UF",
@@ -6626,7 +6626,7 @@
         },
         "45588081": {
           "status": "",
-          "proj": 19.46,
+          "proj": 19.49,
           "minutes": 23.5,
           "name": "Chandler Bing",
           "team": "VAND",
@@ -6806,7 +6806,7 @@
         },
         "45587833": {
           "status": "",
-          "proj": 18.34,
+          "proj": 18.41,
           "minutes": 19.6,
           "name": "Juke Harris",
           "team": "TENN",
@@ -8908,7 +8908,7 @@
         },
         "45589910": {
           "status": "",
-          "proj": 26.11,
+          "proj": 26.16,
           "minutes": 29.5,
           "name": "Thomas Haugh",
           "team": "UF",
@@ -8989,7 +8989,7 @@
         },
         "45589880": {
           "status": "",
-          "proj": 26.11,
+          "proj": 26.16,
           "minutes": 29.5,
           "name": "Thomas Haugh",
           "team": "UF",
@@ -9462,7 +9462,7 @@
         },
         "45589971": {
           "status": "",
-          "proj": 20.11,
+          "proj": 20.14,
           "minutes": 23.5,
           "name": "Chandler Bing",
           "team": "VAND",
@@ -9489,7 +9489,7 @@
         },
         "45589973": {
           "status": "",
-          "proj": 18.8,
+          "proj": 18.86,
           "minutes": 19.6,
           "name": "Juke Harris",
           "team": "TENN",
@@ -9552,7 +9552,7 @@
         },
         "45589940": {
           "status": "",
-          "proj": 20.11,
+          "proj": 20.14,
           "minutes": 23.5,
           "name": "Chandler Bing",
           "team": "VAND",
@@ -9588,7 +9588,7 @@
         },
         "45589942": {
           "status": "",
-          "proj": 18.8,
+          "proj": 18.86,
           "minutes": 19.6,
           "name": "Juke Harris",
           "team": "TENN",
@@ -13337,5 +13337,5 @@
       ]
     }
   ],
-  "updated": "2027-01-02T17:22:51Z"
+  "updated": "2027-01-02T17:37:18Z"
 }

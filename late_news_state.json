@@ -2773,7 +2773,7 @@
         },
         "45589847": {
           "status": "",
-          "proj": 27.58,
+          "proj": 27.77,
           "minutes": 28.1,
           "name": "Trey Kaufman-Renn",
           "team": "KU",
@@ -2854,7 +2854,7 @@
         },
         "45589815": {
           "status": "",
-          "proj": 27.58,
+          "proj": 27.77,
           "minutes": 28.1,
           "name": "Trey Kaufman-Renn",
           "team": "KU",
@@ -3642,7 +3642,7 @@
         },
         "45587180": {
           "status": "",
-          "proj": 26.26,
+          "proj": 26.19,
           "minutes": 32.0,
           "name": "Acaden Lewis",
           "team": "MIA",
@@ -3696,7 +3696,7 @@
         },
         "45587188": {
           "status": "",
-          "proj": 22.76,
+          "proj": 22.86,
           "minutes": 30.2,
           "name": "Dante Allen",
           "team": "MIA",
@@ -4721,7 +4721,7 @@
           "salary": 3700
         },
         "45586996": {
-          "status": "QUESTIONABLE",
+          "status": "",
           "proj": 11.08,
           "minutes": 13.6,
           "name": "Ethan Taylor",
@@ -6266,7 +6266,7 @@
         },
         "45587493": {
           "status": "",
-          "proj": 28.34,
+          "proj": 31.93,
           "minutes": 31.5,
           "name": "Flory Bidunga",
           "team": "UL",
@@ -6293,7 +6293,7 @@
         },
         "45587497": {
           "status": "",
-          "proj": 27.14,
+          "proj": 27.22,
           "minutes": 31.5,
           "name": "Pharrel Payne",
           "team": "UMD",
@@ -6311,7 +6311,7 @@
         },
         "45587775": {
           "status": "",
-          "proj": 29.51,
+          "proj": 29.57,
           "minutes": 34.9,
           "name": "Trent Perry",
           "team": "UCLA",
@@ -6356,7 +6356,7 @@
         },
         "45588072": {
           "status": "",
-          "proj": 26.09,
+          "proj": 26.28,
           "minutes": 31.3,
           "name": "Nikola Kusturica",
           "team": "UCLA",
@@ -6491,7 +6491,7 @@
         },
         "45587797": {
           "status": "",
-          "proj": 22.83,
+          "proj": 22.72,
           "minutes": 33.3,
           "name": "Jaylen Petty",
           "team": "UCLA",
@@ -6509,7 +6509,7 @@
         },
         "45587517": {
           "status": "",
-          "proj": 22.88,
+          "proj": 23.02,
           "minutes": 25.7,
           "name": "Xavier Booker",
           "team": "UCLA",
@@ -6545,7 +6545,7 @@
         },
         "45587805": {
           "status": "",
-          "proj": 21.93,
+          "proj": 24.61,
           "minutes": 31.0,
           "name": "Karter Knox",
           "team": "UL",
@@ -6554,7 +6554,7 @@
         },
         "45588075": {
           "status": "",
-          "proj": 22.93,
+          "proj": 22.99,
           "minutes": 27.7,
           "name": "Eric Dailey Jr.",
           "team": "UCLA",
@@ -6599,7 +6599,7 @@
         },
         "45587811": {
           "status": "",
-          "proj": 22.77,
+          "proj": 25.68,
           "minutes": 33.7,
           "name": "Adrian Wooley",
           "team": "UL",
@@ -6680,7 +6680,7 @@
         },
         "45587815": {
           "status": "",
-          "proj": 19.1,
+          "proj": 21.51,
           "minutes": 20.7,
           "name": "De'Shayne Montgomery",
           "team": "UL",
@@ -6788,7 +6788,7 @@
         },
         "45587829": {
           "status": "",
-          "proj": 19.52,
+          "proj": 21.96,
           "minutes": 37.8,
           "name": "Jackson Shelstad",
           "team": "UL",
@@ -7013,7 +7013,7 @@
         },
         "45587569": {
           "status": "",
-          "proj": 15.47,
+          "proj": 17.41,
           "minutes": 27.2,
           "name": "Alvaro Folgueiras",
           "team": "UL",
@@ -7625,7 +7625,7 @@
         },
         "45587637": {
           "status": "",
-          "proj": 8.05,
+          "proj": 8.61,
           "minutes": 14.0,
           "name": "Obinna Ekezie Jr.",
           "team": "UL",
@@ -7850,7 +7850,7 @@
         },
         "45587655": {
           "status": "",
-          "proj": 3.03,
+          "proj": 3.18,
           "minutes": 4.1,
           "name": "Boyuan Zhang",
           "team": "UL",
@@ -8327,7 +8327,7 @@
         },
         "45587953": {
           "status": "",
-          "proj": 2.41,
+          "proj": 2.49,
           "minutes": 2.0,
           "name": "Will Hanke",
           "team": "UL",
@@ -13337,5 +13337,5 @@
       ]
     }
   ],
-  "updated": "2027-01-02T17:52:49Z"
+  "updated": "2027-01-02T18:07:47Z"
 }

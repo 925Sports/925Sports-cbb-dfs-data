@@ -59,7 +59,7 @@
         },
         "45586541": {
           "status": "",
-          "proj": 31.66,
+          "proj": 31.58,
           "minutes": 29.4,
           "name": "Tyran Stokes",
           "team": "KU",
@@ -122,7 +122,7 @@
         },
         "45586549": {
           "status": "",
-          "proj": 25.27,
+          "proj": 25.25,
           "minutes": 33.4,
           "name": "Cruz Davis",
           "team": "TTU",
@@ -284,7 +284,7 @@
         },
         "45586261": {
           "status": "",
-          "proj": 24.3,
+          "proj": 24.35,
           "minutes": 26.5,
           "name": "Trevin Jirak",
           "team": "IOWA",
@@ -338,7 +338,7 @@
         },
         "45586269": {
           "status": "",
-          "proj": 23.17,
+          "proj": 23.24,
           "minutes": 29.9,
           "name": "Cooper Koch",
           "team": "IOWA",
@@ -428,7 +428,7 @@
         },
         "45586593": {
           "status": "",
-          "proj": 19.55,
+          "proj": 21.17,
           "minutes": 32.9,
           "name": "Isaia Howard",
           "team": "IOWA",
@@ -545,7 +545,7 @@
         },
         "45586285": {
           "status": "QUESTIONABLE",
-          "proj": 23.52,
+          "proj": 23.49,
           "minutes": 30.2,
           "name": "Darrion Williams",
           "team": "TTU",
@@ -563,7 +563,7 @@
         },
         "45586609": {
           "status": "",
-          "proj": 17.32,
+          "proj": 18.99,
           "minutes": 26.7,
           "name": "Tate Sage",
           "team": "IOWA",
@@ -896,7 +896,7 @@
         },
         "45586655": {
           "status": "",
-          "proj": 17.5,
+          "proj": 17.45,
           "minutes": 21.9,
           "name": "Elijah Perryman",
           "team": "CINCY",
@@ -905,7 +905,7 @@
         },
         "45586657": {
           "status": "",
-          "proj": 16.09,
+          "proj": 15.44,
           "minutes": 22.9,
           "name": "Kael Combs",
           "team": "IOWA",
@@ -3318,7 +3318,7 @@
         },
         "45589845": {
           "status": "",
-          "proj": 32.67,
+          "proj": 32.6,
           "minutes": 29.4,
           "name": "Tyran Stokes",
           "team": "KU",
@@ -3363,7 +3363,7 @@
         },
         "45589813": {
           "status": "",
-          "proj": 32.67,
+          "proj": 32.6,
           "minutes": 29.4,
           "name": "Tyran Stokes",
           "team": "KU",
@@ -3917,7 +3917,7 @@
         },
         "45587150": {
           "status": "",
-          "proj": 33.21,
+          "proj": 33.27,
           "minutes": 34.8,
           "name": "Terrence Brown",
           "team": "UNC",
@@ -3944,7 +3944,7 @@
         },
         "45586858": {
           "status": "",
-          "proj": 25.56,
+          "proj": 25.62,
           "minutes": 35.7,
           "name": "Milan Momcilovic",
           "team": "UK",
@@ -4196,7 +4196,7 @@
         },
         "45586886": {
           "status": "",
-          "proj": 22.47,
+          "proj": 22.42,
           "minutes": 25.8,
           "name": "Jordan Scott",
           "team": "MSU",
@@ -11223,5 +11223,5 @@
       ]
     }
   ],
-  "updated": "2027-01-02T05:07:19Z"
+  "updated": "2027-01-02T05:22:23Z"
 }

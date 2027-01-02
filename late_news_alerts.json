@@ -1,8 +1,8 @@
 {
-  "updated": "2027-01-02T01:52:52Z",
-  "count": 2,
-  "latest_id": "Classic 01/02 12:00PM, 10 Games|45586303|OUT",
-  "latest_detected": "2027-01-02T01:37:47Z",
+  "updated": "2027-01-02T02:07:21Z",
+  "count": 6,
+  "latest_id": "Classic 01/02 10:00PM, 10 Games (Night)|45587715|OUT",
+  "latest_detected": "2027-01-02T02:07:21Z",
   "alerts": [
     {
       "id": "Classic 01/02 12:00PM, 10 Games|45586303|OUT",
@@ -125,6 +125,254 @@
           "proj": 15.35,
           "value": 4.39,
           "own": 1.19
+        }
+      ]
+    },
+    {
+      "id": "Classic 01/02 10:00PM, 10 Games (Night)|45587715|OUT",
+      "slate": "Classic 01/02 10:00PM, 10 Games (Night)",
+      "lock": "2027-01-02 06:00 PM ET",
+      "player": "Domen Petrovic",
+      "team": "UF",
+      "pos": "F",
+      "salary": 3000,
+      "old_status": "",
+      "new_status": "OUT",
+      "source": "draftkings",
+      "note": "Listed OUT on DraftKings slate",
+      "detected": "2027-01-02T02:07:21Z",
+      "proj_before": 4.37,
+      "pivots": [
+        {
+          "player": "Austin Rapp",
+          "team": "WISC",
+          "pos": "F",
+          "salary": 3500,
+          "proj": 15.4,
+          "value": 4.4,
+          "own": 1.21
+        },
+        {
+          "player": "Zavier Zens",
+          "team": "IL",
+          "pos": "F",
+          "salary": 3500,
+          "proj": 11.86,
+          "value": 3.39,
+          "own": 0.41
+        },
+        {
+          "player": "Jayden Leverett",
+          "team": "VAND",
+          "pos": "F",
+          "salary": 3500,
+          "proj": 11.56,
+          "value": 3.3,
+          "own": 0.37
+        },
+        {
+          "player": "ND Okafor",
+          "team": "MSST",
+          "pos": "F",
+          "salary": 3600,
+          "proj": 11.24,
+          "value": 3.12,
+          "own": 0.34
+        },
+        {
+          "player": "Jamarion Davis-Fleming",
+          "team": "BAMA",
+          "pos": "F",
+          "salary": 3300,
+          "proj": 11.12,
+          "value": 3.37,
+          "own": 0.33
+        }
+      ]
+    },
+    {
+      "id": "Classic 01/02 10:00PM, 10 Games (Night)|45588019|OUT",
+      "slate": "Classic 01/02 10:00PM, 10 Games (Night)",
+      "lock": "2027-01-02 06:00 PM ET",
+      "player": "Jalyn Collingwood",
+      "team": "MSST",
+      "pos": "G",
+      "salary": 3000,
+      "old_status": "LIKELY OUT",
+      "new_status": "OUT",
+      "source": "draftkings",
+      "note": "Listed OUT on DraftKings slate",
+      "detected": "2027-01-02T02:07:21Z",
+      "proj_before": 6.23,
+      "pivots": [
+        {
+          "player": "Eian Elmer",
+          "team": "WISC",
+          "pos": "G",
+          "salary": 3700,
+          "proj": 16.21,
+          "value": 4.38,
+          "own": 1.53
+        },
+        {
+          "player": "Tyshawn Archie",
+          "team": "TA&M",
+          "pos": "G",
+          "salary": 3500,
+          "proj": 14.84,
+          "value": 4.24,
+          "own": 1.02
+        },
+        {
+          "player": "T.O. Barrett",
+          "team": "VAND",
+          "pos": "G",
+          "salary": 3500,
+          "proj": 13.97,
+          "value": 3.99,
+          "own": 0.78
+        },
+        {
+          "player": "Tajuan Simpkins",
+          "team": "MSST",
+          "pos": "G",
+          "salary": 3700,
+          "proj": 13.69,
+          "value": 3.7,
+          "own": 0.71
+        },
+        {
+          "player": "Jan Vide",
+          "team": "UVA",
+          "pos": "G",
+          "salary": 3600,
+          "proj": 10.88,
+          "value": 3.02,
+          "own": 0.31
+        }
+      ]
+    },
+    {
+      "id": "Showdown Captain Mode UF@TEX 01/02 6:00PM|45589933|OUT",
+      "slate": "Showdown Captain Mode UF@TEX 01/02 6:00PM",
+      "lock": "2027-01-02 06:00 PM ET",
+      "player": "Domen Petrovic",
+      "team": "UF",
+      "pos": "CPT",
+      "salary": 1500,
+      "old_status": "",
+      "new_status": "OUT",
+      "source": "draftkings",
+      "note": "Listed OUT on DraftKings slate",
+      "detected": "2027-01-02T02:07:21Z",
+      "proj_before": 3.46,
+      "pivots": [
+        {
+          "player": "Joe Sterling",
+          "team": "TEX",
+          "pos": "CPT",
+          "salary": 1800,
+          "proj": 8.48,
+          "value": 4.71,
+          "own": 0.32
+        },
+        {
+          "player": "Jones Lay",
+          "team": "UF",
+          "pos": "CPT",
+          "salary": 2100,
+          "proj": 7.31,
+          "value": 3.48,
+          "own": 0.15
+        },
+        {
+          "player": "Lewis Obiorah",
+          "team": "TEX",
+          "pos": "CPT",
+          "salary": 1500,
+          "proj": 4.61,
+          "value": 3.07,
+          "own": 0.06
+        },
+        {
+          "player": "Arturas Butajevas",
+          "team": "UF",
+          "pos": "CPT",
+          "salary": 1500,
+          "proj": 4.21,
+          "value": 2.81,
+          "own": 0.05
+        },
+        {
+          "player": "Bo Ogden",
+          "team": "TEX",
+          "pos": "CPT",
+          "salary": 1500,
+          "proj": 3.58,
+          "value": 2.39,
+          "own": 0.04
+        }
+      ]
+    },
+    {
+      "id": "Showdown Captain Mode UF@TEX 01/02 6:00PM|45589903|OUT",
+      "slate": "Showdown Captain Mode UF@TEX 01/02 6:00PM",
+      "lock": "2027-01-02 06:00 PM ET",
+      "player": "Domen Petrovic",
+      "team": "UF",
+      "pos": "UTIL",
+      "salary": 1000,
+      "old_status": "",
+      "new_status": "OUT",
+      "source": "draftkings",
+      "note": "Listed OUT on DraftKings slate",
+      "detected": "2027-01-02T02:07:21Z",
+      "proj_before": 3.46,
+      "pivots": [
+        {
+          "player": "Joe Sterling",
+          "team": "TEX",
+          "pos": "UTIL",
+          "salary": 1200,
+          "proj": 8.48,
+          "value": 7.07,
+          "own": 1.61
+        },
+        {
+          "player": "Jones Lay",
+          "team": "UF",
+          "pos": "UTIL",
+          "salary": 1400,
+          "proj": 7.31,
+          "value": 5.22,
+          "own": 0.76
+        },
+        {
+          "player": "Lewis Obiorah",
+          "team": "TEX",
+          "pos": "UTIL",
+          "salary": 1000,
+          "proj": 4.61,
+          "value": 4.61,
+          "own": 0.31
+        },
+        {
+          "player": "Arturas Butajevas",
+          "team": "UF",
+          "pos": "UTIL",
+          "salary": 1000,
+          "proj": 4.21,
+          "value": 4.21,
+          "own": 0.25
+        },
+        {
+          "player": "Bo Ogden",
+          "team": "TEX",
+          "pos": "UTIL",
+          "salary": 1000,
+          "proj": 3.58,
+          "value": 3.58,
+          "own": 0.18
         }
       ]
     }

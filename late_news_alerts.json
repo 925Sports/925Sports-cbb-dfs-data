@@ -1,8 +1,8 @@
 {
-  "updated": "2027-01-02T14:53:34Z",
-  "count": 20,
-  "latest_id": "Classic 01/02 12:00PM, 10 Games|45586277|OUT",
-  "latest_detected": "2027-01-02T14:49:58Z",
+  "updated": "2027-01-02T15:08:17Z",
+  "count": 21,
+  "latest_id": "Classic 01/02 12:00PM, 10 Games|45586407|OUT",
+  "latest_detected": "2027-01-02T15:08:17Z",
   "alerts": [
     {
       "id": "Classic 01/02 12:00PM, 10 Games|45586303|OUT",
@@ -1281,6 +1281,70 @@
           "proj": 8.5,
           "value": 3.86,
           "own": 1.41
+        }
+      ]
+    },
+    {
+      "id": "Classic 01/02 12:00PM, 10 Games|45586407|OUT",
+      "slate": "Classic 01/02 12:00PM, 10 Games",
+      "lock": "2027-01-02 12:00 PM ET",
+      "tip": "2027-01-02 12:00 PM ET",
+      "slate_lock": "2027-01-02 12:00 PM ET",
+      "player": "Dorin Buca",
+      "team": "RU",
+      "pos": "F",
+      "salary": 3200,
+      "old_status": "QUESTIONABLE",
+      "new_status": "OUT",
+      "source": "draftkings",
+      "note": "Listed OUT on DraftKings slate",
+      "detected": "2027-01-02T15:08:17Z",
+      "proj_before": 4.53,
+      "pivots": [
+        {
+          "player": "Mervedi Miteo",
+          "team": "RU",
+          "pos": "F",
+          "salary": 3100,
+          "proj": 5.67,
+          "value": 1.83,
+          "own": 0.06
+        },
+        {
+          "player": "Kareem Stagg",
+          "team": "UGA",
+          "pos": "F",
+          "salary": 3800,
+          "proj": 14.75,
+          "value": 3.88,
+          "own": 1.03
+        },
+        {
+          "player": "Rolyns Aligbe",
+          "team": "XAV",
+          "pos": "F",
+          "salary": 3600,
+          "proj": 13.77,
+          "value": 3.82,
+          "own": 0.77
+        },
+        {
+          "player": "Cam Manyawu",
+          "team": "IOWA",
+          "pos": "F",
+          "salary": 3500,
+          "proj": 13.22,
+          "value": 3.78,
+          "own": 0.65
+        },
+        {
+          "player": "Terry Copeland Jr.",
+          "team": "SHU",
+          "pos": "F",
+          "salary": 3900,
+          "proj": 13.2,
+          "value": 3.38,
+          "own": 0.65
         }
       ]
     }
